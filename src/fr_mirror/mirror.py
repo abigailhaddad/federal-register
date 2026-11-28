@@ -281,6 +281,7 @@ def build_month(y: int, m: int, through: dt.date, log=print) -> tuple[pa.Table, 
             r["text_fetched_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 
     ordered = sorted(rows.values(), key=lambda r: (r["publication_date"], r["document_number"]))
+    check_shrink(f"{y}-{m:02d}", len(ordered), len(prev))
     table = pa.Table.from_pylist(ordered, schema=SCHEMA)
 
     by_day: dict[str, int] = {}
@@ -309,15 +310,22 @@ def build_month(y: int, m: int, through: dt.date, log=print) -> tuple[pa.Table, 
     return table, check
 
 
-def upload_month(y: int, m: int, table: pa.Table, check: dict, api_=None) -> None:
-    from huggingface_hub import CommitOperationAdd
-    api_ = api_ or hf()
-    buf = io.BytesIO()
-    pq.write_table(table, buf, compression="zstd", row_group_size=2000)
-    ops = [CommitOperationAdd(month_path(y, m), buf.getvalue()),
-           CommitOperationAdd(check_path(y, m), json.dumps(check, indent=1).encode())]
-    msg = (f"{y}-{m:02d}: {check['rows']} documents through {check['through']}, "
-           f"{len(check['text_failures'])} without text, problem days: {len(check['days_with_problems'])}")
+MAX_SHRINK = 0.20  # a month file that loses more than this share of its rows is not uploaded
+
+
+class ShrinkError(RuntimeError):
+    pass
+
+
+def check_shrink(month: str, new_rows: int, old_rows: int) -> None:
+    """Refuse to replace a month file on the Hub with one that has sharply fewer documents (an API outage that
+    lists empty days, say). Set ALLOW_SHRINK=1 to upload anyway after checking the source."""
+    if old_rows and new_rows < old_rows * (1 - MAX_SHRINK) and os.environ.get("ALLOW_SHRINK") not in ("1", "true"):
+        raise ShrinkError(f"{month}: {new_rows} documents now vs {old_rows} on the Hub (more than "
+                          f"{MAX_SHRINK:.0%} fewer); not uploading. Set ALLOW_SHRINK=1 if the drop is real.")
+
+
+def create_commit(api_, ops, msg: str) -> None:
     for attempt in range(5):
         try:
             api_.create_commit(REPO, ops, commit_message=msg, repo_type="dataset")
@@ -327,6 +335,18 @@ def upload_month(y: int, m: int, table: pa.Table, check: dict, api_=None) -> Non
                 raise
             print(f"upload retry {attempt + 1}: {exc}", file=sys.stderr)
             time.sleep(30 * (attempt + 1))
+
+
+def upload_month(y: int, m: int, table: pa.Table, check: dict, api_=None) -> None:
+    from huggingface_hub import CommitOperationAdd
+    api_ = api_ or hf()
+    buf = io.BytesIO()
+    pq.write_table(table, buf, compression="zstd", row_group_size=2000)
+    ops = [CommitOperationAdd(month_path(y, m), buf.getvalue()),
+           CommitOperationAdd(check_path(y, m), json.dumps(check, indent=1).encode())]
+    msg = (f"{y}-{m:02d}: {check['rows']} documents through {check['through']}, "
+           f"{len(check['text_failures'])} without text, problem days: {len(check['days_with_problems'])}")
+    create_commit(api_, ops, msg)
 
 
 def run_month(y: int, m: int, through: dt.date, dry: bool = False) -> dict:
@@ -423,8 +443,7 @@ def cmd_summary(dry: bool) -> int:
         pq.write_table(t, buf, compression="zstd")
         ops.append(CommitOperationAdd(name, buf.getvalue()))
     ops.append(CommitOperationAdd("checks/summary.json", json.dumps(summary, indent=1).encode()))
-    hf().create_commit(REPO, ops, commit_message=f"checks: {summary['months']} months, {summary['rows']} documents",
-                       repo_type="dataset")
+    create_commit(hf(), ops, f"checks: {summary['months']} months, {summary['rows']} documents")
     return 0
 
 

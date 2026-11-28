@@ -7,6 +7,15 @@ on:
   schedule:
     - cron: "0 13 * * *"   # 13:00 UTC: the day's issue is on FederalRegister.gov by 6 a.m. Eastern
   workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: "Upload a month file even if it has more than 20% fewer documents than the one on the Hub"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write   # the failure step opens or comments on an issue
 
 concurrency:
   group: mirror-daily
@@ -18,6 +27,7 @@ jobs:
     timeout-minutes: 120
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      ALLOW_SHRINK: ${{ inputs.allow_shrink == true && '1' || '' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -28,3 +38,12 @@ jobs:
       - run: pytest -q
       - run: fr-mirror daily
       - run: fr-mirror summary
+      - name: Open or comment on issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Mirror (daily) failed"
+          body="Run failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

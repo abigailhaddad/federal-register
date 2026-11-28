@@ -52,3 +52,37 @@ def test_stale_toc_entry_is_recorded_not_a_gap(monkeypatch):
     _, check = mirror.build_month(2025, 6, day)
     d = next(x for x in check["days"] if x["date"] == "2025-06-13")
     assert d["ok"] and d["toc_missing_from_listing"] == [] and d["toc_stale_entries"][0]["document_number"] == "2025-10750"
+
+
+def test_month_that_shrinks_sharply_is_not_built(monkeypatch):
+    """The Hub has 10 documents for the month; the API now lists 1 (an outage, say): refuse unless ALLOW_SHRINK."""
+    import io
+
+    import pyarrow.parquet as pq
+    import pytest
+    day = dt.date(2026, 11, 2)
+    old = [mirror.to_row(dict(DOC, document_number=f"2026-0000{i}", publication_date="2026-11-02"),
+                         dt.datetime(2026, 11, 27, tzinfo=dt.timezone.utc)) for i in range(10)]
+    buf = io.BytesIO()
+    pq.write_table(pa.Table.from_pylist(old, schema=mirror.SCHEMA), buf)
+    monkeypatch.setattr(mirror, "download", lambda path: buf.getvalue())
+    doc = dict(DOC, document_number="2026-00000", publication_date="2026-11-02")
+    monkeypatch.setattr(api, "daily_counts", lambda a, b: {day.isoformat(): 1})
+    monkeypatch.setattr(api, "documents_on", lambda d: ([doc], 1) if d == day else ([], 0))
+    monkeypatch.setattr(api, "issue_toc", lambda d: {"2026-00000"})
+    monkeypatch.setattr(api, "raw_text", lambda url: ("text", "ok"))
+    monkeypatch.delenv("ALLOW_SHRINK", raising=False)
+    with pytest.raises(mirror.ShrinkError):
+        mirror.build_month(2026, 11, day)
+    monkeypatch.setenv("ALLOW_SHRINK", "1")
+    table, _ = mirror.build_month(2026, 11, day)
+    assert table.num_rows == 1
+
+
+def test_shrink_guard_edges():
+    mirror.check_shrink("2026-11", 0, 0)      # nothing before, nothing now
+    mirror.check_shrink("2026-11", 5, 0)      # first build of a month
+    mirror.check_shrink("2026-11", 80, 100)   # exactly 20% fewer is allowed
+    import pytest
+    with pytest.raises(mirror.ShrinkError):
+        mirror.check_shrink("2026-11", 79, 100)

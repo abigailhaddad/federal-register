@@ -16,6 +16,14 @@ on:
       minutes:
         description: "Time budget per lane, minutes"
         default: "320"
+      allow_shrink:
+        description: "Upload a month file even if it has more than 20% fewer documents than the one on the Hub"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write   # the failure step opens or comments on an issue
 
 jobs:
   backfill:
@@ -30,6 +38,7 @@ jobs:
       cancel-in-progress: false
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      ALLOW_SHRINK: ${{ inputs.allow_shrink == true && '1' || '' }}
       PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -40,3 +49,12 @@ jobs:
       - run: fr-mirror backfill --from-year "${{ inputs.from_year || '1994' }}" --minutes "${{ inputs.minutes || '320' }}" --lane ${{ matrix.lane }} --lanes 2
       - if: always()
         run: fr-mirror summary
+      - name: Open or comment on issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Mirror (backfill) failed"
+          body="Run failed (lane ${{ matrix.lane }}): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
