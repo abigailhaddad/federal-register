@@ -30,18 +30,21 @@ AI, agency AI use, AI in adjudication or benefits decisions, surveys and data co
 (2) frontier compute and chip export controls (advanced semiconductors, chipmaking equipment, model weights,
 remote access to compute, and entity listings made for those reasons);
 (3) data-center and energy rules aimed at AI (large computing loads, power for data centers);
-(4) AI-enabled biological risk, such as DNA and gene synthesis screening (not animal or plant disease programs);
+(4) AI-enabled biological risk: DNA and gene synthesis screening, and controls on dangerous pathogens and toxins
+(select agents and toxins, gain-of-function research oversight); not animal or plant disease programs;
 (5) autonomy in vehicles and weapons policy (automated driving systems, autonomous-weapons policy; not
 individual arms sales);
-(6) cyber incident rules for critical infrastructure only when they are major rules or CISA's CIRCIA
-rulemaking line (RIN 1670-AA04), not routine cybersecurity items;
+(6) critical-infrastructure cybersecurity: CISA's programs and rules, critical-infrastructure security (including
+grid reliability standards such as FERC's CIP standards, and pipeline, rail and aviation security directives),
+and cyber incident reporting (CISA's CIRCIA rulemaking, RIN 1670-AA04, and TSA and other sector rules);
 (7) anything about the CHIPS Act: funding notices and opportunities, CHIPS Program Office and NIST information
 collections, semiconductor incentives, the National Semiconductor Technology Center (NSTC, Natcast), guardrails
 and clawbacks. These get a full entry ('main'), including routine paperwork; set consequence 1 for routine
 paperwork and 3 for a major award rule or new funding opportunity.
-Out of scope even when adjacent: general cybersecurity and telecom items, fraud rules, agricultural
-biosecurity, and national-security notices that don't involve AI or compute. A document does not need to say
-"AI" to be in scope (the CIRCIA rule doesn't), but it must fit one of the seven areas."""
+Out of scope even when adjacent: generic fraud rules, telecom consumer protection (SIM swaps, robocalls, number
+porting), telecom licensing paperwork, agricultural and animal biosecurity, and national-security notices that
+don't involve AI, compute or critical-infrastructure security. A document does not need to say "AI" to be in
+scope (the CIRCIA rule doesn't), but it must fit one of the seven areas."""
 
 # Named negatives from the review of the Nov 16, 2026 example; tests/fixtures/precision_negatives.json has them.
 NEGATIVES = """Examples that are NOT in scope (include=false): an FCC correcting amendment to submarine-cable
