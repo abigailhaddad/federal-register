@@ -1,7 +1,7 @@
 [project]
 name = "federal-register"
 version = "0.1.0"
-description = "Daily mirror of the Federal Register to Hugging Face, and the weekly 'AI safety in the Federal Register' email"
+description = "Daily mirror of the Federal Register to Hugging Face, and the weekly 'AI news in the Federal Register' email"
 requires-python = ">=3.11"
 dependencies = [
     "requests>=2.31",

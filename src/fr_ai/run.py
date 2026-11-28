@@ -1,4 +1,4 @@
-"""Build (and optionally send) one week of "AI safety in the Federal Register".
+"""Build (and optionally send) one week of "AI news in the Federal Register".
 
     fr-ai --week 2026-11-16 --mode dry-run --out out/
 
@@ -23,7 +23,7 @@ from pathlib import Path
 from . import classify, data, explore, facts, llm, patterns, render
 from .screen import screen, screen_text
 
-TOPIC = "AI safety in the Federal Register"
+TOPIC = render.TOPIC
 SLUG = "fr-ai"
 
 
@@ -156,7 +156,7 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     text = email_md.read_text(encoding="utf-8")
     subject, _, body = text.partition("\n\n")
     subject = subject.removeprefix("[Example] ").strip()
-    if not subject.startswith("AI safety in the Federal Register") or not body.strip():
+    if not subject.startswith(TOPIC) or not body.strip():
         raise SystemExit(f"{email_md} doesn't look like an fr-ai email")
     if f"week of {render.week_label(start)}" not in subject:
         raise SystemExit(f"{email_md} is for another week ({subject})")

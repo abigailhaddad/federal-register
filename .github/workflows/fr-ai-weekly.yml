@@ -1,4 +1,4 @@
-# Weekly email "AI safety in the Federal Register" (topic slug fr-ai) for the Federal Data Stories newsletter.
+# Weekly email "AI news in the Federal Register" (topic slug fr-ai) for the Federal Data Stories newsletter.
 #
 # Stages: regex screen in code (src/fr_ai/patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks
 # and reasons, every quote checked word for word in code (src/fr_ai/classify.py). Hard cap per run:
@@ -7,7 +7,7 @@
 #
 # Secrets: BUTTONDOWN_API_KEY (draft/send), ANTHROPIC_API_KEY, PREVIEW_TO (test-copy address, kept out of logs).
 # A scheduled run SENDS only when the repository variable SEND_ENABLED is "true"; otherwise it saves a draft.
-name: AI safety in the Federal Register (weekly)
+name: AI news in the Federal Register (weekly)
 
 on:
   schedule:

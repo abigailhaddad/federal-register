@@ -18,6 +18,9 @@ import os
 import re
 
 from . import facts
+from .config import load as _cfg
+
+TOPIC = _cfg()["tag"]   # config/fr-ai.yaml
 
 HUB = "https://data-stories.abigailhaddad.com/fr-ai/#how"
 # The code link in the footer: this repo, from GITHUB_REPOSITORY in Actions, else the default.
@@ -156,4 +159,4 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
 
 
 def subject(start: dt.date) -> str:
-    return f"AI safety in the Federal Register: week of {week_label(start)}"
+    return f"{TOPIC}: week of {week_label(start)}"

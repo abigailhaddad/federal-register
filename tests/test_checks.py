@@ -59,7 +59,7 @@ def test_full_text_pass_needs_repeats():
 
 def test_subject_has_no_count():
     s = render.subject(dt.date(2026, 11, 16))
-    assert s == "AI safety in the Federal Register: week of Nov 16"
+    assert s == "AI news in the Federal Register: week of Nov 16"
 
 
 def test_ledger_cap_blocks_call():

@@ -1,7 +1,8 @@
-# Prompts and settings for the weekly 'AI safety in the Federal Register' email (fr-ai).
+# Prompts and settings for the weekly 'AI news in the Federal Register' email (fr-ai).
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/patterns.py.
+tag: AI news in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
 models:
   screen: claude-haiku-5-5
   pick: claude-sonnet-5-5
@@ -27,8 +28,8 @@ topics:
 - Defense technology
 - Other
 scope: |
-  The list is "AI safety in the Federal Register": documents that bear on the safety or security of AI and
-  of the things AI depends on or enables. In scope:
+  The list is "AI news in the Federal Register": documents about AI and the things AI depends on or enables.
+  In scope:
   (1) AI systems and their use, including by government (AI policy, standards and evaluation, NIST/CAISI work on
   AI, agency AI use, AI in adjudication or benefits decisions, surveys and data collections about AI use);
   (2) frontier compute and chip export controls (advanced semiconductors, chipmaking equipment, model weights,

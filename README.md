@@ -1,6 +1,6 @@
 # federal-register
 
-A daily mirror of the whole Federal Register on Hugging Face, and the weekly email "AI safety in the Federal Register".
+A daily mirror of the whole Federal Register on Hugging Face, and the weekly email "AI news in the Federal Register".
 
 ## Links
 
