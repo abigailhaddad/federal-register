@@ -28,6 +28,7 @@ class Ledger:
         self.cap = cap
         self.spent = 0.0
         self.calls: list[dict] = []
+        self.tier = "main"   # set by the run before each document; costs are reported per tier
 
     def worst_case(self, model: str, chars: int, max_tokens: int) -> float:
         pin, pout = PRICES[model]
@@ -44,7 +45,7 @@ class Ledger:
         out = getattr(usage, "output_tokens", 0) or 0
         cost = inp / 1e6 * pin + out / 1e6 * pout
         self.spent += cost
-        self.calls.append({"model": model, "purpose": purpose, "input_tokens": inp, "output_tokens": out,
+        self.calls.append({"model": model, "purpose": purpose, "tier": self.tier, "input_tokens": inp, "output_tokens": out,
                            "usd": round(cost, 5)})
 
     def summary(self) -> dict:
@@ -55,7 +56,10 @@ class Ledger:
             b["input_tokens"] += c["input_tokens"]
             b["output_tokens"] += c["output_tokens"]
             b["usd"] = round(b["usd"] + c["usd"], 5)
-        return {"cap_usd": self.cap, "spent_usd": round(self.spent, 4), "by_model": by}
+        tiers = {}
+        for c in self.calls:
+            tiers[c["tier"]] = round(tiers.get(c["tier"], 0.0) + c["usd"], 5)
+        return {"cap_usd": self.cap, "spent_usd": round(self.spent, 4), "by_model": by, "by_tier": tiers}
 
 
 _client = None

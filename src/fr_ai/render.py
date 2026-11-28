@@ -79,7 +79,11 @@ def numbers_outside_links(s: str) -> int:
     return len(re.findall(r"\d[\d,]*(?:\.\d+)?", no_links))
 
 
-def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str) -> str:
+def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str,
+         explored: list[dict] | None = None) -> str:
+    explored = explored or []
+    if not items:   # only explored items this week: the first one leads
+        items, explored = explored[:1], explored[1:]
     items = sorted(items, key=lambda i: lead_key(i, sent))
     lead, rest = items[0], items[1:]
     lead_text = lead_md(lead, sent)
@@ -101,6 +105,9 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
     if other:
         out.append("**Other documents**")
         out.append("\n".join(item_md(i, sent) for i in other))
+    if explored:
+        out.append("**Found outside the usual search**")
+        out.append("\n".join(item_md(i, sent) for i in explored))
     code_only = [i for i in items if i["pick"]["source"] == "code"]
     note = []
     if any_claude:

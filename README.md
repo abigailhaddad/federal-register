@@ -43,6 +43,11 @@ Regex screen in code ([`src/fr_ai/patterns.py`](src/fr_ai/patterns.py), one comm
 claude-haiku-5-5 screen -> claude-sonnet-5-5 picks and reasons -> code checks each quote word for word and
 writes all facts. `tests/test_recall.py` holds known positives that don't say "AI" (CIRCIA, BIS advanced
 computing rules, CISA critical-infrastructure notices and others); the screen must pass all of them.
+Exploration: each week a seeded, term-stratified sample of documents the main screen missed (25 matching the
+looser EXPLORE list in patterns.py, 8 matching nothing) gets the same classification; results go to
+`exploration/log.csv`, up to two in-scope finds go in the email under "Found outside the usual search", and
+terms that pass the threshold (3+ in-scope, 30%+, last 8 weeks) or frequent uncovered phrases in in-scope picks
+become GitHub issues labelled `screen-proposal`. Nothing edits the main patterns automatically.
 Method: [methods/fr-ai.md](methods/fr-ai.md). Schedule: Mondays 14:00 UTC (`.github/workflows/fr-ai-weekly.yml`).
 
 ```bash

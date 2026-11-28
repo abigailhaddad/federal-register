@@ -20,7 +20,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import classify, data, llm, render
+from . import classify, data, explore, llm, patterns, render
 from .screen import screen, screen_text
 
 TOPIC = "AI safety in the Federal Register"
@@ -45,42 +45,66 @@ def candidates(docs: list[dict]) -> list[dict]:
     return out
 
 
+def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
+    """Same classification for every tier: Haiku screen, then Sonnet pick (or the code fallback without the model)."""
+    d = c["doc"]
+    rec = {"document_number": d["document_number"], "type": d.get("type"), "title": d.get("title"),
+           "agency": render.agency(d), "html_url": d.get("html_url"), "tier": c["tier"], "stage": c.get("stage"),
+           "groups": c.get("groups", []), "broad_terms": c.get("broad_terms", []),
+           "hits": [{k: h.get(k) for k in ("group", "field", "match", "count")} for h in c.get("hits", [])][:20]}
+    hits = c.get("hits") or [{"group": "explore", "field": "title", "match": t, "context": ""} for t in c.get("broad_terms", [])]
+    if c["tier"] != "main" and not use_llm:
+        return rec   # exploration is only worth logging when Claude judged it
+    if use_llm:
+        sc = classify.screen_doc(d, hits, ledger)
+        rec["screen"] = sc
+        if not sc["relevant"]:
+            return rec
+        p = classify.pick_doc(d, hits, ledger)
+        if c["tier"] != "main" and p["source"] == "code":
+            p = {**p, "include": False}   # explored items go in the email only on Claude's checked judgment
+    else:
+        p = classify.fallback(d, hits, "no-llm", [])
+    rec["pick"] = p
+    return rec
+
+
 def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None) -> dict:
     docs = docs if docs is not None else data.week(start)
     cands = candidates(docs)
-    ledger = llm.Ledger(cap)
-    items, decisions = [], []
     for c in cands:
-        d = c["doc"]
-        rec = {"document_number": d["document_number"], "type": d.get("type"), "title": d.get("title"),
-               "agency": render.agency(d), "html_url": d.get("html_url"), "stage": c["stage"], "groups": c["groups"],
-               "hits": [{k: h.get(k) for k in ("group", "field", "match", "count")} for h in c["hits"]][:20]}
-        if use_llm:
-            sc = classify.screen_doc(d, c["hits"], ledger)
-            rec["screen"] = sc
-            if not sc["relevant"]:
-                decisions.append(rec)
-                continue
-            p = classify.pick_doc(d, c["hits"], ledger)
-        else:
-            p = classify.fallback(d, c["hits"], "no-llm", [])
-        rec["pick"] = p
+        c["tier"] = "main"
+    in_main = {c["doc"]["document_number"] for c in cands}
+    sampled = explore.sample([d for d in docs if d["document_number"] not in in_main], start.isoformat())
+    ledger = llm.Ledger(cap)
+    decisions, items, explored = [], [], []
+    for c in cands + sampled:   # main tier first, so a reached cap falls on exploration
+        ledger.tier = c["tier"]
+        rec = classify_one(c, use_llm, ledger)
         decisions.append(rec)
-        if p["include"]:
-            items.append({"doc": d, "pick": p})
+        p = rec.get("pick")
+        if p and p["include"]:
+            (items if c["tier"] == "main" else explored).append({"doc": c["doc"], "pick": p, "tier": c["tier"]})
+    explored.sort(key=lambda i: (-i["pick"]["consequence"], i["doc"]["document_number"]))
+    shown_explored = explored[:patterns.EMAIL_MAX_EXPLORED]
+    log = [explore.log_row(start.isoformat(), r, r["tier"], r["broad_terms"]) for r in decisions]
     meta = {"topic": TOPIC, "week_start": start.isoformat(), "week_end": (start + dt.timedelta(days=6)).isoformat(),
             "documents": len(docs), "regex_passed": len(cands),
             "regex_passed_fields": sum(1 for c in cands if c["stage"] == "fields"),
             "regex_passed_full_text": sum(1 for c in cands if c["stage"] == "full_text"),
-            "screen_kept": sum(1 for r in decisions if r.get("screen", {}).get("relevant", True)),
+            "screen_kept": sum(1 for r in decisions if r["tier"] == "main" and r.get("screen", {}).get("relevant", True)),
             "included": len(items), "included_by_code": sum(1 for i in items if i["pick"]["source"] == "code"),
+            "explore_sampled": sum(1 for c in sampled if c["tier"] == "explore"),
+            "control_sampled": sum(1 for c in sampled if c["tier"] == "control"),
+            "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
-            "llm": use_llm, "cost": ledger.summary(), "quiet": not items}
-    out = {"meta": meta, "decisions": decisions, "subject": None, "body": None}
-    if items:
+            "llm": use_llm, "cost": ledger.summary(), "quiet": not (items or shown_explored)}
+    out = {"meta": meta, "decisions": decisions, "log": log, "subject": None, "body": None}
+    if items or shown_explored:
         sent = eastern_today()
         out["subject"] = render.subject(start)
-        out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items), llm.PICK_MODEL)
+        out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
+                                  llm.PICK_MODEL, explored=shown_explored)
     return out
 
 
@@ -92,6 +116,10 @@ def main(argv=None) -> int:
     ap.add_argument("--preview-to", action="append", default=[])
     ap.add_argument("--example", action="store_true")
     ap.add_argument("--no-llm", action="store_true")
+    ap.add_argument("--log", type=Path, default=explore.LOG,
+                    help="exploration log to update (only when the model ran)")
+    ap.add_argument("--open-issues", action="store_true",
+                    help="open GitHub issues for screen proposals (needs GITHUB_TOKEN)")
     ap.add_argument("--cap", type=float, default=llm.WEEKLY_CAP, help="hard dollar cap on model calls for the run")
     a = ap.parse_args(argv)
     if a.preview_to and a.mode != "draft":
@@ -110,7 +138,14 @@ def main(argv=None) -> int:
     stem.with_suffix(".json").write_text(json.dumps({"meta": e["meta"], "decisions": e["decisions"]}, indent=1,
                                                     ensure_ascii=False, default=str))
     print(json.dumps({k: e["meta"][k] for k in ("week_start", "documents", "regex_passed", "screen_kept", "included",
-                                                "included_by_code", "quiet")} | {"usd": e["meta"]["cost"]["spent_usd"]}))
+                                                "included_by_code", "explore_sampled", "control_sampled",
+                                                "explored_in_scope", "quiet")} | {"cost": e["meta"]["cost"]}))
+    if use_llm:
+        explore.write_log(e["log"], a.log)
+        props = explore.proposals(explore.read_log(a.log), eastern_today())
+        print(json.dumps({"proposals": [t for t, _ in props]}))
+        if a.open_issues:
+            print(json.dumps({"issues_opened": explore.open_issues(props)}))
     if e["meta"]["quiet"]:
         return 0
     stem.with_suffix(".md").write_text(e["subject"] + "\n\n" + e["body"])

@@ -138,3 +138,50 @@ FULL_TEXT: list[tuple[str, str, int, bool]] = [
     ("biosecurity / select agents", r"biosecurity|select agents?|gain[- ]of[- ]function|dual[- ]use research", 1, False),
     ("ECCN", r"\bECCNs?\b|\b[0-9][A-E][0-9]{3}\b", 2, True),
 ]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# EXPLORATION. Looser terms, used only to sample documents the screen above missed (explore.py). Each week a
+# capped random sample of documents that match one of these, plus a few that match nothing at all, goes through
+# the same Claude classification. Every result is logged in exploration/log.csv. When a term here keeps turning
+# up in-scope documents (at least 3, and at least 30% of its sampled documents, over the last 8 weeks), the
+# weekly run opens a GitHub issue proposing to move it up into GROUPS. Nothing moves automatically.
+# Matched against the same fields as GROUPS (title, abstract, action, headings, agencies, topics, CFR parts).
+EXPLORE: dict[str, str] = {
+    "automated": r"\bautomat",
+    "algorithm": r"algorithm",
+    "model": r"\bmodel(?:s|ing|ling)?\b",
+    "autonomous": r"autonom",
+    "synthetic": r"synthetic",
+    "compute": r"\bcomput",
+    "chips": r"\bchips?\b|microelectronic",
+    "cloud": r"\bcloud\b",
+    "critical infrastructure": r"critical infrastructure",
+    "resilience": r"resilien",
+    "biological": r"biolog",
+    "laboratory": r"laborator",
+    "data": r"\bdata\b|database|dataset",
+    "digital": r"\bdigital",
+    "software": r"software",
+    "network": r"\bnetwork",
+    "electronic": r"electronic",
+    "technology": r"technolog",
+    "sensor": r"\bsensor|surveillance|monitoring system",
+    "satellite": r"satellite|spectrum",
+    "privacy": r"privacy|personal information|personally identifiable",
+    "robot": r"robot",
+    "simulation": r"simulat",
+    "telecommunications": r"telecommunicat|broadband|wireless",
+    "power demand": r"electric(?:ity)? (?:demand|load)|power plant|generating (?:unit|facilit)|transmission line",
+    "research security": r"research security|foreign talent|foreign (?:country|entity) of concern",
+    "national security": r"national security|national defense|defense production",
+    "detection": r"\bdetect|screening",
+    "safety standard": r"safety standard|performance standard|testing procedure",
+}
+
+EXPLORE_SAMPLE = 25    # documents per week that miss GROUPS but match EXPLORE
+CONTROL_SAMPLE = 8     # documents per week that match nothing (pure control)
+PROMOTE_MIN_HITS = 3   # in-scope documents a term needs over the window ...
+PROMOTE_MIN_RATE = 0.30  # ... and the share of its sampled documents that were in scope
+PROMOTE_WEEKS = 8
+EMAIL_MAX_EXPLORED = 2  # explored in-scope items shown in the email, marked "found outside the usual search"
