@@ -29,4 +29,4 @@ fr-ai --week 2026-11-16 --mode dry-run # build one week's email; needs ANTHROPIC
 
 ## License
 
-Federal Register content is a U.S. government work. No license file has been added for the code.
+Code: [MIT](LICENSE). Federal Register content is a U.S. government work.
