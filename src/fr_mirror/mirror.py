@@ -290,7 +290,10 @@ def build_month(y: int, m: int, through: dt.date, log=print) -> tuple[pa.Table, 
         "rows": len(ordered), "unique_document_numbers": len({r["document_number"] for r in ordered}),
         "facet_total": sum(v for v in facet.values()), "days": day_checks, "days_with_problems": problems,
         "text_ok": sum(1 for r in ordered if r["text_status"] == "ok"), "text_failures": failures,
-        "complete": not problems and days[-1] == dt.date(y, m, calendar.monthrange(y, m)[1]),
+        # transient text errors (429, timeouts) keep a month incomplete so the backfill comes back for them;
+        # permanent ones (404, empty file) don't
+        "complete": (not problems and days[-1] == dt.date(y, m, calendar.monthrange(y, m)[1])
+                     and not any((f["text_status"] or "").startswith("error") for f in failures)),
     }
     return table, check
 

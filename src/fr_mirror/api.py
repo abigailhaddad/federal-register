@@ -34,7 +34,7 @@ class FetchError(RuntimeError):
     pass
 
 
-def get(url: str, params=None, tries: int = 6, timeout: int = 60) -> requests.Response:
+def get(url: str, params=None, tries: int = 8, timeout: int = 60) -> requests.Response:
     """GET with retries. Returns the response for 200 and 404 (404 is an answer, not a transient error)."""
     last = None
     for i in range(tries):
@@ -47,9 +47,13 @@ def get(url: str, params=None, tries: int = 6, timeout: int = 60) -> requests.Re
                 last = f"redirect to {r.headers.get('location')}"
             else:
                 last = f"HTTP {r.status_code}"
+                ra = r.headers.get("retry-after", "")
+                if r.status_code == 429 and ra.isdigit():
+                    time.sleep(min(300, int(ra)))
+                    continue
         except requests.RequestException as exc:
             last = f"{type(exc).__name__}: {exc}"
-        time.sleep(min(60, 2 ** i + 0.5))
+        time.sleep(min(120, 2 ** (i + 1) + 1))
     raise FetchError(f"{url} failed after {tries} tries: {last}")
 
 
@@ -115,7 +119,7 @@ def raw_text(url: str) -> tuple[str | None, str]:
     if not url:
         return None, "no raw_text_url"
     try:
-        r = get(url, tries=5)
+        r = get(url, tries=8)
     except FetchError as exc:
         return None, f"error: {exc}"
     if r.status_code == 404:
