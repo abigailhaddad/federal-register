@@ -14,11 +14,14 @@ Items Claude marked "passing" never appear in the email; they are in the week's 
 from __future__ import annotations
 
 import datetime as dt
+import os
 import re
 
 from . import facts
 
 HUB = "https://data-stories.abigailhaddad.com/fr-ai/#how"
+# The code link in the footer: this repo, from GITHUB_REPOSITORY in Actions, else the default.
+REPO_URL = "https://github.com/" + (os.environ.get("GITHUB_REPOSITORY") or "abigailhaddad/federal-register")
 SECTIONS = [("Rule", "Rules"), ("Proposed Rule", "Proposed rules"), ("Presidential Document", "Presidential documents"),
             ("Notice", "Notices")]
 TYPE_RANK = {"Rule": 0, "Presidential Document": 1, "Proposed Rule": 2, "Notice": 3}
@@ -147,7 +150,7 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
             sec.sort(key=lambda i: lead_key(i, sent))
             out.append(f"**{heading}**")
             out.extend(item_md(i, sent) for i in sec)
-    note = (["Written with Claude."] if any_claude else []) + [f"[How this is made]({HUB})"]   # model and checks: methods page
+    note = (["Written with Claude."] if any_claude else []) + [f"[How this is made]({HUB}) · [Code]({REPO_URL})"]
     out.append("---\n" + " ".join(note))
     return "\n\n".join(out) + "\n"
 

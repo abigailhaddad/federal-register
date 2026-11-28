@@ -169,7 +169,8 @@ def test_lead_has_no_quote_and_footer_describes_the_check():
     b = render.body([item(doc(), quote="a license will be required to export advanced semiconductors")],
                     dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
     assert "a license will be required" not in b and "\n> " not in b
-    assert b.rstrip().endswith("---\nWritten with Claude. [How this is made](https://data-stories.abigailhaddad.com/fr-ai/#how)")
+    assert b.rstrip().endswith("---\nWritten with Claude. [How this is made](https://data-stories.abigailhaddad.com/fr-ai/#how)"
+                               " · [Code](https://github.com/abigailhaddad/federal-register)")
 
 
 def test_short_quote_keeps_short_ones_and_strips_footnote_markers():
@@ -181,7 +182,8 @@ def test_short_quote_keeps_short_ones_and_strips_footnote_markers():
 # 8. footer
 def test_footer_kept():
     b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
-    assert b.rstrip().split("\n")[-1] == "Written with Claude. [How this is made](https://data-stories.abigailhaddad.com/fr-ai/#how)"
+    assert b.rstrip().split("\n")[-1] == ("Written with Claude. [How this is made](https://data-stories.abigailhaddad.com/fr-ai/#how)"
+                                           " · [Code](https://github.com/abigailhaddad/federal-register)")
 
 
 # exploration items: no special heading, normal section, never the lead
