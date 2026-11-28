@@ -70,7 +70,7 @@ class Pick(BaseModel):
     says_what_it_does: bool = Field(description="False if the document text given is too thin to say concretely "
                                                 "what it does (for example a bare meeting notice or a title-only "
                                                 "listing).")
-    why: str = Field(description="One plain sentence of at most 25 words (aim for 15 to 20) saying what the document does, leading "
+    why: str = Field(description="One plain sentence of at most 20 words saying what the document does, leading "
                                  "with the action: 'Requires a license to send advanced chips to data centers in "
                                  "Malaysia, Singapore and three other countries'; 'Asks the public how agency judges "
                                  "should be allowed to use generative AI'. Say what it does, not why it matters. "
@@ -233,7 +233,7 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
         problems.append("quote longer than 45 words")
     n = len(p.why.split())
     if n > 25:
-        problems.append(f"sentence longer than 25 words (it has {n}; write 20 or fewer)")
+        problems.append(f"sentence longer than 25 words (it has {n}; write 18 or fewer)")
     missing = [n for n in names_in(p.why) if not name_in_source(n, source)]
     if missing:
         problems.append(f"names not in the document: {missing}")

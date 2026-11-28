@@ -71,3 +71,10 @@ def test_ledger_cap_blocks_call():
     raise AssertionError("cap not enforced")
 
 
+
+
+def test_quote_survives_gpo_page_and_footnote_markers():
+    text = ("requesting public input on the use of generative artificial intelligence,\\1\\ by agency\n[[Page 74535]]\n"
+            "adjudicators and other personnel. Comments by January 19,\n-----------------------\n2027.")
+    assert llm.quote_in("generative artificial intelligence, by agency adjudicators and other personnel", text)
+    assert llm.quote_in("Comments by January 19, 2027", text, min_words=3)

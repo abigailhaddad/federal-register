@@ -93,6 +93,9 @@ def parse(model: str, output_cls, system: str, user: str, ledger: Ledger, purpos
 def norm(s: str) -> str:
     s = (s or "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = s.replace("—", "-").replace("–", "-").replace("­", "")
+    s = re.sub(r"\[\[Page \d+\]\]", " ", s)            # GPO page markers
+    s = re.sub(r"\\\d+\\", "", s)                      # GPO footnote markers (\1\)
+    s = re.sub(r"-{5,}", " ", s)                          # separator lines (a date split across a page)
     s = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", s)   # words hyphenated across a line break in GPO text
     return re.sub(r"\s+", " ", s).strip().lower()
 
