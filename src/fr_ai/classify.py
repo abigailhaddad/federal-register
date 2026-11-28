@@ -114,7 +114,7 @@ def hits_text(hits: list[dict]) -> str:
 SUMMARY_RX = re.compile(r"\bSUMMARY:", re.I)
 
 
-def excerpt(doc: dict, hits: list[dict], budget: int = 18000) -> str:
+def excerpt(doc: dict, hits: list[dict], budget: int = 18000, first: int = 6000) -> str:
     """The summary section and the passages around each screen hit, from the full text, within `budget` chars."""
     text = doc.get("full_text") or ""
     if not text:
@@ -122,7 +122,10 @@ def excerpt(doc: dict, hits: list[dict], budget: int = 18000) -> str:
     parts = []
     m = SUMMARY_RX.search(text)
     start = m.start() if m else 0
-    parts.append(text[start:start + 6000])
+    if not m:   # no SUMMARY: skip GPO's page header, start at the agency heading
+        h = re.search(r"\n-{20,}\n", text)
+        start = h.end() if h else 0
+    parts.append(text[start:start + min(first, budget)])
     used = len(parts[0])
     terms = {h["match"] for h in hits if h.get("match") and h["group"] not in ("agency", "rin")}
     for t in sorted(terms, key=len, reverse=True):
@@ -131,7 +134,7 @@ def excerpt(doc: dict, hits: list[dict], budget: int = 18000) -> str:
             continue
         for mm in list(rx.finditer(text))[:2]:
             a, b = max(0, mm.start() - 700), min(len(text), mm.end() + 700)
-            if a >= start and b <= start + 6000:
+            if a >= start and b <= start + min(first, budget):
                 continue
             chunk = text[a:b]
             if used + len(chunk) > budget:
@@ -142,7 +145,8 @@ def excerpt(doc: dict, hits: list[dict], budget: int = 18000) -> str:
 
 
 def screen_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
-    user = header(doc) + "\n\nWhy the code screen passed it:\n" + hits_text(hits)
+    user = (header(doc) + "\n\nWhy the code screen passed it:\n" + hits_text(hits) +
+            "\n\nStart of the document text:\n" + excerpt(doc, hits, budget=2500, first=2500))
     try:
         r = llm.parse(llm.SCREEN_MODEL, Screen, SCREEN_SYSTEM, user, ledger, f"screen {doc['document_number']}",
                       max_tokens=1500, effort="low")

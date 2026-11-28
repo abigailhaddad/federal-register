@@ -32,16 +32,19 @@ def eastern_today() -> dt.date:
 
 
 def candidates(docs: list[dict]) -> list[dict]:
+    """Documents the regex passes: on their fields, or else on their full text. Full-text hits are attached either
+    way, so the models see why a document matters even when its title says only "Information Collection"."""
     out = []
     for d in docs:
         s = screen(d)
-        hits = s["hits"]
-        stage = "fields"
-        if not s["passed"]:
-            hits = screen_text(d.get("full_text"))
-            stage = "full_text"
-        if hits:
-            out.append({"doc": d, "hits": hits, "stage": stage, "groups": sorted({h["group"] for h in hits})})
+        ft = screen_text(d.get("full_text"))
+        if s["passed"]:
+            hits, stage = s["hits"] + ft, "fields"
+        elif ft:
+            hits, stage = ft, "full_text"
+        else:
+            continue
+        out.append({"doc": d, "hits": hits, "stage": stage, "groups": sorted({h["group"] for h in hits})})
     return out
 
 

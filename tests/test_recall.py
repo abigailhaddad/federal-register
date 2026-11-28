@@ -71,3 +71,12 @@ def test_negatives_are_named_in_the_prompt():
     from fr_ai import classify
     for phrase in ("submarine-cable", "open-meeting agenda", "zoo animals", "arms-sale", "SIM-swap", "VPN"):
         assert phrase in classify.PICK_SYSTEM
+
+
+def test_full_text_hits_ride_along_with_field_hits():
+    from fr_ai import run
+    d = {"document_number": "2026-23720", "title": "Streamlined Supply Chain Information Collection Request",
+         "agency_names": ["National Institute of Standards and Technology"],
+         "full_text": "applicants to the CHIPS Program Office funding opportunity for semiconductor materials"}
+    (c,) = run.candidates([d])
+    assert c["stage"] == "fields" and "full_text" in c["groups"]
