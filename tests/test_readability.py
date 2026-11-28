@@ -124,18 +124,33 @@ def test_failed_checks_go_to_full_list_not_email(monkeypatch):
     assert "2026-23644" in e["full_list"] and "failed the checks" in e["full_list"]
 
 
-# 6. passing mentions
-def test_passing_items_are_one_liners_and_never_lead():
+# 6. passing mentions: never in the email (house rule), full list only
+def test_passing_items_never_appear_in_the_email():
     big = item(doc("1", "Rule", "Comprehensive Regulations To Uncover Suspicious Healthcare"), cons=3, central="passing",
                why="Bars routing Exchange traffic through servers outside the United States.")
     small = item(doc("2", "Notice", "Policies on the Use of Generative Super Intelligence in Agency Adjudication",
                      agencies=[{"name": "Administrative Conference of the United States", "id": 3, "parent_id": None}]),
                  cons=2, central="main", why="Requests comment on policies for generative AI in adjudication.")
-    b = render.body([big, small], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    found = item(doc("3", "Notice", "Passing explored notice"), central="passing", why="Mentions chips once.")
+    b = render.body([big, small], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
     assert b.startswith("The Administrative Conference of the United States published a notice")
-    also = b.split("**Also in the Register**")[1]
-    assert also.lstrip().startswith("- [Comprehensive Regulations To Uncover Suspicious Healthcare]")
-    assert "\n- [" not in b.split("**Also in the Register**")[0]   # no other one-liners above
+    assert "Also in the Register" not in b and "Comprehensive Regulations" not in b and "Passing explored" not in b
+    assert not hasattr(render, "also_md")
+
+
+def test_week_with_only_passing_items_is_quiet(monkeypatch):
+    d = doc(full_text="SUMMARY: This rule revises controls on advanced computing items and semiconductors.")
+
+    def fake(model, cls, system, user, ledger, purpose, max_tokens, effort):
+        if cls is classify.Screen:
+            return classify.Screen(relevant=True, reason="ok")
+        return classify.Pick(says_what_it_does=True, include=True, topic="Other", why="Revises chip export controls.",
+                             quote="This rule revises controls on advanced computing items and semiconductors",
+                             consequence=2, centrality="passing")
+    monkeypatch.setattr(llm, "parse", fake)
+    e = run.build(dt.date(2026, 11, 16), True, 2.0, [d])
+    assert e["meta"]["quiet"] and e["body"] is None
+    assert "passing mention" in e["full_list"]
 
 
 # 7. entries on separate lines, short quotes

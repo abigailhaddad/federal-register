@@ -80,6 +80,8 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
         p, sc = r.get("pick") or {}, r.get("screen") or {}
         if r.get("full_list_only"):
             status = f"not in the email: Claude's answer failed the checks ({'; '.join(p.get('problems') or [])})"
+        elif p.get("include") and p.get("centrality") == "passing":
+            status = "not in the email: passing mention"
         elif p.get("include"):
             status = f"in the email ({p.get('centrality', '?')})"
         elif p:
@@ -120,7 +122,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         if p and p["include"]:
             (items if c["tier"] == "main" else explored).append({"doc": c["doc"], "pick": p, "tier": c["tier"]})
     explored.sort(key=lambda i: (-i["pick"]["consequence"], i["doc"]["document_number"]))
-    shown_explored = explored[:patterns.EMAIL_MAX_EXPLORED]
+    shown_explored = [i for i in explored if i["pick"].get("centrality") != "passing"][:patterns.EMAIL_MAX_EXPLORED]
+    emailable = [i for i in items if i["pick"].get("centrality") != "passing"]   # passing mentions: full list only
     log = [explore.log_row(start.isoformat(), r, r["tier"], r["broad_terms"]) for r in decisions]
     meta = {"topic": TOPIC, "week_start": start.isoformat(), "week_end": (start + dt.timedelta(days=6)).isoformat(),
             "documents": len(docs), "regex_passed": len(cands),
@@ -134,10 +137,10 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             "control_sampled": sum(1 for c in sampled if c["tier"] == "control"),
             "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
-            "llm": use_llm, "cost": ledger.summary(), "quiet": not (items or shown_explored)}
+            "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored)}
     out = {"meta": meta, "decisions": decisions, "log": log, "subject": None, "body": None,
            "full_list": full_list(decisions, start)}
-    if items or shown_explored:
+    if emailable or shown_explored:
         sent = eastern_today()
         out["subject"] = render.subject(start)
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),

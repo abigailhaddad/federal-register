@@ -9,7 +9,7 @@ Layout of an entry (three lines, so nothing runs on):
 
 The supporting quote Claude returns is checked word for word but appears only in the full list.
 
-Items Claude marked "passing" go in a one-line "Also in the Register" list and never lead.
+Items Claude marked "passing" never appear in the email; they are in the week's full list only.
 """
 from __future__ import annotations
 
@@ -105,11 +105,6 @@ def item_md(item: dict, sent: dt.date) -> str:
     return "  \n".join([link(d), facts_line(d, sent), p["why"]])
 
 
-def also_md(item: dict) -> str:
-    d, p = item["doc"], item["pick"]
-    return f"- {link(d)} ({facts.agency_short(d)} {TYPE_WORD.get(d.get('type'), 'document')}): {p['why']}"
-
-
 def lead_md(item: dict, sent: dt.date) -> str:
     d, p = item["doc"], item["pick"]
     who = facts.agency_long(d)
@@ -130,12 +125,11 @@ def numbers_outside_links(s: str) -> int:
 def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str,
          explored: list[dict] | None = None) -> str:
     # Explored items (found by sampling outside the regex) sit in their normal section like any other item,
-    # but never lead; passing items from either tier go to "Also in the Register".
+    # but never lead.
     explored = explored or []
     full = sorted([i for i in items if centrality(i) != "passing"], key=lambda i: lead_key(i, sent))
     extra = [i for i in explored if centrality(i) != "passing"]
-    passing = sorted([i for i in items + explored if centrality(i) == "passing"],
-                     key=lambda i: (TYPE_RANK.get(i["doc"].get("type"), 4), i["doc"]["document_number"]))
+    # Passing mentions never appear in the email (house rule, 2026-11-28); they are in the full list only.
     out = []
     if full or extra:
         lead, rest = (full[0], full[1:] + extra) if full else (None, extra)
@@ -153,9 +147,6 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
             sec.sort(key=lambda i: lead_key(i, sent))
             out.append(f"**{heading}**")
             out.extend(item_md(i, sent) for i in sec)
-    if passing:
-        out.append("**Also in the Register**")
-        out.append("\n".join(also_md(i) for i in passing))
     note = (["Written with Claude."] if any_claude else []) + [f"[How this is made]({HUB})"]   # model and checks: methods page
     out.append("---\n" + " ".join(note))
     return "\n\n".join(out) + "\n"
