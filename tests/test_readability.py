@@ -194,6 +194,7 @@ def test_publish_example_writes_post_with_note_and_no_email(tmp_path, monkeypatc
     text = p.read_text()
     assert p == tmp_path / "posts" / "fr-ai" / "2026-11-16.md"
     assert 'subject: "AI safety in the Federal Register: week of Nov 16"' in text and "[Example]" not in text
+    assert "\nexample: true\n" in text.split("---\n", 2)[1] + "\n"
     body = text.split("---\n", 2)[2]
     assert body.startswith("*Example edition: built from the week of Nov 16–22 before the first email went out.*\n\n"
                            "Commerce's Bureau of Industry and Security issued a rule")

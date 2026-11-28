@@ -12,7 +12,8 @@ from pathlib import Path
 SENT = {"about_to_send", "in_flight", "sent", "scheduled", "imported"}
 
 
-def write_post(root: Path, topic: str, slug: str, week: str, subject: str, body: str, sent_at: str | None = None) -> Path:
+def write_post(root: Path, topic: str, slug: str, week: str, subject: str, body: str, sent_at: str | None = None,
+               example: bool = False) -> Path:
     sent_at = sent_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     path = root / "posts" / slug / f"{week}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -23,6 +24,7 @@ def write_post(root: Path, topic: str, slug: str, week: str, subject: str, body:
         f"week: {week}",
         f"subject: {json.dumps(subject, ensure_ascii=False)}",
         f"sent_at: {sent_at}",
+        *(["example: true"] if example else []),   # the hub labels it "Example edition", not "Sent <date>"
         "---",
     ])
     path.write_text(front + "\n" + body.rstrip("\n") + "\n", encoding="utf-8")

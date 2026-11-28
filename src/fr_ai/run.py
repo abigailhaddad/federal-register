@@ -162,7 +162,7 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
         raise SystemExit(f"{email_md} doesn't look like an fr-ai email")
     if f"week of {render.week_label(start)}" not in subject:
         raise SystemExit(f"{email_md} is for another week ({subject})")
-    return write_post(root, TOPIC, SLUG, str(start), subject, example_note(start) + "\n\n" + body)
+    return write_post(root, TOPIC, SLUG, str(start), subject, example_note(start) + "\n\n" + body, example=True)
 
 
 def main(argv=None) -> int:
