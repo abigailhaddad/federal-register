@@ -95,3 +95,17 @@ def test_log_merge_replaces_same_week_and_document(tmp_path):
 def test_thresholds_are_the_agreed_ones():
     assert (patterns.PROMOTE_MIN_HITS, patterns.PROMOTE_MIN_RATE, patterns.PROMOTE_WEEKS) == (3, 0.30, 8)
     assert patterns.EMAIL_MAX_EXPLORED <= 2
+
+
+def test_rerunning_a_week_never_inflates_proposals(tmp_path):
+    """Nov 16 was run many times on 2026-11-28; each (week, document) must count once."""
+    p = tmp_path / "log.csv"
+    one = [row("2026-11-16", f"a{i}", "automated", i < 2) for i in range(6)]   # 2 of 6 in scope: below threshold
+    for _ in range(5):                                                          # five reruns of the same week
+        explore.write_log(one, p)
+    rows = explore.read_log(p)
+    assert len(rows) == 6
+    dup = rows + rows + rows                                                    # even if a file had duplicates
+    st = explore.term_stats(explore.recent(explore.latest(dup), dt.date(2026, 11, 30)))
+    assert st["automated"]["sampled"] == 6 and st["automated"]["in_scope"] == 2
+    assert explore.proposals(dup, dt.date(2026, 11, 30)) == [] or all("automated" not in t for t, _ in explore.proposals(dup, dt.date(2026, 11, 30)))

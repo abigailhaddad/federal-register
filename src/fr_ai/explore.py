@@ -75,11 +75,20 @@ def read_log(path: Path = LOG) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def latest(rows: list[dict]) -> list[dict]:
+    """One row per (week, document): the last one given wins. Re-running a week (dry runs, examples) must not
+    count its documents twice."""
+    out: dict[tuple[str, str], dict] = {}
+    for r in rows:
+        out[(r["week"], r["document_number"])] = r
+    return list(out.values())
+
+
 def write_log(rows: list[dict], path: Path = LOG) -> None:
     """Merge rows into the log, replacing any earlier row for the same week and document."""
     old = read_log(path)
     new_keys = {(r["week"], r["document_number"]) for r in rows}
-    merged = [r for r in old if (r["week"], r["document_number"]) not in new_keys] + rows
+    merged = latest([r for r in old if (r["week"], r["document_number"]) not in new_keys] + rows)
     merged.sort(key=lambda r: (r["week"], r["tier"], r["document_number"]))
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
@@ -214,7 +223,7 @@ def phrase_proposal(ph: str, rs: list[dict], weeks: int = patterns.PROMOTE_WEEKS
 
 
 def proposals(rows: list[dict], today: dt.date) -> list[tuple[str, str]]:
-    rr = recent(rows, today)
+    rr = recent(latest(rows), today)
     stats = term_stats(rr)
     out = [term_proposal(t, stats[t]) for t in promotable(stats)]
     out += [phrase_proposal(ph, rs) for ph, rs in mined_terms(rr)]
