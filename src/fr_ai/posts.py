@@ -24,7 +24,7 @@ def write_post(root: Path, topic: str, slug: str, week: str, subject: str, body:
         f"week: {week}",
         f"subject: {json.dumps(subject, ensure_ascii=False)}",
         f"sent_at: {sent_at}",
-        *(["example: true"] if example else []),   # the hub labels it "Example edition", not "Sent <date>"
+        *(["example: true"] if example else []),   # never emailed: the hub shows the week, not a sent date
         "---",
     ])
     path.write_text(front + "\n" + body.rstrip("\n") + "\n", encoding="utf-8")

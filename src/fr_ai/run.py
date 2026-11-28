@@ -145,15 +145,10 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     return out
 
 
-def example_note(start: dt.date) -> str:
-    end = start + dt.timedelta(days=6)
-    span = f"{start:%b} {start.day}–{end.day}" if start.month == end.month else f"{start:%b} {start.day}–{end:%b} {end.day}"
-    return f"*Example edition: built from the week of {span} before the first email went out.*"
-
-
 def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> Path:
     """posts/fr-ai/<week>.md from an approved example's email file (first line subject, blank line, body).
-    The body is published exactly as approved, with the example note on top. Nothing is emailed."""
+    The body is published exactly as approved. Front matter gets example: true (the hub then shows the week
+    instead of a sent date). Nothing is emailed."""
     from .posts import write_post
     text = email_md.read_text(encoding="utf-8")
     subject, _, body = text.partition("\n\n")
@@ -162,7 +157,7 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
         raise SystemExit(f"{email_md} doesn't look like an fr-ai email")
     if f"week of {render.week_label(start)}" not in subject:
         raise SystemExit(f"{email_md} is for another week ({subject})")
-    return write_post(root, TOPIC, SLUG, str(start), subject, example_note(start) + "\n\n" + body, example=True)
+    return write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
 
 
 def main(argv=None) -> int:
@@ -179,7 +174,7 @@ def main(argv=None) -> int:
                     help="open GitHub issues for screen proposals (needs GITHUB_TOKEN)")
     ap.add_argument("--publish-example", type=Path, metavar="EMAIL_MD",
                     help="write this already-built email (out/<week>_fr-ai.md from an approved example run) to "
-                         "posts/fr-ai/<week>.md for the hub, with an 'Example edition' note on top; emails no one")
+                         "posts/fr-ai/<week>.md for the hub (front matter example: true); emails no one")
     ap.add_argument("--cap", type=float, default=llm.WEEKLY_CAP, help="hard dollar cap on model calls for the run")
     a = ap.parse_args(argv)
     if a.preview_to and a.mode != "draft":

@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
       publish_example_from_run:
-        description: "Run id of an APPROVED example run: publish its email to posts/ for the hub, with an 'Example edition' note. Emails no one. Needs week."
+        description: "Run id of an APPROVED example run: publish its email to posts/ for the hub, exactly as approved. Emails no one. Needs week."
         required: false
 
 permissions:
