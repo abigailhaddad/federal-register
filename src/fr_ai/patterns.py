@@ -137,6 +137,9 @@ FULL_TEXT: list[tuple[str, str, int, bool]] = [
     ("semiconductors", r"semiconductor", 2, False),
     ("biosecurity / select agents", r"biosecurity|select agents?|gain[- ]of[- ]function|dual[- ]use research", 1, False),
     ("ECCN", r"\bECCNs?\b|\b[0-9][A-E][0-9]{3}\b", 2, True),
+    # Added 2026-11-27 after the recall check: an FAA petition for an "Autonomous Aerial Light" drone and
+    # arms-sale notices describing autonomous targeting said "autonomous" only in the body.
+    ("autonomous", r"\bautonomous(?:ly)?\b", 1, False),
 ]
 
 
