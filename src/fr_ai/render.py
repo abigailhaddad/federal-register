@@ -33,9 +33,17 @@ def agency(doc: dict) -> str:
     return " and ".join(dict.fromkeys(names))
 
 
+def bad_comment_date(doc: dict) -> bool:
+    """FederalRegister.gov sometimes parses the deadline's year wrong when the date breaks across a page
+    (2026-23539: the document says January 19, 2027; the API says 2026-01-19). A deadline before the
+    publication date can't be right, so it isn't shown as a date."""
+    c, p = doc.get("comments_close_on"), doc.get("publication_date")
+    return bool(c and p and c < p)
+
+
 def open_comments(doc: dict, sent: dt.date) -> bool:
     c = doc.get("comments_close_on")
-    return bool(c) and dt.date.fromisoformat(c) >= sent
+    return bool(c) and not bad_comment_date(doc) and dt.date.fromisoformat(c) >= sent
 
 
 def lead_key(item: dict, sent: dt.date):
@@ -52,7 +60,9 @@ def facts_line(doc: dict, sent: dt.date) -> str:
     bits = [agency(doc), f"published {day(doc.get('publication_date'))}"]
     if doc.get("type") == "Rule" and doc.get("effective_on"):
         bits.append(f"effective {day(doc['effective_on'])}")
-    if doc.get("comments_close_on"):
+    if bad_comment_date(doc):
+        bits.append("comment deadline in the document (FederalRegister.gov lists a date before publication)")
+    elif doc.get("comments_close_on"):
         word = "comments due" if open_comments(doc, sent) else "comments closed"
         bits.append(f"{word} {day(doc['comments_close_on'])}")
     return "; ".join(bits)

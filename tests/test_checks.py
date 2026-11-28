@@ -82,3 +82,10 @@ def test_ledger_cap_blocks_call():
     except llm.CapReached:
         return
     raise AssertionError("cap not enforced")
+
+
+def test_comment_date_before_publication_is_not_shown():
+    d = {**DOC, "publication_date": "2026-11-19", "comments_close_on": "2026-01-19"}   # 2026-23539 as the API has it
+    line = render.facts_line(d, dt.date(2026, 11, 24))
+    assert "Jan 19" not in line and "lists a date before publication" in line
+    assert not render.open_comments(d, dt.date(2026, 11, 24))
