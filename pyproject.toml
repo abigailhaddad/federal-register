@@ -9,6 +9,7 @@ dependencies = [
     "huggingface_hub>=0.34",
     "anthropic>=0.75",
     "pydantic>=2.7",
+    "pyyaml>=6",
     "topic-mail @ git+https://github.com/abigailhaddad/topic-mail@dcd7fd5",
 ]
 

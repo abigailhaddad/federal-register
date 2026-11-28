@@ -40,8 +40,9 @@ HF_TOKEN=... fr-mirror backfill --from-year 1994 --minutes 330
 ## The weekly topic (`src/fr_ai`)
 
 Regex screen in code ([`src/fr_ai/patterns.py`](src/fr_ai/patterns.py), one commented group per topic) ->
-claude-haiku-5-5 screen -> claude-sonnet-5-5 picks and reasons -> code checks each quote word for word and
-writes all facts. `tests/test_recall.py` holds known positives that don't say "AI" (CIRCIA, BIS advanced
+screen model -> pick model -> code checks. Prompts, scope, models and the cost cap are in
+[`config/fr-ai.yaml`](config/fr-ai.yaml). Each week's full list (every document Claude read, its decision and
+the supporting passage) is committed to [`lists/`](lists/). `tests/test_recall.py` holds known positives that don't say "AI" (CIRCIA, BIS advanced
 computing rules, CISA critical-infrastructure notices and others); the screen must pass all of them.
 Exploration: each week a seeded, term-stratified sample of documents the main screen missed (25 matching the
 looser EXPLORE list in patterns.py, 8 matching nothing) gets the same classification; results go to

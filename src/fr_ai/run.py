@@ -201,6 +201,9 @@ def main(argv=None) -> int:
                                                 "included_by_code", "explore_sampled", "control_sampled",
                                                 "explored_in_scope", "passing", "full_list_only", "quiet")} | {"cost": e["meta"]["cost"]}))
     if use_llm:
+        lists = Path("lists")
+        lists.mkdir(exist_ok=True)
+        (lists / f"{start}.md").write_text(e["full_list"])   # the week's full list, committed by the workflow
         explore.write_log(e["log"], a.log)
         props = explore.proposals(explore.read_log(a.log), eastern_today())
         print(json.dumps({"proposals": [t for t, _ in props]}))

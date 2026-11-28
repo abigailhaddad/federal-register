@@ -88,7 +88,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for p in posts exploration; do if [ -e "$p" ]; then git add "$p"; fi; done   # one missing folder must not block the other
+          for p in posts exploration lists; do if [ -e "$p" ]; then git add "$p"; fi; done   # one missing folder must not block the other
           if git diff --cached --quiet; then echo "No new posts."; exit 0; fi
           git commit -m "fr-ai: $(git diff --cached --name-only | tr '\n' ' ')"
           for attempt in 1 2 3 4 5; do

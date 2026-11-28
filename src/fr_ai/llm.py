@@ -10,11 +10,13 @@ from __future__ import annotations
 import os
 import re
 
-SCREEN_MODEL = "claude-haiku-5-5"
-PICK_MODEL = "claude-sonnet-5-5"
-# $ per million tokens (input, output), from the Claude API pricing table as of 2026-11.
-PRICES = {SCREEN_MODEL: (0.10, 0.50), PICK_MODEL: (2.00, 10.00)}
-WEEKLY_CAP = float(os.environ.get("FR_AI_WEEKLY_CAP_USD", "2.00"))
+from .config import load as _cfg
+
+# Models, prices ($ per million tokens) and the weekly cap live in config/fr-ai.yaml.
+SCREEN_MODEL = _cfg()["models"]["screen"]
+PICK_MODEL = _cfg()["models"]["pick"]
+PRICES = {m: (p["input"], p["output"]) for m, p in _cfg()["prices_per_million_tokens"].items()}
+WEEKLY_CAP = float(os.environ.get("FR_AI_WEEKLY_CAP_USD", _cfg()["weekly_cap_usd"]))
 # Server-side refusal fallback for Sonnet 5.5 (routes a declined request by category). Haiku 5.5 has none.
 SONNET_FALLBACK = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
