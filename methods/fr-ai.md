@@ -1,7 +1,7 @@
-The email covers Federal Register documents published Monday through Sunday of the week in its subject that bear on the safety or security of AI and the things AI depends on or enables: AI systems and their use, including by government; chip export controls and the CHIPS Act; data centers built for AI; critical-infrastructure cybersecurity; AI-enabled biological risk; and autonomy in vehicles and weapons.
+Federal Register documents from the week in the subject that bear on the safety or security of AI and what it depends on or enables: AI systems and their use, chip export controls and the CHIPS Act, data centers built for AI, critical-infrastructure cybersecurity, AI-enabled biological risk, and autonomy.
 
-Items are picked in three steps. Code screens every document against a keyword list built on topics rather than on the word "AI", and also sends a small random sample of the documents it misses. Claude, an AI model, reads what passes, decides what is in scope, and writes one sentence on what each document does. Code then checks Claude's work.
-
-Code checks that each sentence is backed by a passage Claude quotes word for word from the document, that it uses no name or number the document doesn't, and that it doesn't just restate the title; an item that fails is left out. Agencies, dates, comment deadlines and links come from the Federal Register's own data, not from Claude.
-
-[Prompts and settings](https://github.com/abigailhaddad/federal-register/blob/main/config/fr-ai.yaml) · [Keyword screen](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/patterns.py) · [Full lists](https://github.com/abigailhaddad/federal-register/tree/main/lists) · [Every document, with full text](https://huggingface.co/datasets/abigailhaddad/federal-register)
+- Data: [every Federal Register document, with full text](https://huggingface.co/datasets/abigailhaddad/federal-register)
+- Keyword screen: [topic patterns](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/patterns.py), plus a small random sample of what they miss
+- Claude: [prompts and settings](https://github.com/abigailhaddad/federal-register/blob/main/config/fr-ai.yaml)
+- Checks: [code that verifies each sentence against the document](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/classify.py)
+- Full lists: [every document Claude read each week, and its decision](https://github.com/abigailhaddad/federal-register/tree/main/lists)

@@ -32,7 +32,16 @@ def test_no_copied_pattern_lists():
     assert len(found) < 3, f"methods page copies keyword patterns; link to patterns.py instead: {found}"
 
 
+def test_one_sentence_then_one_bullet_per_step():
+    paras = [p for p in TEXT.strip().split("\n\n")]
+    assert len(paras) == 2 and paras[0].count(". ") == 0
+    bullets = paras[1].split("\n")
+    assert [b.split(":")[0] for b in bullets] == ["- Data", "- Keyword screen", "- Claude", "- Checks", "- Full lists"]
+    assert all("](https://" in b for b in bullets)
+
+
 def test_links_to_the_sources():
-    for path in ("blob/main/config/fr-ai.yaml", "blob/main/src/fr_ai/patterns.py", "tree/main/lists"):
+    for path in ("blob/main/config/fr-ai.yaml", "blob/main/src/fr_ai/patterns.py", "tree/main/lists",
+                 "blob/main/src/fr_ai/classify.py"):
         assert f"github.com/abigailhaddad/federal-register/{path}" in TEXT
     assert (ROOT / "config" / "fr-ai.yaml").exists()

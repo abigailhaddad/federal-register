@@ -157,6 +157,10 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
         raise SystemExit(f"{email_md} doesn't look like an fr-ai email")
     if f"week of {render.week_label(start)}" not in subject:
         raise SystemExit(f"{email_md} is for another week ({subject})")
+    full = email_md.with_name(email_md.name.replace(".md", ".full.md"))
+    if full.exists():   # the approved run's full list goes with its edition
+        (root / "lists").mkdir(exist_ok=True)
+        (root / "lists" / f"{start}.md").write_text(full.read_text(encoding="utf-8"), encoding="utf-8")
     return write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
 
 
@@ -201,9 +205,9 @@ def main(argv=None) -> int:
                                                 "included_by_code", "explore_sampled", "control_sampled",
                                                 "explored_in_scope", "passing", "full_list_only", "quiet")} | {"cost": e["meta"]["cost"]}))
     if use_llm:
-        lists = Path("lists")
-        lists.mkdir(exist_ok=True)
-        (lists / f"{start}.md").write_text(e["full_list"])   # the week's full list, committed by the workflow
+        if a.mode == "send" and not a.example:   # lists/ holds the full list behind each edition people got
+            Path("lists").mkdir(exist_ok=True)
+            (Path("lists") / f"{start}.md").write_text(e["full_list"])
         explore.write_log(e["log"], a.log)
         props = explore.proposals(explore.read_log(a.log), eastern_today())
         print(json.dumps({"proposals": [t for t, _ in props]}))

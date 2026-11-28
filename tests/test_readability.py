@@ -190,7 +190,9 @@ def test_publish_example_writes_post_with_note_and_no_email(tmp_path, monkeypatc
     email = tmp_path / "2026-11-16_fr-ai.md"
     email.write_text("[Example] AI safety in the Federal Register: week of Nov 16\n\nCommerce's Bureau of Industry "
                      "and Security issued a rule: [X](https://fr/x). Requires licenses.\n")
+    (tmp_path / "2026-11-16_fr-ai.full.md").write_text("# Full list, week of 2026-11-16\n")
     p = run.publish_example(email, dt.date(2026, 11, 16), root=tmp_path)
+    assert (tmp_path / "lists" / "2026-11-16.md").read_text() == "# Full list, week of 2026-11-16\n"
     text = p.read_text()
     assert p == tmp_path / "posts" / "fr-ai" / "2026-11-16.md"
     assert 'subject: "AI safety in the Federal Register: week of Nov 16"' in text and "[Example]" not in text
