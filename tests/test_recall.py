@@ -33,6 +33,7 @@ WHY = {  # document number: why it's a known positive
     "2026-04826": "Executive order on cybercrime",
     "2025-18058": "DOE speed to power for data centers",
     "2024-22974": "NIST safety considerations for chemical and biological AI models",
+    "2026-23720": "NIST CHIPS 'Streamlined Supply Chain' information collection (CHIPS Act: in scope, added 2026-11-28)",
 }
 
 
@@ -57,6 +58,13 @@ def test_precision_set_is_named_and_separate():
     p = json.loads((Path(__file__).parent / "fixtures" / "precision_negatives.json").read_text())
     assert set(p["negatives"]) == {"2026-23255", "2026-23467", "2026-23302", "2026-23644", "2026-23400", "2026-23461"}
     assert not set(p["negatives"]) & set(WHY) and not set(p["negatives"]) & set(p["keep"])
+
+
+def test_chips_act_documents_pass_without_nist_or_bis():
+    for title in ("CHIPS Incentives Program; Notice of Funding Opportunity", "National Semiconductor Technology Center "
+                  "Research Agenda", "Clawback Procedures Under 15 U.S.C. 4652"):
+        d = {"document_number": "x", "title": title, "agency_names": ["Commerce Department"]}
+        assert "chips_act" in screen(d)["groups"], title
 
 
 def test_negatives_are_named_in_the_prompt():

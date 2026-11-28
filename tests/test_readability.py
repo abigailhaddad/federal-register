@@ -38,11 +38,18 @@ def test_label_strips_boilerplate_and_stays_short():
         assert facts.label({"title": title}) == want
 
 
+def test_generic_title_parts_never_become_the_label():
+    t = "Policies on the Use of Generative Super Intelligence in Agency Adjudication; Request for Comments"
+    assert facts.label({"title": t}) == "Policies on the Use of Generative Super Intelligence in Agency Adjudication"
+    assert facts.label({"title": "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting "
+                                 "Requirements; Extension of Comment Period"}).startswith("Cyber Incident Reporting")
+
+
 def test_long_title_cut_at_word_boundary():
     t = ("Review of Submarine Cable Landing License Rules and Procedures To Assess Evolving National Security, "
          "Law Enforcement, Foreign Policy, and Trade Policy Risks")
     lab = facts.label({"title": t})
-    assert len(lab) <= 71 and lab.endswith("…") and t.startswith(lab[:-1])
+    assert len(lab) <= 73 and lab.endswith("…") and t.startswith(lab[:-1])
     assert not lab[:-1].endswith((" ", ",", " To", " and"))
 
 

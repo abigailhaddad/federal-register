@@ -44,6 +44,14 @@ GROUPS: dict[str, list[str]] = {
         r"remote access", r"infrastructure as a service", r"\bIaaS\b", r"outbound investment",
         r"wassenaar", r"national security (?:review|risk|threat)", r"countries of concern",
     ],
+    # The CHIPS Act: funding notices, CHIPS Program Office and NIST collections, incentives, the National
+    # Semiconductor Technology Center (NSTC, run by Natcast), guardrails and clawbacks. All in scope (Abigail,
+    # 2026-11-28: "Anything about the CHIPS Act we want").
+    "chips_act": [
+        r"\bCHIPS\b", r"CHIPS and Science Act", r"CHIPS Program Office", r"semiconductor incentives?",
+        r"15 U\.?S\.?C\.? 4652", r"\bNSTC\b", r"\bNatcast\b", r"National Semiconductor Technology Center",
+        r"semiconductor (?:materials|manufacturing|research|supply chain)", r"advanced packaging",
+    ],
     # Information and communications technology supply chain and foreign-adversary technology rules.
     "ict_supply_chain": [
         r"information and communications technology", r"\bICTS\b", r"supply chain", r"foreign adversar",
@@ -136,6 +144,7 @@ FULL_TEXT: list[tuple[str, str, int, bool]] = [
     ("data centers", r"data cent(?:er|re)s?", 2, False),
     ("semiconductors", r"semiconductor", 2, False),
     ("biosecurity / select agents", r"biosecurity|select agents?|gain[- ]of[- ]function|dual[- ]use research", 1, False),
+    ("CHIPS Act", r"\bCHIPS\b|CHIPS and Science Act|National Semiconductor Technology Center|\bNatcast\b", 1, True),
     ("ECCN", r"\bECCNs?\b|\b[0-9][A-E][0-9]{3}\b", 2, True),
     # Added 2026-11-27 after the recall check: an FAA petition for an "Autonomous Aerial Light" drone and
     # arms-sale notices describing autonomous targeting said "autonomous" only in the body.

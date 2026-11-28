@@ -1005,5 +1005,45 @@
   "html_url": "https://www.federalregister.gov/documents/2009/11/27/E9-28328/screening-framework-guidance-for-synthetic-double-stranded-dna-providers",
   "comments_close_on": null,
   "effective_on": null
+ },
+ {
+  "document_number": "2026-23720",
+  "publication_date": "2026-11-20",
+  "type": "Notice",
+  "title": "Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; Streamlined Supply Chain Information Collection Request",
+  "abstract": null,
+  "action": null,
+  "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+  "toc_doc": "Streamlined Supply Chain Information Collection Request",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "National Institute of Standards and Technology",
+    "name": "National Institute of Standards and Technology",
+    "id": 352,
+    "url": "https://www.federalregister.gov/agencies/national-institute-of-standards-and-technology",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/352",
+    "parent_id": 54,
+    "slug": "national-institute-of-standards-and-technology"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "National Institute of Standards and Technology"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23720/information-collection-activities-submission-to-the-office-of-management-and-budget-omb-for-review",
+  "comments_close_on": null,
+  "effective_on": null
  }
 ]

@@ -43,6 +43,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     recall = [d["document_number"] for d in json.loads((FIX / "recall_positives.json").read_text())]
     prec = json.loads((FIX / "precision_negatives.json").read_text())
+    in_recall = set(recall)
     sets = {n: "recall positive" for n in recall}
     sets.update({n: "keep" for n in prec["keep"]})
     sets.update({n: "borderline" for n in prec["borderline"]})
@@ -60,16 +61,17 @@ def main(argv=None) -> int:
         rec = run.classify_one({"doc": d, "hits": hits, "tier": "main", "stage": cands[0]["stage"] if cands else None},
                                True, ledger)
         p, sc = rec.get("pick") or {}, rec.get("screen") or {}
-        rows.append({"document_number": n, "set": kind, "title": d.get("title"), "regex_passed": bool(cands),
+        rows.append({"document_number": n, "set": kind, "recall": n in in_recall, "title": d.get("title"),
+                     "regex_passed": bool(cands),
                      "screen_kept": sc.get("relevant"), "include": p.get("include"), "centrality": p.get("centrality"),
                      "source": p.get("source"), "why": p.get("why"), "problems": p.get("problems")})
     full = lambda r: bool(r.get("include")) and r.get("source") == "claude" and r.get("centrality") in ("main", "substantial")
     summary = {
         "recall_positives": len(recall),
-        "recall_regex_passed": sum(1 for r in rows if r["set"] == "recall positive" and r.get("regex_passed")),
-        "recall_model_kept_full": sum(1 for r in rows if r["set"] == "recall positive" and full(r)),
-        "recall_model_kept_any": sum(1 for r in rows if r["set"] == "recall positive" and r.get("include") and r.get("source") == "claude"),
-        "recall_losses": [(r["document_number"], r.get("title")) for r in rows if r["set"] == "recall positive" and not full(r)],
+        "recall_regex_passed": sum(1 for r in rows if r.get("recall") and r.get("regex_passed")),
+        "recall_model_kept_full": sum(1 for r in rows if r.get("recall") and full(r)),
+        "recall_model_kept_any": sum(1 for r in rows if r.get("recall") and r.get("include") and r.get("source") == "claude"),
+        "recall_losses": [(r["document_number"], r.get("title")) for r in rows if r.get("recall") and not full(r)],
         "keep_kept_full": [r["document_number"] for r in rows if r["set"] == "keep" and full(r)],
         "negatives_in_email": [r["document_number"] for r in rows if r["set"] == "negative" and r.get("include")],
         "negatives_as_full_entries": [r["document_number"] for r in rows if r["set"] == "negative" and full(r)],

@@ -34,10 +34,14 @@ remote access to compute, and entity listings made for those reasons);
 (5) autonomy in vehicles and weapons policy (automated driving systems, autonomous-weapons policy; not
 individual arms sales);
 (6) cyber incident rules for critical infrastructure only when they are major rules or CISA's CIRCIA
-rulemaking line (RIN 1670-AA04), not routine cybersecurity items.
+rulemaking line (RIN 1670-AA04), not routine cybersecurity items;
+(7) anything about the CHIPS Act: funding notices and opportunities, CHIPS Program Office and NIST information
+collections, semiconductor incentives, the National Semiconductor Technology Center (NSTC, Natcast), guardrails
+and clawbacks. These get a full entry ('main'), including routine paperwork; set consequence 1 for routine
+paperwork and 3 for a major award rule or new funding opportunity.
 Out of scope even when adjacent: general cybersecurity and telecom items, fraud rules, agricultural
 biosecurity, and national-security notices that don't involve AI or compute. A document does not need to say
-"AI" to be in scope (the CIRCIA rule doesn't), but it must fit one of the six areas."""
+"AI" to be in scope (the CIRCIA rule doesn't), but it must fit one of the seven areas."""
 
 # Named negatives from the review of the Nov 16, 2026 example; tests/fixtures/precision_negatives.json has them.
 NEGATIVES = """Examples that are NOT in scope (include=false): an FCC correcting amendment to submarine-cable
@@ -76,8 +80,8 @@ SCREEN_SYSTEM = ("You screen Federal Register documents for a weekly email. " + 
                  "when the document plainly has nothing to do with this scope; when unsure, say true.")
 PICK_SYSTEM = ("You choose and explain items for a weekly email about Federal Register documents. " + SCOPE +
                "\n\n" + NEGATIVES + "\n\nRelevance matters more than coverage: when a document is only adjacent "
-               "to the six areas, set include=false. Set centrality 'main' when the document's own subject is in "
-               "one of the six areas, 'substantial' when a distinct, significant part of it is, and 'passing' when "
+               "to the seven areas, set include=false. Set centrality 'main' when the document's own subject is in "
+               "one of the seven areas, 'substantial' when a distinct, significant part of it is, and 'passing' when "
                "the link is a mention or one minor provision (passing items get one line at the bottom, never a "
                "full entry). Leave out documents whose only link is boilerplate, such as a Paperwork Reduction Act "
                "notice that mentions 'information technology' as a way to submit comments. Write the sentence in plain words, as "

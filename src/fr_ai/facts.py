@@ -122,20 +122,27 @@ BOILERPLATE = [
     r"Notice of (?:Public )?Meeting[;:,]?\s*",
 ]
 BOILER_RX = re.compile(r"^(?:" + "|".join(BOILERPLATE) + r")+", re.I)
-MAX_LABEL = 70
+MAX_LABEL = 72
+GENERIC_PART = re.compile(r"^(?:Request for (?:Comments?|Information|Public Comment)|Correction|Corrections?|"
+                          r"Extension of (?:the )?Comment Period|Reopening of (?:the )?Comment Period|"
+                          r"Notice of (?:Public )?Meetings?|Public Meetings?|Withdrawal|Final Rule|Interim Final Rule|"
+                          r"Proposed Rule|Technical Amendments?|Correcting Amendments?|Delay of Effective Date)$", re.I)
 
 
 def label(doc: dict) -> str:
-    """A short link label: the title without boilerplate prefixes, cut to about 70 characters at a word boundary.
-    If the title is a list of parts ("A; B; C"), the most specific part that fits."""
+    """A short link label: the title without boilerplate prefixes and generic parts ("; Request for Comments"),
+    cut to about 70 characters at a word boundary. A long title made of parts ("A; B") is cut inside its first
+    real part, which names the subject."""
     t = " ".join((doc.get("title") or "").split())
     t2 = BOILER_RX.sub("", t).strip(" ;:,") or t
+    parts = [p.strip() for p in re.split(r";\s+", t2) if p.strip()]
+    real = [p for p in parts if not GENERIC_PART.match(p.strip(" .,:"))] or parts
+    t2 = "; ".join(real)
     if len(t2) <= MAX_LABEL:
         return t2
-    parts = [p.strip() for p in re.split(r";\s+", t2) if p.strip()]
-    fits = [p for p in parts if 12 <= len(p) <= MAX_LABEL]
-    if fits:
-        return fits[-1] if len(parts) > 1 else fits[0]
+    if len(real[0]) <= MAX_LABEL + 8:   # a whole subject a few characters over beats a cut one
+        return real[0]
+    t2 = real[0]
     cut = t2[:MAX_LABEL + 1]
     cut = cut[: cut.rfind(" ")] if " " in cut else cut[:MAX_LABEL]
     stop = {"and", "or", "of", "the", "to", "for", "in", "on", "a", "an", "by", "with", "under", "from", "at"}

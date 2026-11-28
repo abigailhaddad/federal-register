@@ -12,9 +12,8 @@
   "2026-23529": "BIS remote access to advanced semiconductors (interim final rule)",
   "2026-23539": "ACUS request for comments on generative AI ('super intelligence') in agency adjudication",
   "2026-23506": "BLS American Time Use Survey questions on AI use",
-  "2026-23239": "NHTSA FMVSS 108 changes for vehicles with automated driving systems (comment extension)"
+  "2026-23239": "NHTSA FMVSS 108 changes for vehicles with automated driving systems (comment extension)",
+  "2026-23720": "NIST CHIPS 'Streamlined Supply Chain' information collection (CHIPS Act items are in scope, full entry)"
  },
- "borderline": {
-  "2026-23720": "NIST CHIPS funding information collection: at most a one-line 'Also in the Register' item"
- }
+ "borderline": {}
 }

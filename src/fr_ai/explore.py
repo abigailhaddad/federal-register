@@ -140,7 +140,9 @@ STOP = set("""a an and are as at be by for from has have in into is it its of on
 will with under not new final rule rules proposed notice notices request requests comment comments information
 collection activities agency office department federal national program programs act public meeting meetings
 review approval submission omb year years united states section part parts amendments amendment regulations
-regulation docket also any may other such these those which within upon each date dates only use used""".split())
+regulation docket also any may other such these those which within upon each date dates only use used
+security safety policy policies service services requirement requirements system systems risk risks
+provide provides including include includes related certain additional""".split())
 
 ALL_PATTERNS = ([re.compile(p, re.I) for ps in patterns.GROUPS.values() for p in ps] +
                 [re.compile(p, re.I) for p in patterns.EXPLORE.values()] +
