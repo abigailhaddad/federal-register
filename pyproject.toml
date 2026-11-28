@@ -1,0 +1,33 @@
+[project]
+name = "federal-register"
+version = "0.1.0"
+description = "Daily mirror of the Federal Register to Hugging Face, and the weekly 'AI safety in the Federal Register' email"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "pyarrow>=15",
+    "huggingface_hub>=0.34",
+    "anthropic>=0.75",
+    "pydantic>=2.7",
+    "topic-mail @ git+https://github.com/abigailhaddad/topic-mail@dcd7fd5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+fr-mirror = "fr_mirror.mirror:main"
+fr-ai = "fr_ai.run:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true   # topic-mail installs from its git repo at a pinned commit
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fr_mirror", "src/fr_ai"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

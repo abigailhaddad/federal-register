@@ -1,0 +1,30 @@
+# Daily: refresh this month's Federal Register documents (and last month's, in the first 10 days) on
+# huggingface.co/datasets/abigailhaddad/federal-register, then rebuild the checks tables.
+# Secret: HF_TOKEN (a Hugging Face write token).
+name: Mirror (daily)
+
+on:
+  schedule:
+    - cron: "0 13 * * *"   # 13:00 UTC: the day's issue is on FederalRegister.gov by 6 a.m. Eastern
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - run: pytest -q
+      - run: fr-mirror daily
+      - run: fr-mirror summary

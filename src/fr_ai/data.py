@@ -1,0 +1,62 @@
+"""The week's documents: metadata from the FederalRegister.gov API, full text from the Hugging Face mirror
+(abigailhaddad/federal-register) when it has it, otherwise from the document's raw text URL."""
+from __future__ import annotations
+
+import datetime as dt
+import io
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+from fr_mirror import api, mirror
+
+
+def last_full_week(today: dt.date) -> dt.date:
+    """Monday of the most recent Monday-Sunday week that has ended."""
+    return today - dt.timedelta(days=today.weekday() + 7)
+
+
+def mirror_texts(days: list[dt.date]) -> dict[str, str]:
+    out = {}
+    for y, m in sorted({(d.year, d.month) for d in days}):
+        try:
+            b = mirror.download(mirror.month_path(y, m))
+        except Exception as exc:
+            print(f"mirror {y}-{m:02d} unavailable ({exc}); fetching text from FederalRegister.gov", file=sys.stderr)
+            continue
+        if not b:
+            continue
+        import pyarrow.parquet as pq
+        t = pq.read_table(io.BytesIO(b), columns=["document_number", "full_text", "text_status"])
+        for num, txt, st in zip(*(t.column(c).to_pylist() for c in ("document_number", "full_text", "text_status"))):
+            if st == "ok" and txt:
+                out[num] = txt
+    return out
+
+
+def week(start: dt.date) -> list[dict]:
+    days = [start + dt.timedelta(days=i) for i in range(7)]
+    docs = []
+    counts = api.daily_counts(days[0], days[-1])
+    for d in days:
+        ds, n = api.documents_on(d)
+        if len(ds) != counts.get(d.isoformat(), 0) or len(ds) != n:
+            raise RuntimeError(f"{d}: listed {len(ds)} documents but the API counts {counts.get(d.isoformat())} / {n}")
+        for x in ds:
+            x["agency_names"] = [a.get("name") or a.get("raw_name") for a in (x.get("agencies") or []) if isinstance(a, dict)]
+            docs.append(x)
+    texts = mirror_texts(days)
+    need = [x for x in docs if x["document_number"] not in texts]
+    print(f"week {start}: {len(docs)} documents; text from mirror for {len(docs) - len(need)}, fetching {len(need)}",
+          file=sys.stderr)
+
+    def one(x):
+        return x["document_number"], api.raw_text(x.get("raw_text_url"))
+    with ThreadPoolExecutor(3) as ex:
+        for num, (t, st) in ex.map(one, need):
+            if t:
+                texts[num] = t
+            else:
+                print(f"{num}: no full text ({st}); screened on metadata only", file=sys.stderr)
+    for x in docs:
+        x["full_text"] = texts.get(x["document_number"])
+    return docs

@@ -1,0 +1,111 @@
+"""Claude calls with structured outputs, a hard per-run dollar cap, and the text checks used on every answer.
+
+Models: claude-haiku-5-5 screens the regex candidates (cheap, generous); claude-sonnet-5-5 decides and explains.
+Every call is priced from the usage the API returns and added to a ledger; before a call, its worst case
+(input estimate plus max_tokens of output) is checked against the cap, and the call is skipped if it could go
+over. Skipped documents are still listed, with the code-only reason, so a hit cap never hides a document.
+"""
+from __future__ import annotations
+
+import os
+import re
+
+SCREEN_MODEL = "claude-haiku-5-5"
+PICK_MODEL = "claude-sonnet-5-5"
+# $ per million tokens (input, output), from the Claude API pricing table as of 2026-11.
+PRICES = {SCREEN_MODEL: (0.10, 0.50), PICK_MODEL: (2.00, 10.00)}
+WEEKLY_CAP = float(os.environ.get("FR_AI_WEEKLY_CAP_USD", "2.00"))
+# Server-side refusal fallback for Sonnet 5.5 (routes a declined request by category). Haiku 5.5 has none.
+SONNET_FALLBACK = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+
+
+class CapReached(RuntimeError):
+    pass
+
+
+class Ledger:
+    def __init__(self, cap: float = WEEKLY_CAP):
+        self.cap = cap
+        self.spent = 0.0
+        self.calls: list[dict] = []
+
+    def worst_case(self, model: str, chars: int, max_tokens: int) -> float:
+        pin, pout = PRICES[model]
+        return (chars / 3.0) / 1e6 * pin + max_tokens / 1e6 * pout   # 3 chars/token is a high estimate of input
+
+    def check(self, model: str, chars: int, max_tokens: int) -> None:
+        if self.spent + self.worst_case(model, chars, max_tokens) > self.cap:
+            raise CapReached(f"spent ${self.spent:.3f} of ${self.cap:.2f}; next {model} call could exceed the cap")
+
+    def add(self, model: str, usage, purpose: str) -> None:
+        pin, pout = PRICES[model]
+        inp = (getattr(usage, "input_tokens", 0) or 0) + (getattr(usage, "cache_creation_input_tokens", 0) or 0)
+        inp += (getattr(usage, "cache_read_input_tokens", 0) or 0)
+        out = getattr(usage, "output_tokens", 0) or 0
+        cost = inp / 1e6 * pin + out / 1e6 * pout
+        self.spent += cost
+        self.calls.append({"model": model, "purpose": purpose, "input_tokens": inp, "output_tokens": out,
+                           "usd": round(cost, 5)})
+
+    def summary(self) -> dict:
+        by = {}
+        for c in self.calls:
+            b = by.setdefault(c["model"], {"calls": 0, "input_tokens": 0, "output_tokens": 0, "usd": 0.0})
+            b["calls"] += 1
+            b["input_tokens"] += c["input_tokens"]
+            b["output_tokens"] += c["output_tokens"]
+            b["usd"] = round(b["usd"] + c["usd"], 5)
+        return {"cap_usd": self.cap, "spent_usd": round(self.spent, 4), "by_model": by}
+
+
+_client = None
+
+
+def client():
+    global _client
+    if _client is None:
+        import anthropic
+        _client = anthropic.Anthropic()
+    return _client
+
+
+def parse(model: str, output_cls, system: str, user: str, ledger: Ledger, purpose: str,
+          max_tokens: int, effort: str):
+    """One structured-output call. Returns the parsed object, or None on a refusal / unusable answer."""
+    ledger.check(model, len(system) + len(user), max_tokens)
+    extra = SONNET_FALLBACK if model == PICK_MODEL else {}
+    r = client().beta.messages.parse(
+        model=model, max_tokens=max_tokens, system=system,
+        messages=[{"role": "user", "content": user}],
+        output_config={"effort": effort}, output_format=output_cls, **extra)
+    ledger.add(getattr(r, "model", model) if getattr(r, "model", None) in PRICES else model, r.usage, purpose)
+    if r.stop_reason == "refusal" or r.parsed_output is None:
+        return None
+    return r.parsed_output
+
+
+# ---------- text checks ----------
+
+def norm(s: str) -> str:
+    s = (s or "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    s = s.replace("—", "-").replace("–", "-").replace("­", "")
+    s = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", s)   # words hyphenated across a line break in GPO text
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def quote_in(quote: str, text: str, min_words: int = 6) -> bool:
+    """True when the quote appears word for word in the text (case, quotes, dashes and whitespace normalized)."""
+    q = norm(quote).strip(' ."\'…;:,')
+    return len(q.split()) >= min_words and q in norm(text)
+
+
+def numbers(s: str) -> set[str]:
+    return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", s or "")}
+
+
+# Phrases about the model's own inputs, advice to the reader, and hype: a "why" with any of these is rejected.
+BANNED = re.compile(
+    r"\b(?:excerpt|provided|the text (?:says|does)|the document (?:does not|doesn't)|not specified|unclear|"
+    r"you should|readers should|worth (?:watching|reading)|keep an eye|stakeholders should|"
+    r"groundbreaking|landmark|sweeping|game[- ]chang|crucial|pivotal|significant(?:ly)? (?:step|move)|"
+    r"\bhe\b|\bshe\b|\bhis\b|\bher\b)\b", re.I)

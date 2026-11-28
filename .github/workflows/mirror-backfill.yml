@@ -1,0 +1,42 @@
+# Backfill the mirror back to 1994, newest incomplete month first, in two lanes (even and odd years) so the two
+# jobs never touch the same month. Each run works until its time budget is spent and stops between months;
+# the next run picks up where it left off (complete months are skipped, see checks/months/*.json).
+# Once every month is complete, runs finish in a minute. FederalRegister.gov serves full text at about one file
+# a second per client, so the whole archive (roughly 900,000 documents) takes days, not hours.
+name: Mirror (backfill)
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      from_year:
+        description: "Oldest year to fill"
+        default: "1994"
+      minutes:
+        description: "Time budget per lane, minutes"
+        default: "320"
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1]
+    concurrency:
+      group: mirror-backfill-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: fr-mirror backfill --from-year "${{ inputs.from_year || '1994' }}" --minutes "${{ inputs.minutes || '320' }}" --lane ${{ matrix.lane }} --lanes 2
+      - if: always()
+        run: fr-mirror summary

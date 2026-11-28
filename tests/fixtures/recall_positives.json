@@ -1,0 +1,1009 @@
+[
+ {
+  "document_number": "2026-23529",
+  "publication_date": "2026-11-19",
+  "type": "Rule",
+  "title": "Addressing Remote Access to Advanced Semiconductors",
+  "abstract": "In this interim final rule (IFR), the Department of Commerce is establishing new rules to prevent certain foreign actors from leveraging advanced computing power based on U.S. technology to threaten U.S. national security and foreign policy interests. First, this rule establishes new restrictions which will apply for exports, reexports, or transfers (in-country) to overseas data centers that remotely supply significant volumes of compute to companies headquartered in Country Group D:5 or Macau. These restrictions will undermine the ability of companies headquartered in countries of concern from using U.S. advanced Super Intelligence (SI) semiconductors to train advanced SI models. Data centers, foreign foundries, and chip exporters are required to perform robust due diligence on their customers, including any direct or indirect ownership or control by persons in Country Group D:5 or Macau, as part of complying with this new control. The license requirement will not apply to commercial recommender systems, such as those used by online retailers or social media companies, as these functions do not pose the same national security threat. Second, in addition to the current license requirements for advanced semiconductors, a license will be required to export, reexport, or transfer (in-country) advanced semiconductors to Indonesia, Malaysia, Singapore, Thailand, or Brazil (and any additional country designated by the Secretary of Commerce, in consultation with the Secretary of State or the Assistant to the President for National Security Affairs)--countries which present a higher-than-normal risk of diversion. The license requirement for these five countries will not apply to semiconductors destined to companies headquartered in, or whose ultimate parent company is headquartered in, the United States, provided certain reporting requirements are met. Commerce will be actively monitoring for countries that tolerate evasion of this IFR and will consider a range of consequences for such countries, such as import restrictions, new license requirements on advanced semiconductor exports, downgrading the country's status in the U.S. export control regime, and Entity List designations and temporary export prohibitions for foreign persons involved in such activities. Third, this IFR amends the presumptions which front-end chips fabricators and chip packagers face when exporting advanced-node logic chips. These amendments reduce the number of pathways to overcome the presumptions for chip designers located in destinations which face a license requirement for SI chips. This change gives the U.S. government critical oversight over companies headquartered in certain countries that seek to leverage advanced semiconductor production capabilities in third countries. Finally, the IFR formally rescinds the regulations implementing the Biden-era AI Diffusion Rule. The AI Diffusion Rule has never been enforced. The regulatory changes in this rule formalize the rescission of the AI Diffusion Rule, which the Department of Commerce Bureau of Industry and Security (BIS) announced in May 2025.",
+  "action": "Interim final rule.",
+  "toc_subject": null,
+  "toc_doc": "Addressing Remote Access to Advanced Semiconductors",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "Bureau of Industry and Security",
+    "name": "Industry and Security Bureau",
+    "id": 241,
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/241",
+    "parent_id": 54,
+    "slug": "industry-and-security-bureau"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "Industry and Security Bureau"
+  ],
+  "regulation_id_numbers": [
+   "0694-AK50"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "732",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "734",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "740",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "742",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "743",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "744",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "748",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "762",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "772",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "774",
+    "title": 15
+   }
+  ],
+  "topics": [
+   "Administrative practice and procedure",
+   "Business and industry",
+   "Confidential business information",
+   "Exports",
+   "Inventions and patents",
+   "Reporting and recordkeeping requirements",
+   "Research",
+   "Science and technology",
+   "Terrorism"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+  "comments_close_on": "2027-01-19",
+  "effective_on": "2026-11-19"
+ },
+ {
+  "document_number": "2026-18868",
+  "publication_date": "2026-09-15",
+  "type": "Notice",
+  "title": "North American Electric Reliability Corporation; Order Approving Reliability Standard CIP-014-4",
+  "abstract": null,
+  "action": "Revisions to Existing Collections of Information in FERC- 725U (CIP-014).",
+  "toc_subject": "Order",
+  "toc_doc": "North American Electric Reliability Corp.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF ENERGY",
+    "name": "Energy Department",
+    "id": 136,
+    "url": "https://www.federalregister.gov/agencies/energy-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+    "parent_id": null,
+    "slug": "energy-department"
+   },
+   {
+    "raw_name": "Federal Energy Regulatory Commission",
+    "name": "Federal Energy Regulatory Commission",
+    "id": 167,
+    "url": "https://www.federalregister.gov/agencies/federal-energy-regulatory-commission",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/167",
+    "parent_id": 136,
+    "slug": "federal-energy-regulatory-commission"
+   }
+  ],
+  "agency_names": [
+   "Energy Department",
+   "Federal Energy Regulatory Commission"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2026/09/15/2026-18868/north-american-electric-reliability-corporation-order-approving-reliability-standard-cip-014-4",
+  "comments_close_on": null,
+  "effective_on": null
+ },
+ {
+  "document_number": "2026-17894",
+  "publication_date": "2026-09-01",
+  "type": "Notice",
+  "title": "Revision of Agency Information Collection Activity Under OMB Review: Cybersecurity Measures for Surface Modes",
+  "abstract": "This notice announces that the Transportation Security Administration (TSA) has forwarded the Information Collection Request (ICR), Office of Management and Budget (OMB) control number 1652-0074, abstracted below, to OMB for a revision of the currently approved collection under the Paperwork Reduction Act (PRA). The ICR describes the nature of the information collection and its expected burden. The collection involves the designation of a Cybersecurity Coordinator; the reporting of cybersecurity incidents to the Cybersecurity and Infrastructure Security Agency; the development of a cybersecurity contingency/recovery plan to address cybersecurity gaps; and the completion of a cybersecurity assessment.",
+  "action": "30-Day notice.",
+  "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+  "toc_doc": "Cybersecurity Measures for Surface Modes",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+    "name": "Homeland Security Department",
+    "id": 227,
+    "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+    "parent_id": null,
+    "slug": "homeland-security-department"
+   },
+   {
+    "raw_name": "Transportation Security Administration",
+    "name": "Transportation Security Administration",
+    "id": 494,
+    "url": "https://www.federalregister.gov/agencies/transportation-security-administration",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/494",
+    "parent_id": 227,
+    "slug": "transportation-security-administration"
+   }
+  ],
+  "agency_names": [
+   "Homeland Security Department",
+   "Transportation Security Administration"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2026/09/01/2026-17894/revision-of-agency-information-collection-activity-under-omb-review-cybersecurity-measures-for",
+  "comments_close_on": "2026-10-01",
+  "effective_on": null
+ },
+ {
+  "document_number": "2026-13268",
+  "publication_date": "2026-07-01",
+  "type": "Notice",
+  "title": "Establishment of the Alliance of National Councils for Homeland Operational ResilienceCritical Infrastructure (ANCHOR-CI)",
+  "abstract": "The Department of Homeland Security, through the Cybersecurity and Infrastructure Security Agency (CISA), is establishing the Alliance of National Councils for Homeland Operational Resilience--Critical Infrastructure (ANCHOR-CI). ANCHOR-CI is an advisory body made of critical infrastructure sector, cross-sector, regional, and industry councils that provide group advice and recommendations to the Secretary of Homeland Security, through the Cybersecurity and Infrastructure Security Agency (CISA) Director to ensure a coordinated national effort to foster a secure and resilient critical infrastructure and cyberspace, exchange best practices pertaining to technical assistance, and cooperatively maintain mechanisms for collaboration with Sector Risk Management Agencies (Sections 2202 and 2218 of the Homeland Security Act).",
+  "action": "Notice of the establishment of the Alliance of National Councils for Homeland Operational Resilience--Critical Infrastructure.",
+  "toc_subject": null,
+  "toc_doc": null,
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+    "name": "Homeland Security Department",
+    "id": 227,
+    "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+    "parent_id": null,
+    "slug": "homeland-security-department"
+   }
+  ],
+  "agency_names": [
+   "Homeland Security Department"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2026/07/01/2026-13268/establishment-of-the-alliance-of-national-councils-for-homeland-operational-resiliencecritical",
+  "comments_close_on": null,
+  "effective_on": null
+ },
+ {
+  "document_number": "2026-10893",
+  "publication_date": "2026-06-01",
+  "type": "Notice",
+  "title": "Agency Information Collection Activities: State and Local Cybersecurity Grant Program (SLCGP) Evaluation",
+  "abstract": "The Stakeholder Engagement Division (SED) Grant Analytics Branch within the Cybersecurity and Infrastructure Security Agency (CISA) submits the following Information Collection Request (ICR) to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995.",
+  "action": "60-day notice and request for comments; new collection (request for a new OMB Control Number, 1670-NEW).",
+  "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+  "toc_doc": "State and Local Cybersecurity Grant Program Evaluation",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+    "name": "Homeland Security Department",
+    "id": 227,
+    "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+    "parent_id": null,
+    "slug": "homeland-security-department"
+   }
+  ],
+  "agency_names": [
+   "Homeland Security Department"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2026/06/01/2026-10893/agency-information-collection-activities-state-and-local-cybersecurity-grant-program-slcgp",
+  "comments_close_on": "2026-07-31",
+  "effective_on": null
+ },
+ {
+  "document_number": "2026-04826",
+  "publication_date": "2026-03-11",
+  "type": "Presidential Document",
+  "title": "Combating Cybercrime, Fraud, and Predatory Schemes Against American Citizens",
+  "abstract": null,
+  "action": null,
+  "toc_subject": null,
+  "toc_doc": "Cybercrime, Fraud, and Predatory Schemes Against U.S. Citizens; Efforts To Combat (EO 14390)",
+  "agencies": [
+   {
+    "raw_name": "EXECUTIVE OFFICE OF THE PRESIDENT",
+    "name": "Executive Office of the President",
+    "id": 538,
+    "url": "https://www.federalregister.gov/agencies/executive-office-of-the-president",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/538",
+    "parent_id": null,
+    "slug": "executive-office-of-the-president"
+   }
+  ],
+  "agency_names": [
+   "Executive Office of the President"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2026/03/11/2026-04826/combating-cybercrime-fraud-and-predatory-schemes-against-american-citizens",
+  "comments_close_on": null,
+  "effective_on": null
+ },
+ {
+  "document_number": "2026-00789",
+  "publication_date": "2026-01-15",
+  "type": "Rule",
+  "title": "Revision to License Review Policy for Advanced Computing Commodities",
+  "abstract": "The Bureau of Industry and Security (BIS) is revising its license review policy for exports of certain semiconductors to China and Macau--changing it from a presumption of denial to a case-by-case review. The semiconductors covered by this rule are the Nvidia H200 and its equivalents, as well as less advanced chips--provided that (1) the semiconductors are commercially available in the United States at the time of publication of this rule and (2) the exporter certifies that: there is sufficient supply of this product in the United States; production of this product for exports to China will not divert global foundry capacity for similar or more advanced products for end users in the United States; the recipient has demonstrated sufficient security procedures; and the item undergoes independent, third-party testing in the United States to verify its performance specifications.",
+  "action": "Final rule.",
+  "toc_subject": null,
+  "toc_doc": "Revision to License Review Policy for Advanced Computing Commodities",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "Bureau of Industry and Security",
+    "name": "Industry and Security Bureau",
+    "id": 241,
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/241",
+    "parent_id": 54,
+    "slug": "industry-and-security-bureau"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "Industry and Security Bureau"
+  ],
+  "regulation_id_numbers": [
+   "0694-AK43"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "742",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "744",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "748",
+    "title": 15
+   }
+  ],
+  "topics": [
+   "Administrative practice and procedure",
+   "Exports",
+   "Reporting and recordkeeping requirements",
+   "Terrorism"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities",
+  "comments_close_on": null,
+  "effective_on": "2026-01-15"
+ },
+ {
+  "document_number": "2025-18058",
+  "publication_date": "2025-09-18",
+  "type": "Notice",
+  "title": "Accelerating Speed to Power/Winning the Artificial Intelligence Race: Federal Action To Rapidly Expand Grid Capacity and Enable Electricity Demand Growth",
+  "abstract": "Projected electricity demand growth from data centers, advanced manufacturing facilities, semiconductor fabrication plants, and other large energy users is outpacing the capacity of the existing electric grid. The Department of Energy (DOE) is inviting public input and seeking detailed information via this request for information (RFI) from state energy offices, public utility commissions, electric utilities, regional transmission organizations and independent system operators, transmission and generation developers, large energy users, and other stakeholders on large-scale generation, transmission, and grid infrastructure projects that can accelerate speed to power to support manufacturing, industrial, and artificial intelligence/data center electricity demand growth. In addition, DOE is requesting stakeholder input on how to best utilize its funding programs and authorities to rapidly expand energy generation and transmission grid capacity to meet electricity demand growth across the country in a reliable and affordable manner.",
+  "action": "Request for information.",
+  "toc_subject": "Request for Information",
+  "toc_doc": "Accelerating Speed to Power/Winning the Artificial Intelligence Race: Federal Action to Rapidly Expand Grid Capacity and Enable Electricity Demand Growth",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF ENERGY",
+    "name": "Energy Department",
+    "id": 136,
+    "url": "https://www.federalregister.gov/agencies/energy-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+    "parent_id": null,
+    "slug": "energy-department"
+   }
+  ],
+  "agency_names": [
+   "Energy Department"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2025/09/18/2025-18058/accelerating-speed-to-powerwinning-the-artificial-intelligence-race-federal-action-to-rapidly-expand",
+  "comments_close_on": null,
+  "effective_on": null
+ },
+ {
+  "document_number": "2025-08266",
+  "publication_date": "2025-05-08",
+  "type": "Presidential Document",
+  "title": "Improving the Safety and Security of Biological Research",
+  "abstract": null,
+  "action": null,
+  "toc_subject": null,
+  "toc_doc": "Biological Research; Safety and Security Improvement Efforts (EO 14292)",
+  "agencies": [
+   {
+    "raw_name": "EXECUTIVE OFFICE OF THE PRESIDENT",
+    "name": "Executive Office of the President",
+    "id": 538,
+    "url": "https://www.federalregister.gov/agencies/executive-office-of-the-president",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/538",
+    "parent_id": null,
+    "slug": "executive-office-of-the-president"
+   }
+  ],
+  "agency_names": [
+   "Executive Office of the President"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2025/05/08/2025-08266/improving-the-safety-and-security-of-biological-research",
+  "comments_close_on": null,
+  "effective_on": null
+ },
+ {
+  "document_number": "2025-00592",
+  "publication_date": "2025-01-16",
+  "type": "Rule",
+  "title": "Securing the Information and Communications Technology and Services Supply Chain: Connected Vehicles",
+  "abstract": "This final rule, published by the Department of Commerce's (Department) Bureau of Industry and Security (BIS), sets forth regulations and procedures to address undue or unacceptable risks to national security and U.S. persons posed by classes of transactions involving information and communications technology and services (ICTS) that are designed, developed, manufactured, or supplied by persons owned by, controlled by, or subject to the jurisdiction or direction of certain foreign adversaries and that are integral to connected vehicles as defined herein.",
+  "action": "Final rule.",
+  "toc_subject": "Securing the Information and Communications Technology and Services Supply Chain",
+  "toc_doc": "Connected Vehicles",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "Bureau of Industry and Security",
+    "name": "Industry and Security Bureau",
+    "id": 241,
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/241",
+    "parent_id": 54,
+    "slug": "industry-and-security-bureau"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "Industry and Security Bureau"
+  ],
+  "regulation_id_numbers": [
+   "0694-AJ56"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "791",
+    "title": 15
+   }
+  ],
+  "topics": [
+   "Business and industry",
+   "Communications",
+   "Computer technology",
+   "Critical infrastructure",
+   "Executive orders",
+   "Investigations",
+   "Penalties",
+   "Telecommunications"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2025/01/16/2025-00592/securing-the-information-and-communications-technology-and-services-supply-chain-connected-vehicles",
+  "comments_close_on": null,
+  "effective_on": "2025-03-17"
+ },
+ {
+  "document_number": "2024-29583",
+  "publication_date": "2024-12-17",
+  "type": "Rule",
+  "title": "Possession, Use, and Transfer of Select Agents and Toxins; Biennial Review of the List of Select Agents and Toxins",
+  "abstract": "This rule finalizes updates to the HHS list of select agents and toxins that could pose a severe threat to public health and safety. These updates were proposed along with other changes to the select agent and toxin regulations, which will be addressed in a separate regulatory action. In a companion document published in this issue of the Federal Register, the U.S. Department of Agriculture (USDA) is making parallel regulatory changes.",
+  "action": "Final rule.",
+  "toc_subject": "Biennial Review of the List of Select Agents and Toxins",
+  "toc_doc": "Possession, Use, and Transfer of Select Agents and Toxins",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+    "name": "Health and Human Services Department",
+    "id": 221,
+    "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+    "parent_id": null,
+    "slug": "health-and-human-services-department"
+   }
+  ],
+  "agency_names": [
+   "Health and Human Services Department"
+  ],
+  "regulation_id_numbers": [
+   "0920-AA71"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "73",
+    "title": 42
+   }
+  ],
+  "topics": [
+   "Biologics",
+   "Packaging and containers",
+   "Penalties",
+   "Reporting and recordkeeping requirements",
+   "Transportation"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2024/12/17/2024-29583/possession-use-and-transfer-of-select-agents-and-toxins-biennial-review-of-the-list-of-select-agents",
+  "comments_close_on": null,
+  "effective_on": "2025-01-16"
+ },
+ {
+  "document_number": "2024-22974",
+  "publication_date": "2024-10-04",
+  "type": "Notice",
+  "title": "Safety Considerations for Chemical and/or Biological AI Models",
+  "abstract": "The U.S. Artificial Intelligence Safety Institute (AISI), housed within the National Institute of Standards and Technology (NIST) at the Department of Commerce, is seeking information and insights from stakeholders on current and future practices and methodologies for the responsible development and use of chemical and biological (chem-bio) AI models. Chem-bio AI models are AI models that can aid in the analysis, prediction, or generation of novel chemical or biological sequences, structures, or functions. We encourage respondents to provide concrete examples, best practices, case studies, and actionable recommendations where possible. Responses may inform AISI's overall approach to biosecurity evaluations and mitigations.",
+  "action": "Notice; Request for Information (RFI).",
+  "toc_subject": null,
+  "toc_doc": "Safety Considerations for Chemical and/or Biological AI Models",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "National Institute of Standards and Technology",
+    "name": "National Institute of Standards and Technology",
+    "id": 352,
+    "url": "https://www.federalregister.gov/agencies/national-institute-of-standards-and-technology",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/352",
+    "parent_id": 54,
+    "slug": "national-institute-of-standards-and-technology"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "National Institute of Standards and Technology"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2024/10/04/2024-22974/safety-considerations-for-chemical-andor-biological-ai-models",
+  "comments_close_on": "2024-12-03",
+  "effective_on": null
+ },
+ {
+  "document_number": "2024-22587",
+  "publication_date": "2024-10-02",
+  "type": "Rule",
+  "title": "Expansion of Validated End User Authorization: Data Center Validated End User Authorization",
+  "abstract": "In this rule, the Department of Commerce, Bureau of Industry and Security (BIS), amends the Export Administration Regulations (EAR) to expand the Validated End User Authorization (VEU) program to include VEU Authorization for data centers located in specified destinations (\"Data Center VEU\" or \"Data Center VEU Authorization\"). This expansion of the VEU program to include Data Center VEU is intended to facilitate quick and reliable export or reexport of items on the Commerce Control List necessary for a data center, including advanced computing items, to preapproved trusted end users. Data Center VEU adopts much of the framework of the existing VEU program, with additional requirements. This expansion of eligibility is intended to update the VEU program to recognize the advancement and benefits of artificial intelligence. As under the original VEU Authorization Program, the U.S. government will rigorously review Data Center VEU candidates' applications subject to detailed and verifiable criteria.",
+  "action": "Final rule.",
+  "toc_subject": "Expansion of Validated End User Authorization",
+  "toc_doc": "Data Center Validated End User Authorization",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "Bureau of Industry and Security",
+    "name": "Industry and Security Bureau",
+    "id": 241,
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/241",
+    "parent_id": 54,
+    "slug": "industry-and-security-bureau"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "Industry and Security Bureau"
+  ],
+  "regulation_id_numbers": [
+   "0694-AJ82"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "748",
+    "title": 15
+   }
+  ],
+  "topics": [
+   "Administrative practice and procedure",
+   "Exports",
+   "Reporting and recordkeeping requirements"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2024/10/02/2024-22587/expansion-of-validated-end-user-authorization-data-center-validated-end-user-authorization",
+  "comments_close_on": null,
+  "effective_on": "2024-10-02"
+ },
+ {
+  "document_number": "2024-12084",
+  "publication_date": "2024-06-03",
+  "type": "Proposed Rule",
+  "title": "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements; Correction",
+  "abstract": "On April 4, 2024, the Cybersecurity and Infrastructure Security Agency (CISA) published, in the Federal Register, the Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements notice of proposed rulemaking (NPRM). The NPRM proposes regulations to implement CIRCIA's covered cyber incident and ransom payment reporting requirements for covered entities. In the section describing covered entities, the NPRM included information and references in the applicability criteria for transportation system entities that were based on a proposed rule that has not yet been published by the Transportation Security Administration (TSA). This document clarifies and corrects the proposed applicability criteria for pipeline facilities and systems in the sector-based criteria discussion for transportation systems sector entities.",
+  "action": "Proposed rule; correction.",
+  "toc_subject": null,
+  "toc_doc": "Cyber Incident Reporting for Critical Infrastructure Act Reporting Requirements; Correction",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+    "name": "Homeland Security Department",
+    "id": 227,
+    "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+    "parent_id": null,
+    "slug": "homeland-security-department"
+   }
+  ],
+  "agency_names": [
+   "Homeland Security Department"
+  ],
+  "regulation_id_numbers": [
+   "1670-AA04"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "226",
+    "title": 6
+   }
+  ],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2024/06/03/2024-12084/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements-correction",
+  "comments_close_on": "2024-04-04",
+  "effective_on": "2024-04-04"
+ },
+ {
+  "document_number": "2024-09505",
+  "publication_date": "2024-05-06",
+  "type": "Proposed Rule",
+  "title": "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements; Extension of Comment Period",
+  "abstract": "On April 4, 2024, the Cybersecurity and Infrastructure Security Agency (CISA) published a proposed rule in the Federal Register, the Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA), which proposes regulations implementing the statute's covered cyber incident and ransom payment reporting requirements for covered entities. CISA is extending the public comment period for the proposed rulemaking for an additional 30 days through July 3, 2024, in response to comments received from the public requesting additional time.",
+  "action": "Proposed rule; extension of comment period.",
+  "toc_subject": null,
+  "toc_doc": "Cyber Incident Reporting for Critical Infrastructure Act",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+    "name": "Homeland Security Department",
+    "id": 227,
+    "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+    "parent_id": null,
+    "slug": "homeland-security-department"
+   }
+  ],
+  "agency_names": [
+   "Homeland Security Department"
+  ],
+  "regulation_id_numbers": [
+   "1670-AA04"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "26",
+    "title": 6
+   }
+  ],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2024/05/06/2024-09505/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements-extension-of",
+  "comments_close_on": "2024-07-03",
+  "effective_on": null
+ },
+ {
+  "document_number": "2024-07004",
+  "publication_date": "2024-04-04",
+  "type": "Rule",
+  "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections; and Export Controls on Semiconductor Manufacturing Items; Corrections and Clarifications",
+  "abstract": "On October 25, 2023, the Bureau of Industry and Security (BIS) published in the Federal Register the interim final rules (IFR), \"Export Controls on Semiconductor Manufacturing Items\" (SME IFR) and \"Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections\" (AC/S IFR). This rule corrects inadvertent errors in those rules and makes additional clarifications for the two rules.",
+  "action": "Interim final rule; request for comments; technical corrections.",
+  "toc_subject": "Implementation of Additional Export Controls:\n",
+  "toc_doc": "Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections; and Export Controls on Semiconductor Manufacturing Items; Corrections and Clarifications",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "Bureau of Industry and Security",
+    "name": "Industry and Security Bureau",
+    "id": 241,
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/241",
+    "parent_id": 54,
+    "slug": "industry-and-security-bureau"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "Industry and Security Bureau"
+  ],
+  "regulation_id_numbers": [
+   "0694-AI94"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "732",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "734",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "736",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "740",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "742",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "744",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "746",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "748",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "758",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "770",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "772",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "774",
+    "title": 15
+   }
+  ],
+  "topics": [
+   "Administrative practice and procedure",
+   "Exports",
+   "Inventions and patents",
+   "Reporting and recordkeeping requirements",
+   "Research",
+   "Science and technology",
+   "Terrorism"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2024/04/04/2024-07004/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and",
+  "comments_close_on": null,
+  "effective_on": "2024-04-04"
+ },
+ {
+  "document_number": "2024-06526",
+  "publication_date": "2024-04-04",
+  "type": "Proposed Rule",
+  "title": "Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA) Reporting Requirements",
+  "abstract": "The Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA), as amended, requires the Cybersecurity and Infrastructure Security Agency (CISA) to promulgate regulations implementing the statute's covered cyber incident and ransom payment reporting requirements for covered entities. CISA seeks comment on the proposed rule to implement CIRCIA's requirements and on several practical and policy issues related to the implementation of these new reporting requirements.",
+  "action": "Proposed rule.",
+  "toc_subject": null,
+  "toc_doc": "Cyber Incident Reporting for Critical Infrastructure Act",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+    "name": "Homeland Security Department",
+    "id": 227,
+    "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+    "parent_id": null,
+    "slug": "homeland-security-department"
+   }
+  ],
+  "agency_names": [
+   "Homeland Security Department"
+  ],
+  "regulation_id_numbers": [
+   "1670-AA04"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "226",
+    "title": 6
+   }
+  ],
+  "topics": [
+   "Computer technology",
+   "Critical infrastructure",
+   "Internet",
+   "Reporting and recordkeeping requirements"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements",
+  "comments_close_on": "2024-06-03",
+  "effective_on": null
+ },
+ {
+  "document_number": "2023-23055",
+  "publication_date": "2023-10-25",
+  "type": "Rule",
+  "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+  "abstract": "On October 7, 2022, the Bureau of Industry and Security (BIS) released the interim final rule (IFR), \"Implementation of Additional Export Controls: Certain Advanced Computing and Semiconductor Manufacturing Items; Supercomputer and Semiconductor End Use; Entity List Modification\" (October 7 IFR), which amended the Export Administration Regulations (EAR) to implement controls on advanced computing integrated circuits (ICs), computer commodities that contain such ICs, and certain semiconductor manufacturing items, and to make other EAR changes to implement appropriate related controls, including on certain \"U.S. person\" activities. This Advanced Computing/ Supercomputing IFR (AC/S IFR) addresses comments received in response to only the part of the October 7 IFR that controls advanced computing ICs and computer commodities that contain such ICs. This rule also makes other changes to make the controls more effective and less burdensome, including by correcting and clarifying the controls to more effectively achieve the policy objectives identified in the October 7 IFR. This AC/S IFR is published concurrently with a second BIS IFR, \"Export Controls on Semiconductor Manufacturing Items,\" which addresses public comments received in response to other portions of the October 7 IFR. Together, these IFRs revise the October 7 IFR controls to more effectively achieve BIS's focused national security policy objectives. These revisions protect U.S. national security interests by further restricting China's ability to obtain critical technologies to modernize its military capabilities in ways that threaten the national security interests of the United States and its allies.",
+  "action": "Interim final rule; request for comments.",
+  "toc_subject": "Implementation of Additional Export Controls:\n",
+  "toc_doc": "Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF COMMERCE",
+    "name": "Commerce Department",
+    "id": 54,
+    "url": "https://www.federalregister.gov/agencies/commerce-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+    "parent_id": null,
+    "slug": "commerce-department"
+   },
+   {
+    "raw_name": "Bureau of Industry and Security",
+    "name": "Industry and Security Bureau",
+    "id": 241,
+    "url": "https://www.federalregister.gov/agencies/industry-and-security-bureau",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/241",
+    "parent_id": 54,
+    "slug": "industry-and-security-bureau"
+   }
+  ],
+  "agency_names": [
+   "Commerce Department",
+   "Industry and Security Bureau"
+  ],
+  "regulation_id_numbers": [
+   "0694-AI94"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "732",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "734",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "736",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "740",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "742",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "744",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "746",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "748",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "758",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "770",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "772",
+    "title": 15
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "774",
+    "title": 15
+   }
+  ],
+  "topics": [
+   "Administrative practice and procedure",
+   "Exports",
+   "Inventions and patents",
+   "Reporting and recordkeeping requirements",
+   "Research",
+   "Science and technology",
+   "Terrorism"
+  ],
+  "html_url": "https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and",
+  "comments_close_on": null,
+  "effective_on": "2023-11-17"
+ },
+ {
+  "document_number": "E9-28328",
+  "publication_date": "2009-11-27",
+  "type": "Notice",
+  "title": "Screening Framework Guidance for Synthetic Double-Stranded DNA Providers",
+  "abstract": "To reduce the risk that individuals with ill intent may exploit the commercial application of nucleic acid synthesis technology to access genetic material derived from or encoding Select Agents or Toxins, the U.S. Government has developed recommendations for a framework for synthetic nucleic acid screening. This document is intended to provide guidance to producers of synthetic genomic products regarding the screening of orders so that these orders are filled in compliance with current U.S. regulations and to encourage best practices in addressing potential biosecurity concerns. Following this guidance is voluntary, though many specific recommendations serve to remind providers of their obligations under existing regulations. The target audience for this guidance is the gene and genome synthesis industry, because the technical hurdles for de novo synthesis of Select Agents and Toxins from double-stranded DNA are much lower than for de novo synthesis of these agents from single-stranded oligonucleotides. This guidance proposes a screening framework for commercial providers of synthetic double-stranded DNA 200 base pairs (bps) or greater in length to address concerns associated with the potential for misuse of their products. The framework includes customer screening and sequence screening, follow-up screening as necessary, and consultation with U.S. Government contacts, as needed. This guidance is submitted for public consideration and comment for a period of 60 days. The Office of the Assistant Secretary of Preparedness and Response (ASPR) within the Department of Health and Human Services (HHS) is submitting this document for public consideration as the lead agency in a broad interagency process to draft the guidance.",
+  "action": "Notice.",
+  "toc_subject": null,
+  "toc_doc": "Screening Framework Guidance for Synthetic Double-Stranded DNA Providers",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+    "name": "Health and Human Services Department",
+    "id": 221,
+    "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+    "parent_id": null,
+    "slug": "health-and-human-services-department"
+   },
+   {
+    "raw_name": "Office of the Secretary"
+   }
+  ],
+  "agency_names": [
+   "Health and Human Services Department",
+   "Office of the Secretary"
+  ],
+  "regulation_id_numbers": [],
+  "cfr_references": [],
+  "topics": [],
+  "html_url": "https://www.federalregister.gov/documents/2009/11/27/E9-28328/screening-framework-guidance-for-synthetic-double-stranded-dna-providers",
+  "comments_close_on": null,
+  "effective_on": null
+ }
+]
