@@ -31,7 +31,7 @@ def pick(**kw):
                 quote="proposing a rule to implement the Cyber Incident Reporting for Critical Infrastructure Act",
                 consequence=2, centrality="main")
     base.update(kw)
-    return classify.Pick(**base)
+    return classify.Pick(says_what_it_does=True, **base)
 
 
 def test_check_pick_passes_good_answer():

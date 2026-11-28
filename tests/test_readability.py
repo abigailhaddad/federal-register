@@ -75,7 +75,7 @@ def test_lead_names_agency_once_in_plain_words():
 
 
 def test_reason_that_restates_the_agency_is_rejected():
-    p = classify.Pick(include=True, topic="Export controls and chips", centrality="main", consequence=3,
+    p = classify.Pick(says_what_it_does=True, include=True, topic="Export controls and chips", centrality="main", consequence=3,
                       why="Commerce's BIS adds license requirements for advanced chips.",
                       quote="a license will be required to export advanced semiconductors")
     d = doc(full_text="a license will be required to export advanced semiconductors")
@@ -115,7 +115,7 @@ def test_failed_checks_go_to_full_list_not_email(monkeypatch):
             return classify.Screen(relevant=True, reason="ok")
         q = "invented words that are not in the document at all" if "2026-23644" in user else \
             "This rule revises controls on advanced computing items and semiconductors"
-        return classify.Pick(include=True, topic="Other", why="Revises chip export controls.", quote=q,
+        return classify.Pick(says_what_it_does=True, include=True, topic="Other", why="Revises chip export controls.", quote=q,
                              consequence=2, centrality="main")
     monkeypatch.setattr(llm, "parse", fake)
     e = run.build(dt.date(2026, 11, 16), True, 2.0, [arms, rule])
@@ -194,3 +194,47 @@ def test_publish_example_writes_post_with_note_and_no_email(tmp_path, monkeypatc
     body = text.split("---\n", 2)[2]
     assert body.startswith("*Example edition: built from the week of Nov 16–22 before the first email went out.*\n\n"
                            "Commerce's Bureau of Industry and Security issued a rule")
+
+
+# plain "what it does" sentence (Abigail's general rule, 2026-11-28)
+TEXT = ("SUMMARY: BIS is establishing a license requirement to export advanced semiconductors to data centers in "
+        "Indonesia, Malaysia, Singapore, Thailand, or Brazil. The rule rescinds the AI Diffusion Rule.")
+D = doc(full_text=TEXT)
+
+
+def pk(**kw):
+    base = dict(says_what_it_does=True, include=True, topic="Export controls and chips", centrality="main",
+                consequence=3, why="Requires a license to send advanced chips to data centers in Malaysia, Singapore "
+                                    "and three other countries.",
+                quote="establishing a license requirement to export advanced semiconductors to data centers")
+    base.update(kw)
+    return classify.Pick(**base)
+
+
+def test_plain_sentence_passes():
+    assert classify.check_pick(pk(), D) == []
+
+
+def test_sentence_over_25_words_fails():
+    long = " ".join(["Requires"] + ["licenses"] * 26)
+    assert any("25 words" in x for x in classify.check_pick(pk(why=long), D))
+
+
+def test_names_must_appear_in_document():
+    probs = classify.check_pick(pk(why="Requires a license to send advanced chips to data centers in Vietnam."), D)
+    assert any("names not in the document" in x and "Vietnam" in x for x in probs)
+
+
+def test_sentence_that_restates_the_title_fails():
+    probs = classify.check_pick(pk(why="Addresses remote access to advanced semiconductors."), D)
+    assert any("restates the title" in x for x in probs)
+
+
+def test_quote_that_adds_nothing_is_dropped_and_thin_documents_go_to_one_line(monkeypatch):
+    def fake(model, cls, system, user, ledger, purpose, max_tokens, effort):
+        return pk(why="Requires a license to export advanced semiconductors to data centers in Indonesia.",
+                  quote="a license requirement to export advanced semiconductors to data centers in Indonesia",
+                  says_what_it_does=False)
+    monkeypatch.setattr(llm, "parse", fake)
+    r = classify.pick_doc(D, [], llm.Ledger())
+    assert r["source"] == "claude" and r["quote"] == "" and r["centrality"] == "passing"

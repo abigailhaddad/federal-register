@@ -12,7 +12,7 @@ def fake_parse(model, cls, system, user, ledger, purpose, max_tokens, effort):
         return classify.Screen(relevant=True, reason="ok")
     text = user.split("Document text (summary and passages around the matches):\n", 1)[1]
     quote = " ".join(text.split()[:10])
-    return classify.Pick(include=True, topic="Other", why="Sets rules for the technology.", quote=quote, consequence=2, centrality="main")
+    return classify.Pick(says_what_it_does=True, include=True, topic="Other", why="Sets rules for the technology.", quote=quote, consequence=2, centrality="main")
 
 
 def d(n, typ, title, text, agency="Industry and Security Bureau"):

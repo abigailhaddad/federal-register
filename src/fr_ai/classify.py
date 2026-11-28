@@ -64,9 +64,16 @@ class Pick(BaseModel):
                     "incident reporting rule, a request for comment on AI policy). substantial: a distinct, "
                     "significant part of the document is in scope, beyond a mention. passing: the document is "
                     "about something else and the in-scope link is one provision, a mention, or an agenda item.")
-    why: str = Field(description="One plain sentence, at most 30 words, saying what the document does that puts it "
-                                 "in scope. Start with a verb; don't name the issuing agency (the email already "
-                                 "does). Facts only; no advice, no hype, no he/she.")
+    says_what_it_does: bool = Field(description="False if the document text given is too thin to say concretely "
+                                                "what it does (for example a bare meeting notice or a title-only "
+                                                "listing).")
+    why: str = Field(description="One plain sentence of at most 25 words saying what the document does, leading "
+                                 "with the action: 'Requires a license to send advanced chips to data centers in "
+                                 "Malaysia, Singapore and three other countries'; 'Asks the public how agency judges "
+                                 "should be allowed to use generative AI'. Say what it does, not why it matters. "
+                                 "Don't repeat the title, and don't name the issuing agency (the email already does). "
+                                 "Use only names and numbers that appear in the document. No advice, no hype, no "
+                                 "he/she.")
     quote: str = Field(description="8 to 30 consecutive words copied exactly from the document text above that "
                                    "support the sentence. Copy character for character; do not paraphrase or join "
                                    "separate passages.")
@@ -157,6 +164,51 @@ def screen_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
     return {"status": "ok", "relevant": r.relevant, "reason": r.reason}
 
 
+ALLOWED_NAMES = {"AI", "U.S.", "US", "United States", "Federal Register"}
+ABBREV = {"AI": "artificial intelligence", "GenAI": "generative artificial intelligence"}
+MONTH_NAMES = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+               "November", "December"}
+
+
+def names_in(sentence: str) -> list[str]:
+    """Capitalized words and acronyms after the first word: the names a sentence asserts."""
+    words = re.findall(r"[A-Za-z][\w.&'-]*", sentence)
+    out = []
+    for w in words[1:]:
+        w = w.rstrip(".'")
+        if (w[:1].isupper() or any(c.isdigit() for c in w)) and w not in MONTH_NAMES and len(w) > 1:
+            out.append(w.removesuffix("'s"))
+    return out
+
+
+def name_in_source(name: str, source: str) -> bool:
+    if name in ALLOWED_NAMES:
+        return True
+    low = source.lower()
+    if name.lower() in low:
+        return True
+    return name in ABBREV and ABBREV[name] in low
+
+
+CONTENT = re.compile(r"[a-z][a-z-]{3,}")
+
+
+def content_words(s: str) -> set[str]:
+    stop = {"that", "this", "with", "from", "into", "under", "about", "their", "which", "would", "will", "under",
+            "other", "such", "than", "them", "they", "have", "been", "also", "more"}
+    return {w for w in CONTENT.findall((s or "").lower()) if w not in stop}
+
+
+def restates_title(why: str, title: str) -> bool:
+    w, t = content_words(why), content_words(title)
+    return bool(w) and len(w & t) / len(w) >= 0.8
+
+
+def quote_adds_nothing(quote: str, why: str) -> bool:
+    q, w = content_words(quote), content_words(why)
+    return bool(q) and len(q - w) <= max(1, len(q) // 6)
+
+
 def check_pick(p: Pick, doc: dict) -> list[str]:
     from . import facts
     problems = []
@@ -172,8 +224,13 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
         problems.append("quote not found word for word in the document")
     if len(p.quote.split()) > 45:
         problems.append("quote longer than 45 words")
-    if len(p.why.split()) > 35:
-        problems.append("sentence longer than 35 words")
+    if len(p.why.split()) > 25:
+        problems.append("sentence longer than 25 words")
+    missing = [n for n in names_in(p.why) if not name_in_source(n, source)]
+    if missing:
+        problems.append(f"names not in the document: {missing}")
+    if restates_title(p.why, doc.get("title") or ""):
+        problems.append("sentence restates the title instead of saying what the document does")
     extra = llm.numbers(p.why) - llm.numbers(source)
     if extra:
         problems.append(f"numbers not in the document: {sorted(extra)}")
@@ -201,8 +258,11 @@ def pick_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
                     "consequence": p.consequence, "centrality": p.centrality, "problems": [], "source": "claude"}
         problems = check_pick(p, doc)
         if not problems:
-            return {"status": "ok", "include": True, "topic": p.topic, "why": p.why.strip(), "quote": p.quote.strip(),
-                    "consequence": p.consequence, "centrality": p.centrality, "problems": [], "source": "claude"}
+            central = p.centrality if p.says_what_it_does else "passing"   # too thin for a full entry
+            quote = "" if quote_adds_nothing(p.quote, p.why) else p.quote.strip()
+            return {"status": "ok", "include": True, "topic": p.topic, "why": p.why.strip(), "quote": quote,
+                    "consequence": p.consequence, "centrality": central, "problems": [], "source": "claude",
+                    "says_what_it_does": p.says_what_it_does}
         print(f"{doc['document_number']}: attempt {attempt + 1} failed checks: {'; '.join(problems)}", file=sys.stderr)
         user = base + "\n\nYour previous answer failed these checks: " + "; ".join(problems) + \
             ". Answer again; copy the quote exactly from the document text, and start the sentence with a verb."
