@@ -1,0 +1,20 @@
+{
+ "_about": "Documents from the week of Nov 16, 2026 that Abigail's review said are not AI-safety items. The model must not put them in the email as full entries (expected: include=false). Run `fr-ai-eval` (workflow 'fr-ai eval') to check the model against these and the recall positives.",
+ "negatives": {
+  "2026-23255": "FCC correcting amendment to submarine-cable landing license rules; only fixes effective dates",
+  "2026-23467": "FCC Sunshine Act open-meeting agenda",
+  "2026-23302": "APHIS information collection on vaccinating zoo animals against avian influenza",
+  "2026-23644": "Arms sales notification; the missile seeker is described as autonomous",
+  "2026-23400": "FCC rule on SIM-swap and port-out fraud",
+  "2026-23461": "CMS Medicare/Medicaid/Marketplace fraud rule with a clause barring VPNs that route traffic abroad"
+ },
+ "keep": {
+  "2026-23529": "BIS remote access to advanced semiconductors (interim final rule)",
+  "2026-23539": "ACUS request for comments on generative AI ('super intelligence') in agency adjudication",
+  "2026-23506": "BLS American Time Use Survey questions on AI use",
+  "2026-23239": "NHTSA FMVSS 108 changes for vehicles with automated driving systems (comment extension)"
+ },
+ "borderline": {
+  "2026-23720": "NIST CHIPS funding information collection: at most a one-line 'Also in the Register' item"
+ }
+}

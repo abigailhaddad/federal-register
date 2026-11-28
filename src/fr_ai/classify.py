@@ -23,15 +23,28 @@ TOPICS = ("AI and machine learning", "Cybersecurity and cyber incidents", "Criti
           "Data centers and energy", "Synthetic media and identity", "Government technology use",
           "Defense technology", "Other")
 
-SCOPE = """The list is "AI safety in the Federal Register", read broadly. In scope: artificial intelligence and
-machine learning; frontier models; NIST, CAISI and AI or cybersecurity standards; export controls on chips,
-semiconductor equipment, advanced computing and model weights, and the entity listings that carry them out;
-critical-infrastructure cybersecurity, cyber incident reporting (for example CISA's CIRCIA rule), ransomware;
-technology supply-chain and foreign-adversary technology rules; biosecurity, pathogens, select agents and DNA
-synthesis screening; government use and procurement of AI, software and automated systems; deepfakes,
-synthetic media, impersonation and identity verification; data centers and the electricity they need; and
-similar topics a person tracking risks from advanced technology would want to see. A document does not need to
-mention AI to be in scope."""
+SCOPE = """The list is "AI safety in the Federal Register": documents that bear on the safety or security of AI and
+of the things AI depends on or enables. In scope:
+(1) AI systems and their use, including by government (AI policy, standards and evaluation, NIST/CAISI work on
+AI, agency AI use, AI in adjudication or benefits decisions, surveys and data collections about AI use);
+(2) frontier compute and chip export controls (advanced semiconductors, chipmaking equipment, model weights,
+remote access to compute, and entity listings made for those reasons);
+(3) data-center and energy rules aimed at AI (large computing loads, power for data centers);
+(4) AI-enabled biological risk, such as DNA and gene synthesis screening (not animal or plant disease programs);
+(5) autonomy in vehicles and weapons policy (automated driving systems, autonomous-weapons policy; not
+individual arms sales);
+(6) cyber incident rules for critical infrastructure only when they are major rules or CISA's CIRCIA
+rulemaking line (RIN 1670-AA04), not routine cybersecurity items.
+Out of scope even when adjacent: general cybersecurity and telecom items, fraud rules, agricultural
+biosecurity, and national-security notices that don't involve AI or compute. A document does not need to say
+"AI" to be in scope (the CIRCIA rule doesn't), but it must fit one of the six areas."""
+
+# Named negatives from the review of the Nov 16, 2026 example; tests/fixtures/precision_negatives.json has them.
+NEGATIVES = """Examples that are NOT in scope (include=false): an FCC correcting amendment to submarine-cable
+licensing rules that only fixes effective dates; an FCC open-meeting agenda; an APHIS information collection on
+vaccinating zoo animals against avian influenza; a Defense arms-sale notification whose missile seeker is
+described as autonomous; an FCC rule on SIM-swap and port-out fraud; a CMS Medicare/Medicaid fraud rule with a
+clause barring VPNs that route traffic abroad."""
 
 
 class Screen(BaseModel):
@@ -42,9 +55,15 @@ class Screen(BaseModel):
 class Pick(BaseModel):
     include: bool
     topic: Literal[TOPICS]  # type: ignore[valid-type]
+    centrality: Literal["main", "substantial", "passing"] = Field(
+        description="main: the document's own subject is in scope (an export-control rule on chips, a cyber "
+                    "incident reporting rule, a request for comment on AI policy). substantial: a distinct, "
+                    "significant part of the document is in scope, beyond a mention. passing: the document is "
+                    "about something else and the in-scope link is one provision, a mention, or an agenda item.")
     why: str = Field(description="One plain sentence, at most 30 words, saying what the document does that puts it "
-                                 "in scope. Facts only; no advice, no hype, no he/she.")
-    quote: str = Field(description="8 to 40 consecutive words copied exactly from the document text above that "
+                                 "in scope. Start with a verb; don't name the issuing agency (the email already "
+                                 "does). Facts only; no advice, no hype, no he/she.")
+    quote: str = Field(description="8 to 30 consecutive words copied exactly from the document text above that "
                                    "support the sentence. Copy character for character; do not paraphrase or join "
                                    "separate passages.")
     consequence: int = Field(ge=1, le=3, description="3: binding rule, executive order or major new requirement or "
@@ -56,11 +75,14 @@ class Pick(BaseModel):
 SCREEN_SYSTEM = ("You screen Federal Register documents for a weekly email. " + SCOPE + " Say relevant=false only "
                  "when the document plainly has nothing to do with this scope; when unsure, say true.")
 PICK_SYSTEM = ("You choose and explain items for a weekly email about Federal Register documents. " + SCOPE +
-               " Include a document when a reader tracking these topics would want to know it was published, even "
-               "if the connection is one part of a larger document; leave out documents whose only link is "
-               "boilerplate (for example a Paperwork Reduction Act notice that mentions 'information technology' "
-               "as a way to submit comments). Write the sentence in plain words, as facts about what the document "
-               "does. The quote must be copied exactly from the document text given.")
+               "\n\n" + NEGATIVES + "\n\nRelevance matters more than coverage: when a document is only adjacent "
+               "to the six areas, set include=false. Set centrality 'main' when the document's own subject is in "
+               "one of the six areas, 'substantial' when a distinct, significant part of it is, and 'passing' when "
+               "the link is a mention or one minor provision (passing items get one line at the bottom, never a "
+               "full entry). Leave out documents whose only link is boilerplate, such as a Paperwork Reduction Act "
+               "notice that mentions 'information technology' as a way to submit comments. Write the sentence in plain words, as "
+               "facts about what the document does, starting with a verb, without naming the issuing agency. The "
+               "quote must be copied exactly from the document text given.")
 
 
 def header(doc: dict) -> str:
@@ -128,7 +150,15 @@ def screen_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
 
 
 def check_pick(p: Pick, doc: dict) -> list[str]:
+    from . import facts
     problems = []
+    keep, parent = facts.agencies(doc)
+    names = {n for a in keep + ([parent] if parent else []) for n in (a, facts.readable(a), facts.short(a),
+                                                                       facts.parent_word(a))}
+    first = " ".join(p.why.split()[:4]).lower()
+    named = sorted(n for n in names if n and len(n) > 2 and n.lower() in first)
+    if named:
+        problems.append(f"names the issuing agency ({named[0]}) at the start; start with a verb instead")
     source = "\n".join([doc.get("full_text") or "", doc.get("title") or "", doc.get("abstract") or ""])
     if not llm.quote_in(p.quote, source):
         problems.append("quote not found word for word in the document")
@@ -160,14 +190,14 @@ def pick_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
             return fallback(doc, hits, "refused", ["model declined"])
         if not p.include:
             return {"status": "ok", "include": False, "topic": p.topic, "why": p.why, "quote": p.quote,
-                    "consequence": p.consequence, "problems": [], "source": "claude"}
+                    "consequence": p.consequence, "centrality": p.centrality, "problems": [], "source": "claude"}
         problems = check_pick(p, doc)
         if not problems:
             return {"status": "ok", "include": True, "topic": p.topic, "why": p.why.strip(), "quote": p.quote.strip(),
-                    "consequence": p.consequence, "problems": [], "source": "claude"}
+                    "consequence": p.consequence, "centrality": p.centrality, "problems": [], "source": "claude"}
         print(f"{doc['document_number']}: attempt {attempt + 1} failed checks: {'; '.join(problems)}", file=sys.stderr)
         user = base + "\n\nYour previous answer failed these checks: " + "; ".join(problems) + \
-            ". Answer again; copy the quote exactly from the document text."
+            ". Answer again; copy the quote exactly from the document text, and start the sentence with a verb."
     return fallback(doc, hits, "failed checks", problems)
 
 
@@ -191,4 +221,5 @@ def fallback(doc: dict, hits: list[dict], status: str, problems: list[str]) -> d
         words = (h.get("context") or "").split()
         quote = " ".join(words[1:-1] if len(words) > 6 else words)   # drop the words the window cut in half
     return {"status": status, "include": True, "topic": "Other", "why": why, "quote": quote, "consequence": 1,
+            "centrality": "passing",
             "problems": problems, "source": "code"}

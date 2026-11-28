@@ -1,87 +1,125 @@
-"""The email. Code writes every fact (title, agency, type, dates, links); Claude's words are only each item's
-"why" sentence, which arrives already checked, and the quote, which code found in the document."""
+"""The email. Code writes every fact (short title, agency, type, dates, links); Claude's words are only each item's
+"why" sentence, which arrives already checked, and the quote, which code found in the document.
+
+Layout of an entry (three lines, so nothing runs on):
+
+    [Short title](link)
+    BIS · rule · published Nov 19 · comments due Jan 19, 2027
+    Reason sentence.
+    > "Quote, at most about 30 words…"
+
+Items Claude marked "passing" go in a one-line "Also in the Register" list and never lead.
+"""
 from __future__ import annotations
 
 import datetime as dt
 import re
 
+from . import facts
+
 HUB = "https://data-stories.abigailhaddad.com/fr-ai/#how"
 SECTIONS = [("Rule", "Rules"), ("Proposed Rule", "Proposed rules"), ("Presidential Document", "Presidential documents"),
             ("Notice", "Notices")]
 TYPE_RANK = {"Rule": 0, "Presidential Document": 1, "Proposed Rule": 2, "Notice": 3}
-TYPE_WORD = {"Rule": "final rule", "Proposed Rule": "proposed rule", "Presidential Document": "presidential document",
+TYPE_WORD = {"Rule": "rule", "Proposed Rule": "proposed rule", "Presidential Document": "presidential document",
              "Notice": "notice"}
+LEAD_VERB = {"Rule": "issued a rule", "Proposed Rule": "proposed a rule", "Notice": "published a notice",
+             "Presidential Document": "published a presidential document"}
+CENTRAL = {"main": 0, "substantial": 1, "passing": 2}
+MAX_QUOTE_WORDS = 30
 
 
-def day(s: str | None) -> str:
+def day(s: str | None, year: bool = False) -> str:
     if not s:
         return ""
     d = dt.date.fromisoformat(s)
-    return f"{d:%b} {d.day}"
+    return f"{d:%b} {d.day}" + (f", {d.year}" if year else "")
 
 
 def week_label(start: dt.date) -> str:
     return f"{start:%b} {start.day}"
 
 
-def agency(doc: dict) -> str:
-    """The most specific agencies: drop a department when one of its components is also listed."""
-    ags = [a for a in (doc.get("agencies") or []) if isinstance(a, dict)]
-    parents = {a.get("parent_id") for a in ags if a.get("parent_id")}
-    names = [a.get("name") or a.get("raw_name") for a in ags if a.get("id") not in parents]
-    names = [n for n in names if n] or (doc.get("agency_names") or ["(no agency listed)"])
-    return " and ".join(dict.fromkeys(names))
-
-
-def bad_comment_date(doc: dict) -> bool:
-    """FederalRegister.gov sometimes parses the deadline's year wrong when the date breaks across a page
-    (2026-23539: the document says January 19, 2027; the API says 2026-01-19). A deadline before the
-    publication date can't be right, so it isn't shown as a date."""
-    c, p = doc.get("comments_close_on"), doc.get("publication_date")
-    return bool(c and p and c < p)
+def deadline(doc: dict) -> str | None:
+    return facts.comment_deadline(doc)[0]
 
 
 def open_comments(doc: dict, sent: dt.date) -> bool:
-    c = doc.get("comments_close_on")
-    return bool(c) and not bad_comment_date(doc) and dt.date.fromisoformat(c) >= sent
-
-
-def lead_key(item: dict, sent: dt.date):
-    d = item["doc"]
-    return (-item["pick"]["consequence"], TYPE_RANK.get(d.get("type"), 4), not open_comments(d, sent),
-            d.get("publication_date") or "", d["document_number"])
+    c = deadline(doc)
+    return bool(c) and dt.date.fromisoformat(c) >= sent
 
 
 def esc(s: str) -> str:
     return re.sub(r"([\[\]])", r"\\\1", " ".join((s or "").split()))
 
 
+def short_quote(q: str, n: int = MAX_QUOTE_WORDS) -> str:
+    """At most n words, cut at the last clause boundary (, ; : .) after word 12 if there is one, with "…".
+    The result is a prefix of the checked quote, so it is still word for word in the document. GPO footnote
+    markers (\\1\\) are removed."""
+    q = re.sub(r"\\\d+\\", "", " ".join((q or "").split())).strip()
+    words = q.split()
+    if len(words) <= n:
+        return q
+    head = words[:n]
+    cut = max((i for i, w in enumerate(head) if i >= 11 and w[-1] in ",;:."), default=None)
+    head = head[: cut + 1] if cut is not None else head
+    return " ".join(head).rstrip(",;:.") + "…"
+
+
+def centrality(item: dict) -> str:
+    return item["pick"].get("centrality") or "substantial"
+
+
+def lead_key(item: dict, sent: dt.date):
+    d = item["doc"]
+    return (CENTRAL.get(centrality(item), 1), -item["pick"]["consequence"], TYPE_RANK.get(d.get("type"), 4),
+            not open_comments(d, sent), d.get("publication_date") or "", d["document_number"])
+
+
 def facts_line(doc: dict, sent: dt.date) -> str:
-    bits = [agency(doc), f"published {day(doc.get('publication_date'))}"]
+    bits = [facts.agency_short(doc), TYPE_WORD.get(doc.get("type"), (doc.get("type") or "document").lower()),
+            f"published {day(doc.get('publication_date'))}"]
     if doc.get("type") == "Rule" and doc.get("effective_on"):
         bits.append(f"effective {day(doc['effective_on'])}")
-    if bad_comment_date(doc):
-        bits.append("comment deadline in the document (FederalRegister.gov lists a date before publication)")
-    elif doc.get("comments_close_on"):
-        word = "comments due" if open_comments(doc, sent) else "comments closed"
-        bits.append(f"{word} {day(doc['comments_close_on'])}")
-    return "; ".join(bits)
+    c = deadline(doc)
+    if c:
+        later_year = c[:4] != (doc.get("publication_date") or "")[:4]
+        bits.append(f"{'comments due' if open_comments(doc, sent) else 'comments closed'} {day(c, later_year)}")
+    return " · ".join(bits)
+
+
+def link(doc: dict) -> str:
+    return f"[{esc(facts.label(doc))}]({doc.get('html_url')})"
+
+
+def quote_md(p: dict) -> str:
+    return f'> "{esc(short_quote(p["quote"]))}"' if p.get("quote") else ""
 
 
 def item_md(item: dict, sent: dt.date) -> str:
     d, p = item["doc"], item["pick"]
-    q = f' "{esc(p["quote"])}"' if p.get("quote") else ""
-    return f"- [{esc(d.get('title'))}]({d.get('html_url')}) ({facts_line(d, sent)}). {p['why']}{q}"
+    lines = [link(d), facts_line(d, sent), p["why"]]
+    out = "  \n".join(lines)
+    q = quote_md(p)
+    return out + ("\n\n" + q if q else "")
+
+
+def also_md(item: dict) -> str:
+    d, p = item["doc"], item["pick"]
+    return f"- {link(d)} ({facts.agency_short(d)} {TYPE_WORD.get(d.get('type'), 'document')}): {p['why']}"
 
 
 def lead_md(item: dict, sent: dt.date) -> str:
     d, p = item["doc"], item["pick"]
-    s = f"The {TYPE_WORD.get(d.get('type'), 'document')} to know this week: [{esc(d.get('title'))}]({d.get('html_url')}), from {agency(d)}."
+    who = facts.agency_long(d)
+    s = f"{who[0].upper()}{who[1:]} {LEAD_VERB.get(d.get('type'), 'published a document')}: {link(d)}. {p['why']}"
     if open_comments(d, sent):
-        s += f" Comments are due {day(d['comments_close_on'])}."
-    elif d.get("type") == "Rule" and d.get("effective_on"):
+        c = deadline(d)
+        s += f" Comments are due {day(c, c[:4] != (d.get('publication_date') or '')[:4])}."
+    elif d.get("type") == "Rule" and d.get("effective_on") and d["effective_on"] >= (d.get("publication_date") or ""):
         s += f" It takes effect {day(d['effective_on'])}."
-    return s + f" {p['why']}"
+    return s
 
 
 def numbers_outside_links(s: str) -> int:
@@ -91,39 +129,40 @@ def numbers_outside_links(s: str) -> int:
 
 def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str,
          explored: list[dict] | None = None) -> str:
+    # Explored items (found by sampling outside the regex) sit in their normal section like any other item,
+    # but never lead; passing items from either tier go to "Also in the Register".
     explored = explored or []
-    if not items:   # only explored items this week: the first one leads
-        items, explored = explored[:1], explored[1:]
-    items = sorted(items, key=lambda i: lead_key(i, sent))
-    lead, rest = items[0], items[1:]
-    lead_text = lead_md(lead, sent)
-    if numbers_outside_links(lead_text) > 1:   # house style: at most one number in the lead
-        lead_text = (f"The {TYPE_WORD.get(lead['doc'].get('type'), 'document')} to know this week: "
-                     f"[{esc(lead['doc'].get('title'))}]({lead['doc'].get('html_url')}), from {agency(lead['doc'])}. "
-                     f"{lead['pick']['why']}")
-    out = [lead_text]
-    if lead["pick"].get("quote"):
-        out.append(f'> {esc(lead["pick"]["quote"])}')
-    for typ, heading in SECTIONS:
-        sec = [i for i in rest if i["doc"].get("type") == typ]
-        if not sec:
-            continue
-        sec.sort(key=lambda i: (-i["pick"]["consequence"], i["doc"].get("publication_date") or "", i["doc"]["document_number"]))
-        out.append(f"**{heading}**")
-        out.append("\n".join(item_md(i, sent) for i in sec))
-    other = [i for i in rest if i["doc"].get("type") not in dict(SECTIONS)]
-    if other:
-        out.append("**Other documents**")
-        out.append("\n".join(item_md(i, sent) for i in other))
-    if explored:
-        out.append("**Found outside the usual search**")
-        out.append("\n".join(item_md(i, sent) for i in explored))
-    code_only = [i for i in items if i["pick"]["source"] == "code"]
+    full = sorted([i for i in items if centrality(i) != "passing"], key=lambda i: lead_key(i, sent))
+    extra = [i for i in explored if centrality(i) != "passing"]
+    passing = sorted([i for i in items + explored if centrality(i) == "passing"],
+                     key=lambda i: (TYPE_RANK.get(i["doc"].get("type"), 4), i["doc"]["document_number"]))
+    out = []
+    if full or extra:
+        lead, rest = (full[0], full[1:] + extra) if full else (None, extra)
+        if lead:
+            lead_text = lead_md(lead, sent)
+            if numbers_outside_links(lead_text) > 1:   # house style: at most one number in the lead
+                who = facts.agency_long(lead["doc"])
+                lead_text = (f"{who[0].upper()}{who[1:]} {LEAD_VERB.get(lead['doc'].get('type'), 'published a document')}: "
+                             f"{link(lead['doc'])}. {lead['pick']['why']}")
+            out.append(lead_text)
+            if quote_md(lead["pick"]):
+                out.append(quote_md(lead["pick"]))
+        for typ, heading in SECTIONS + [(None, "Other documents")]:
+            sec = [i for i in rest if (i["doc"].get("type") == typ if typ else i["doc"].get("type") not in dict(SECTIONS))]
+            if not sec:
+                continue
+            sec.sort(key=lambda i: lead_key(i, sent))
+            out.append(f"**{heading}**")
+            out.extend(item_md(i, sent) for i in sec)
+    if passing:
+        out.append("**Also in the Register**")
+        out.append("\n".join(also_md(i) for i in passing))
     note = []
     if any_claude:
         note.append(f"Written with Claude ({model}): it chose the items and wrote each reason; code checked every "
                     f"quote word for word against the document and wrote the agencies, dates and links.")
-    if code_only:
+    if any(i["pick"]["source"] == "code" for i in items + explored):
         note.append("Items whose reason starts \"Matched the screen\" were listed by code without a Claude reason.")
     note.append(f"[How this list is made]({HUB})")
     out.append("---\n" + " ".join(note))

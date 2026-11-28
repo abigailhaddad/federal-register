@@ -20,7 +20,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import classify, data, explore, llm, patterns, render
+from . import classify, data, explore, facts, llm, patterns, render
 from .screen import screen, screen_text
 
 TOPIC = "AI safety in the Federal Register"
@@ -49,7 +49,7 @@ def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
     """Same classification for every tier: Haiku screen, then Sonnet pick (or the code fallback without the model)."""
     d = c["doc"]
     rec = {"document_number": d["document_number"], "type": d.get("type"), "title": d.get("title"),
-           "agency": render.agency(d), "html_url": d.get("html_url"), "tier": c["tier"], "stage": c.get("stage"),
+           "agency": " and ".join(facts.readable(n) for n in facts.agencies(d)[0]), "html_url": d.get("html_url"), "tier": c["tier"], "stage": c.get("stage"),
            "groups": c.get("groups", []), "broad_terms": c.get("broad_terms", []),
            "hits": [{k: h.get(k) for k in ("group", "field", "match", "count")} for h in c.get("hits", [])][:20]}
     hits = c.get("hits") or [{"group": "explore", "field": "title", "match": t, "context": ""} for t in c.get("broad_terms", [])]
@@ -69,6 +69,29 @@ def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
     return rec
 
 
+def full_list(decisions: list[dict], start: dt.date) -> str:
+    """Every document Claude was asked about, with what happened to it: kept (and how central), dropped by the
+    screen model, declined, or kept off the email because Claude's answer failed the checks."""
+    lines = [f"# Full list, week of {start}", ""]
+    for r in decisions:
+        p, sc = r.get("pick") or {}, r.get("screen") or {}
+        if r.get("full_list_only"):
+            status = f"not in the email: Claude's answer failed the checks ({'; '.join(p.get('problems') or [])})"
+        elif p.get("include"):
+            status = f"in the email ({p.get('centrality', '?')})"
+        elif p:
+            status = "declined by Claude"
+        elif sc and not sc.get("relevant"):
+            status = f"dropped by the screen model: {sc.get('reason', '')}"
+        else:
+            status = "not classified"
+        extra = f" Note: {r['comment_date_note']}." if r.get("comment_date_note") else ""
+        why = f" Why: {p['why']}" if p.get("why") and p.get("include") else ""
+        lines.append(f"- [{r['tier']}] {r['document_number']} {r['type']}: [{r['title']}]({r['html_url']}) "
+                     f"({r['agency']}). {status}.{why}{extra}")
+    return "\n".join(lines) + "\n"
+
+
 def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None) -> dict:
     docs = docs if docs is not None else data.week(start)
     cands = candidates(docs)
@@ -81,8 +104,14 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     for c in cands + sampled:   # main tier first, so a reached cap falls on exploration
         ledger.tier = c["tier"]
         rec = classify_one(c, use_llm, ledger)
+        _, note = facts.comment_deadline(c["doc"])
+        if note:
+            rec["comment_date_note"] = note
         decisions.append(rec)
         p = rec.get("pick")
+        if p and p["include"] and use_llm and p["source"] == "code":
+            rec["full_list_only"] = True   # Claude's answer failed the checks (or no answer): not in the email
+            continue
         if p and p["include"]:
             (items if c["tier"] == "main" else explored).append({"doc": c["doc"], "pick": p, "tier": c["tier"]})
     explored.sort(key=lambda i: (-i["pick"]["consequence"], i["doc"]["document_number"]))
@@ -94,12 +123,15 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             "regex_passed_full_text": sum(1 for c in cands if c["stage"] == "full_text"),
             "screen_kept": sum(1 for r in decisions if r["tier"] == "main" and r.get("screen", {}).get("relevant", True)),
             "included": len(items), "included_by_code": sum(1 for i in items if i["pick"]["source"] == "code"),
+            "full_list_only": [r["document_number"] for r in decisions if r.get("full_list_only")],
+            "passing": sum(1 for i in items if i["pick"].get("centrality") == "passing"),
             "explore_sampled": sum(1 for c in sampled if c["tier"] == "explore"),
             "control_sampled": sum(1 for c in sampled if c["tier"] == "control"),
             "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
             "llm": use_llm, "cost": ledger.summary(), "quiet": not (items or shown_explored)}
-    out = {"meta": meta, "decisions": decisions, "log": log, "subject": None, "body": None}
+    out = {"meta": meta, "decisions": decisions, "log": log, "subject": None, "body": None,
+           "full_list": full_list(decisions, start)}
     if items or shown_explored:
         sent = eastern_today()
         out["subject"] = render.subject(start)
@@ -137,9 +169,10 @@ def main(argv=None) -> int:
     stem = a.out / f"{start}_{SLUG}"
     stem.with_suffix(".json").write_text(json.dumps({"meta": e["meta"], "decisions": e["decisions"]}, indent=1,
                                                     ensure_ascii=False, default=str))
+    (a.out / f"{start}_{SLUG}.full.md").write_text(e["full_list"])
     print(json.dumps({k: e["meta"][k] for k in ("week_start", "documents", "regex_passed", "screen_kept", "included",
                                                 "included_by_code", "explore_sampled", "control_sampled",
-                                                "explored_in_scope", "quiet")} | {"cost": e["meta"]["cost"]}))
+                                                "explored_in_scope", "passing", "full_list_only", "quiet")} | {"cost": e["meta"]["cost"]}))
     if use_llm:
         explore.write_log(e["log"], a.log)
         props = explore.proposals(explore.read_log(a.log), eastern_today())
@@ -149,6 +182,9 @@ def main(argv=None) -> int:
     if e["meta"]["quiet"]:
         return 0
     stem.with_suffix(".md").write_text(e["subject"] + "\n\n" + e["body"])
+    if e["meta"]["full_list_only"]:
+        print(f"kept off the email (Claude's answer failed the checks; see the full list): "
+              f"{', '.join(e['meta']['full_list_only'])}", file=sys.stderr)
     mode = a.mode
     if mode == "send" and not use_llm:
         print("NOT SENDING without the model: saving a draft instead", file=sys.stderr)

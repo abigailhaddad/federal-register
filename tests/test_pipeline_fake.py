@@ -12,7 +12,7 @@ def fake_parse(model, cls, system, user, ledger, purpose, max_tokens, effort):
         return classify.Screen(relevant=True, reason="ok")
     text = user.split("Document text (summary and passages around the matches):\n", 1)[1]
     quote = " ".join(text.split()[:10])
-    return classify.Pick(include=True, topic="Other", why="It sets rules for the technology.", quote=quote, consequence=2)
+    return classify.Pick(include=True, topic="Other", why="Sets rules for the technology.", quote=quote, consequence=2, centrality="main")
 
 
 def d(n, typ, title, text, agency="Industry and Security Bureau"):
@@ -35,8 +35,12 @@ def test_build_with_fake_model(monkeypatch):
     assert m["explored_in_scope"] == 10 and m["explored_in_email"] == 2       # capped at two in the email
     assert set(m["cost"]["by_tier"]) == {"main", "explore", "control"}
     b = e["body"]
-    assert b.startswith("The final rule to know this week: [Export Controls on Advanced Computing Items]")
-    assert b.count("**Found outside the usual search**") == 1
+    assert b.startswith("The Bureau of Industry and Security issued a rule: [Export Controls on Advanced Computing Items]")
+    assert "Found outside the usual search" not in b
+    shown = [x["title"] for x in DOCS[1:] if f"[{x['title']}]" in b]
+    assert len(shown) == 2                                   # two explored items, in the Notices section
+    assert all(b.index("**Notices**") < b.index(f"[{t}]") for t in shown)
+    assert "[explore]" in e["full_list"]
     assert "Written with Claude (claude-sonnet-5-5)" in b
     tiers = sorted({r["tier"] for r in e["log"]})
     assert tiers == ["control", "explore", "main"] and all(r["in_scope"] == "true" for r in e["log"])

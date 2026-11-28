@@ -18,6 +18,7 @@ test = ["pytest>=8"]
 [project.scripts]
 fr-mirror = "fr_mirror.mirror:main"
 fr-ai = "fr_ai.run:main"
+fr-ai-eval = "fr_ai.evaluate:main"
 
 [build-system]
 requires = ["hatchling"]

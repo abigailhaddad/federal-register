@@ -1,0 +1,174 @@
+"""Readability fixes from Abigail's review of the first example (week of Nov 16, 2026), one test per point."""
+import datetime as dt
+from types import SimpleNamespace
+
+from fr_ai import classify, facts, llm, render, run
+
+SENT = dt.date(2026, 11, 24)
+
+
+def doc(n="2026-23529", typ="Rule", title="Addressing Remote Access to Advanced Semiconductors", agencies=None, **kw):
+    agencies = agencies or [{"name": "Commerce Department", "id": 54, "parent_id": None},
+                            {"name": "Industry and Security Bureau", "id": 241, "parent_id": 54}]
+    d = {"document_number": n, "type": typ, "title": title, "agencies": agencies,
+         "agency_names": [a["name"] for a in agencies], "publication_date": "2026-11-19",
+         "html_url": f"https://www.federalregister.gov/d/{n}", "comments_close_on": None, "effective_on": None,
+         "full_text": "", "abstract": ""}
+    d.update(kw)
+    return d
+
+
+def item(d, why="Requires licenses for exports of advanced chips to overseas data centers.", quote="", cons=3,
+         central="main", source="claude"):
+    return {"doc": d, "pick": {"why": why, "quote": quote, "consequence": cons, "centrality": central, "source": source}}
+
+
+# 1. short link labels
+def test_label_strips_boilerplate_and_stays_short():
+    cases = {
+        "Agency Information Collection Activities; Submission for OMB Review; American Time Use Survey (ATUS) Super Intelligence (SI) Questions":
+            "American Time Use Survey (ATUS) Super Intelligence (SI) Questions",
+        "Notice of Request for Approval of a New Information Collection; Highly Pathogenic Avian Influenza: Administration of Vaccine in Zoos":
+            "Highly Pathogenic Avian Influenza: Administration of Vaccine in Zoos",
+        "Sunshine Act; Open Commission Meeting Thursday, November 19, 2026": "Open Commission Meeting Thursday, November 19, 2026",
+        "Federal Motor Vehicle Safety Standards; Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles":
+            "Modernization of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles",
+    }
+    for title, want in cases.items():
+        assert facts.label({"title": title}) == want
+
+
+def test_long_title_cut_at_word_boundary():
+    t = ("Review of Submarine Cable Landing License Rules and Procedures To Assess Evolving National Security, "
+         "Law Enforcement, Foreign Policy, and Trade Policy Risks")
+    lab = facts.label({"title": t})
+    assert len(lab) <= 71 and lab.endswith("…") and t.startswith(lab[:-1])
+    assert not lab[:-1].endswith((" ", ",", " To", " and"))
+
+
+# 2. agency names
+def test_agency_names_read_normally():
+    assert facts.readable("Industry and Security Bureau") == "Bureau of Industry and Security"
+    assert facts.readable("Labor Statistics Bureau") == "Bureau of Labor Statistics"
+    assert facts.readable("Foreign Agricultural Service Office") == "Office of Foreign Agricultural Service"
+    dod = doc(agencies=[{"name": "Defense Department", "id": 103, "parent_id": None},
+                        {"name": "Office of the Secretary", "id": 9, "parent_id": None}])
+    assert facts.agency_short(dod) == "Defense Department"
+    cms = doc(agencies=[{"name": "Centers for Medicare & Medicaid Services", "id": 45, "parent_id": None},
+                        {"name": "Office of the Secretary", "id": 9, "parent_id": None}])
+    assert facts.agency_short(cms) == "CMS"
+
+
+# 3. the lead
+def test_lead_names_agency_once_in_plain_words():
+    b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    first = b.split("\n\n")[0]
+    assert first.startswith("Commerce's Bureau of Industry and Security issued a rule: [Addressing Remote Access")
+    assert "to know this week" not in first and "Industry and Security Bureau" not in first
+
+
+def test_reason_that_restates_the_agency_is_rejected():
+    p = classify.Pick(include=True, topic="Export controls and chips", centrality="main", consequence=3,
+                      why="Commerce's BIS adds license requirements for advanced chips.",
+                      quote="a license will be required to export advanced semiconductors")
+    d = doc(full_text="a license will be required to export advanced semiconductors")
+    assert any("names the issuing agency" in x for x in classify.check_pick(p, d))
+
+
+# 4. comment deadlines
+ACUS_TEXT = ("SUMMARY: ...\nDATES: Comments must be received no later than 10 a.m. (ET) January 19,\n\n"
+             "---------------------------------------------------------------------------\n\n2027.\n"
+             "ADDRESSES: You may submit comments by email")
+
+
+def test_bad_api_deadline_replaced_from_document():
+    d = doc("2026-23539", "Notice", comments_close_on="2026-01-19", full_text=ACUS_TEXT)
+    c, note = facts.comment_deadline(d)
+    assert c == "2027-01-19" and "used 2027-01-19" in note
+    line = render.facts_line(d, SENT)
+    assert "comments due Jan 19, 2027" in line and "FederalRegister.gov" not in line
+
+
+def test_bad_api_deadline_without_match_is_left_out():
+    d = doc("2026-23539", "Notice", comments_close_on="2026-01-19", full_text="DATES: Comments by March 3, 2027.")
+    assert facts.comment_deadline(d)[0] is None
+    assert "comments" not in render.facts_line(d, SENT)
+
+
+# 5. items Claude didn't keep stay out of the email
+def test_failed_checks_go_to_full_list_not_email(monkeypatch):
+    arms = doc("2026-23644", "Notice", "Arms Sales Notification",
+               agencies=[{"name": "Defense Department", "id": 103, "parent_id": None}],
+               full_text="This configuration allows the GAM-67 to maintain autonomous target acquisition and tracking.")
+    rule = doc(full_text="SUMMARY: This rule revises controls on advanced computing items and semiconductors.")
+
+    def fake(model, cls, system, user, ledger, purpose, max_tokens, effort):
+        ledger.add(model, SimpleNamespace(input_tokens=10, output_tokens=10), purpose)
+        if cls is classify.Screen:
+            return classify.Screen(relevant=True, reason="ok")
+        q = "invented words that are not in the document at all" if "2026-23644" in user else \
+            "This rule revises controls on advanced computing items and semiconductors"
+        return classify.Pick(include=True, topic="Other", why="Revises chip export controls.", quote=q,
+                             consequence=2, centrality="main")
+    monkeypatch.setattr(llm, "parse", fake)
+    e = run.build(dt.date(2026, 11, 16), True, 2.0, [arms, rule])
+    assert "Arms Sales" not in e["body"] and "Matched the screen" not in e["body"]
+    assert e["meta"]["full_list_only"] == ["2026-23644"]
+    assert "2026-23644" in e["full_list"] and "failed the checks" in e["full_list"]
+
+
+# 6. passing mentions
+def test_passing_items_are_one_liners_and_never_lead():
+    big = item(doc("1", "Rule", "Comprehensive Regulations To Uncover Suspicious Healthcare"), cons=3, central="passing",
+               why="Bars routing Exchange traffic through servers outside the United States.")
+    small = item(doc("2", "Notice", "Policies on the Use of Generative Super Intelligence in Agency Adjudication",
+                     agencies=[{"name": "Administrative Conference of the United States", "id": 3, "parent_id": None}]),
+                 cons=2, central="main", why="Requests comment on policies for generative AI in adjudication.")
+    b = render.body([big, small], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    assert b.startswith("The Administrative Conference of the United States published a notice")
+    also = b.split("**Also in the Register**")[1]
+    assert also.lstrip().startswith("- [Comprehensive Regulations To Uncover Suspicious Healthcare]")
+    assert "\n- [" not in b.split("**Also in the Register**")[0]   # no other one-liners above
+
+
+# 7. entries on separate lines, short quotes
+def test_entry_has_link_facts_reason_and_quote_on_separate_lines():
+    q = ("initiating a program to cooperate with State animal health officials to allow zoos and similar facilities "
+         "to vaccinate animals in their care against HPAI, with vaccination plans, biosecurity protocols, and reporting")
+    e = render.item_md(item(doc("3", "Notice", "Highly Pathogenic Avian Influenza", comments_close_on="2027-01-15"),
+                            quote=q, central="substantial", why="Seeks comment on zoo vaccination plans."), SENT)
+    head, quote = e.split("\n\n")
+    lines = head.split("  \n")
+    assert lines[0].startswith("[Highly Pathogenic Avian Influenza](")
+    assert lines[1] == "BIS · notice · published Nov 19 · comments due Jan 15, 2027"
+    assert lines[2] == "Seeks comment on zoo vaccination plans."
+    assert quote.startswith('> "') and quote.endswith('…"')
+    shown = quote[3:-2]
+    assert len(shown.split()) <= 30 and llm.norm(q).startswith(llm.norm(shown))
+
+
+def test_short_quote_keeps_short_ones_and_strips_footnote_markers():
+    assert render.short_quote("a license will be required to export") == "a license will be required to export"
+    assert render.short_quote("generative artificial intelligence,\\1\\ by agency adjudicators") == \
+        "generative artificial intelligence, by agency adjudicators"
+
+
+# 8. footer
+def test_footer_kept():
+    b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    assert "Written with Claude (claude-sonnet-5-5)" in b and "fr-ai/#how" in b
+
+
+# exploration items: no special heading, normal section, never the lead
+def test_explored_items_sit_in_their_section_and_never_lead():
+    found = item(doc("9", "Rule", "Protecting Consumers From SIM-Swap and Port-Out Fraud",
+                     agencies=[{"name": "Federal Communications Commission", "id": 161, "parent_id": None}]),
+                 cons=3, central="main", why="Requires carriers to authenticate SIM change requests.")
+    main = item(doc("2", "Notice", "Policies on the Use of Generative Super Intelligence in Agency Adjudication",
+                    agencies=[{"name": "Administrative Conference of the United States", "id": 3, "parent_id": None}]),
+                cons=1, central="main", why="Requests comment on policies for generative AI in adjudication.")
+    b = render.body([main], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
+    assert b.startswith("The Administrative Conference")
+    assert "Found outside" not in b and b.index("**Rules**") < b.index("[Protecting Consumers From SIM-Swap")
+    only = render.body([], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
+    assert only.startswith("**Rules**")

@@ -27,9 +27,9 @@ def test_paraphrase_fails():
 
 def pick(**kw):
     base = dict(include=True, topic="Cybersecurity and cyber incidents",
-                why="CISA proposes the reporting rules for cyber incidents at critical infrastructure.",
+                why="Proposes the reporting rules for cyber incidents at critical infrastructure.",
                 quote="proposing a rule to implement the Cyber Incident Reporting for Critical Infrastructure Act",
-                consequence=2)
+                consequence=2, centrality="main")
     base.update(kw)
     return classify.Pick(**base)
 
@@ -57,19 +57,6 @@ def test_full_text_pass_needs_repeats():
     assert screen_text("This rule addresses artificial intelligence.")
 
 
-def test_render_lead_and_sections():
-    items = [{"doc": DOC, "pick": {"consequence": 2, "why": "CISA proposes cyber incident reporting rules.",
-                                   "quote": "proposing a rule to implement", "source": "claude"}},
-             {"doc": {**DOC, "document_number": "2", "type": "Notice", "title": "A notice", "comments_close_on": None},
-              "pick": {"consequence": 1, "why": "Matched the screen.", "quote": "", "source": "code"}}]
-    b = render.body(items, dt.date(2024, 4, 1), dt.date(2024, 4, 8), True, "claude-sonnet-5-5")
-    assert b.startswith("The proposed rule to know this week: [CIRCIA Reporting Requirements]")
-    assert "from Cybersecurity and Infrastructure Security Agency." in b  # the component, not the department
-    assert "**Notices**" in b and "Written with Claude" in b and "fr-ai/#how" in b
-    assert "Comments are due Jun 3." in b
-    assert render.numbers_outside_links(b.split("\n\n")[0]) <= 1
-
-
 def test_subject_has_no_count():
     s = render.subject(dt.date(2026, 11, 16))
     assert s == "AI safety in the Federal Register: week of Nov 16"
@@ -84,8 +71,3 @@ def test_ledger_cap_blocks_call():
     raise AssertionError("cap not enforced")
 
 
-def test_comment_date_before_publication_is_not_shown():
-    d = {**DOC, "publication_date": "2026-11-19", "comments_close_on": "2026-01-19"}   # 2026-23539 as the API has it
-    line = render.facts_line(d, dt.date(2026, 11, 24))
-    assert "Jan 19" not in line and "lists a date before publication" in line
-    assert not render.open_comments(d, dt.date(2026, 11, 24))

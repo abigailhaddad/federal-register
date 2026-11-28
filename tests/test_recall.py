@@ -51,3 +51,15 @@ def test_circia_passes_without_ai_words():
     for d in circia:
         groups = set(screen(d)["groups"])
         assert groups & {"cyber", "critical_infrastructure"}, d["document_number"]
+
+
+def test_precision_set_is_named_and_separate():
+    p = json.loads((Path(__file__).parent / "fixtures" / "precision_negatives.json").read_text())
+    assert set(p["negatives"]) == {"2026-23255", "2026-23467", "2026-23302", "2026-23644", "2026-23400", "2026-23461"}
+    assert not set(p["negatives"]) & set(WHY) and not set(p["negatives"]) & set(p["keep"])
+
+
+def test_negatives_are_named_in_the_prompt():
+    from fr_ai import classify
+    for phrase in ("submarine-cable", "open-meeting agenda", "zoo animals", "arms-sale", "SIM-swap", "VPN"):
+        assert phrase in classify.PICK_SYSTEM

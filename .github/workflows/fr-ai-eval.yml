@@ -1,0 +1,28 @@
+# Manual: check the model against the recall positives and the precision set (src/fr_ai/evaluate.py).
+# About $0.50 per run (hard cap $1.50). Results in the run artifact (out/eval.json) and the log.
+name: fr-ai eval
+
+on:
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - run: pytest -q
+      - run: fr-ai-eval --out out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr-ai-eval-${{ github.run_id }}
+          path: out/
+          retention-days: 90

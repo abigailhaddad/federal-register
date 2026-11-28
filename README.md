@@ -45,7 +45,8 @@ writes all facts. `tests/test_recall.py` holds known positives that don't say "A
 computing rules, CISA critical-infrastructure notices and others); the screen must pass all of them.
 Exploration: each week a seeded, term-stratified sample of documents the main screen missed (25 matching the
 looser EXPLORE list in patterns.py, 8 matching nothing) gets the same classification; results go to
-`exploration/log.csv`, up to two in-scope finds go in the email under "Found outside the usual search", and
+`exploration/log.csv`, up to two in-scope finds go in the email in their normal section (never the lead; marked `[explore]` in
+the full list), and
 terms that pass the threshold (3+ in-scope, 30%+, last 8 weeks) or frequent uncovered phrases in in-scope picks
 become GitHub issues labelled `screen-proposal`. Nothing edits the main patterns automatically.
 Method: [methods/fr-ai.md](methods/fr-ai.md). Schedule: Mondays 14:00 UTC (`.github/workflows/fr-ai-weekly.yml`).
