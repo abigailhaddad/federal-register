@@ -33,3 +33,22 @@ def test_raw_text_strips_wrapper(monkeypatch):
 def test_months_back_order():
     got = list(mirror.months_back(dt.date(2026, 2, 5), dt.date(2025, 11, 1)))
     assert got == [(2026, 2), (2026, 1), (2025, 12), (2025, 11)]
+
+
+def test_stale_toc_entry_is_recorded_not_a_gap(monkeypatch):
+    """2025-06-13: the issue TOC lists 2025-10750, which the API 404s and GPO's issue file doesn't contain."""
+    day = dt.date(2025, 6, 13)
+    doc = dict(DOC, document_number="2025-10751", publication_date="2025-06-13")
+    monkeypatch.setattr(mirror, "download", lambda path: None)
+    monkeypatch.setattr(api, "daily_counts", lambda a, b: {d.isoformat(): (1 if d == day else 0)
+                                                            for d in (a + dt.timedelta(i) for i in range((b - a).days + 1))})
+    monkeypatch.setattr(api, "documents_on", lambda d: ([doc], 1) if d == day else ([], 0))
+    monkeypatch.setattr(api, "issue_toc", lambda d: {"2025-10751", "2025-10750"})
+    monkeypatch.setattr(api, "raw_text", lambda url: ("text", "ok"))
+
+    class R:
+        status_code = 404
+    monkeypatch.setattr(api, "get", lambda url, params=None: R())
+    _, check = mirror.build_month(2025, 6, day)
+    d = next(x for x in check["days"] if x["date"] == "2025-06-13")
+    assert d["ok"] and d["toc_missing_from_listing"] == [] and d["toc_stale_entries"][0]["document_number"] == "2025-10750"

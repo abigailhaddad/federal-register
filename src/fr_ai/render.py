@@ -5,8 +5,9 @@ Layout of an entry (three lines, so nothing runs on):
 
     [Short title](link)
     BIS · rule · published Nov 19 · comments due Jan 19, 2027
-    Reason sentence.
-    > "Quote, at most about 30 words…"
+    What the document does, in one sentence.
+
+The supporting quote Claude returns is checked word for word but appears only in the full list.
 
 Items Claude marked "passing" go in a one-line "Also in the Register" list and never lead.
 """
@@ -98,11 +99,10 @@ def quote_md(p: dict) -> str:
 
 
 def item_md(item: dict, sent: dt.date) -> str:
+    """Link, facts, what the document does. The supporting quote is checked but shown only in the full list
+    (Abigail, 2026-11-28: the quotes felt redundant next to the sentence)."""
     d, p = item["doc"], item["pick"]
-    lines = [link(d), facts_line(d, sent), p["why"]]
-    out = "  \n".join(lines)
-    q = quote_md(p)
-    return out + ("\n\n" + q if q else "")
+    return "  \n".join([link(d), facts_line(d, sent), p["why"]])
 
 
 def also_md(item: dict) -> str:
@@ -146,8 +146,6 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
                 lead_text = (f"{who[0].upper()}{who[1:]} {LEAD_VERB.get(lead['doc'].get('type'), 'published a document')}: "
                              f"{link(lead['doc'])}. {lead['pick']['why']}")
             out.append(lead_text)
-            if quote_md(lead["pick"]):
-                out.append(quote_md(lead["pick"]))
         for typ, heading in SECTIONS + [(None, "Other documents")]:
             sec = [i for i in rest if (i["doc"].get("type") == typ if typ else i["doc"].get("type") not in dict(SECTIONS))]
             if not sec:
@@ -160,8 +158,9 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
         out.append("\n".join(also_md(i) for i in passing))
     note = []
     if any_claude:
-        note.append(f"Written with Claude ({model}): it chose the items and wrote each reason; code checked every "
-                    f"quote word for word against the document and wrote the agencies, dates and links.")
+        note.append(f"Written with Claude ({model}): it chose the items and wrote each description; code checked "
+                    f"that each description is backed by a passage quoted word for word from the document, and "
+                    f"wrote the agencies, dates and links.")
     if any(i["pick"]["source"] == "code" for i in items + explored):
         note.append("Items whose reason starts \"Matched the screen\" were listed by code without a Claude reason.")
     note.append(f"[How this list is made]({HUB})")

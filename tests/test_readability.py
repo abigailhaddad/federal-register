@@ -139,19 +139,22 @@ def test_passing_items_are_one_liners_and_never_lead():
 
 
 # 7. entries on separate lines, short quotes
-def test_entry_has_link_facts_reason_and_quote_on_separate_lines():
-    q = ("initiating a program to cooperate with State animal health officials to allow zoos and similar facilities "
-         "to vaccinate animals in their care against HPAI, with vaccination plans, biosecurity protocols, and reporting")
+def test_entry_has_link_facts_and_sentence_on_separate_lines_and_no_quote():
+    q = "initiating a program to cooperate with State animal health officials to allow zoos to vaccinate animals"
     e = render.item_md(item(doc("3", "Notice", "Highly Pathogenic Avian Influenza", comments_close_on="2027-01-15"),
                             quote=q, central="substantial", why="Seeks comment on zoo vaccination plans."), SENT)
-    head, quote = e.split("\n\n")
-    lines = head.split("  \n")
+    lines = e.split("  \n")
     assert lines[0].startswith("[Highly Pathogenic Avian Influenza](")
     assert lines[1] == "BIS · notice · published Nov 19 · comments due Jan 15, 2027"
     assert lines[2] == "Seeks comment on zoo vaccination plans."
-    assert quote.startswith('> "') and quote.endswith('…"')
-    shown = quote[3:-2]
-    assert len(shown.split()) <= 30 and llm.norm(q).startswith(llm.norm(shown))
+    assert len(lines) == 3 and "zoos to vaccinate" not in e and ">" not in e
+
+
+def test_lead_has_no_quote_and_footer_describes_the_check():
+    b = render.body([item(doc(), quote="a license will be required to export advanced semiconductors")],
+                    dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    assert "a license will be required" not in b and "\n> " not in b
+    assert "backed by a passage quoted word for word from the document" in b
 
 
 def test_short_quote_keeps_short_ones_and_strips_footnote_markers():
@@ -230,11 +233,16 @@ def test_sentence_that_restates_the_title_fails():
     assert any("restates the title" in x for x in probs)
 
 
-def test_quote_that_adds_nothing_is_dropped_and_thin_documents_go_to_one_line(monkeypatch):
+def test_thin_documents_go_to_one_line_and_keep_their_quote_for_the_full_list(monkeypatch):
     def fake(model, cls, system, user, ledger, purpose, max_tokens, effort):
         return pk(why="Requires a license to export advanced semiconductors to data centers in Indonesia.",
                   quote="a license requirement to export advanced semiconductors to data centers in Indonesia",
                   says_what_it_does=False)
     monkeypatch.setattr(llm, "parse", fake)
     r = classify.pick_doc(D, [], llm.Ledger())
-    assert r["source"] == "claude" and r["quote"] == "" and r["centrality"] == "passing"
+    assert r["source"] == "claude" and r["quote"] and r["centrality"] == "passing"   # quote kept for the full list
+
+
+def test_hyphenated_name_checks_its_name_part():
+    assert classify.name_in_source("H200-class", "exports of NVIDIA H200 chips")
+    assert not classify.name_in_source("B300-class", "exports of NVIDIA H200 chips")

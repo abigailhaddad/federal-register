@@ -187,6 +187,10 @@ def name_in_source(name: str, source: str) -> bool:
     low = source.lower()
     if name.lower() in low:
         return True
+    if "-" in name:   # "H200-class": the name part is "H200"
+        parts = [x for x in name.split("-") if x[:1].isupper() or any(c.isdigit() for c in x)]
+        if parts and all(x.lower() in low for x in parts):
+            return True
     return name in ABBREV and ABBREV[name] in low
 
 
@@ -260,7 +264,7 @@ def pick_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
         problems = check_pick(p, doc)
         if not problems:
             central = p.centrality if p.says_what_it_does else "passing"   # too thin for a full entry
-            quote = "" if quote_adds_nothing(p.quote, p.why) else p.quote.strip()
+            quote = p.quote.strip()   # kept for the full list; the email shows only the sentence
             return {"status": "ok", "include": True, "topic": p.topic, "why": p.why.strip(), "quote": quote,
                     "consequence": p.consequence, "centrality": central, "problems": [], "source": "claude",
                     "says_what_it_does": p.says_what_it_does}

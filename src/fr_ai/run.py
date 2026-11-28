@@ -90,6 +90,8 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
             status = "not classified"
         extra = f" Note: {r['comment_date_note']}." if r.get("comment_date_note") else ""
         why = f" Why: {p['why']}" if p.get("why") and p.get("include") else ""
+        if p.get("quote") and p.get("include"):
+            why += f' Quote: "{p["quote"]}"'
         lines.append(f"- [{r['tier']}] {r['document_number']} {r['type']}: [{r['title']}]({r['html_url']}) "
                      f"({r['agency']}). {status}.{why}{extra}")
     return "\n".join(lines) + "\n"

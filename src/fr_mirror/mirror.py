@@ -243,11 +243,22 @@ def build_month(y: int, m: int, through: dt.date, log=print) -> tuple[pa.Table, 
                 rows[d["document_number"]] = to_row(d, now)
         toc = api.issue_toc(day) if facet.get(day.isoformat(), 0) or listed else None
         have = set(nums)
-        missing_from_listing = sorted((toc or set()) - have)
+        missing_from_listing, toc_stale = [], []
+        for n in sorted((toc or set()) - have):
+            # FederalRegister.gov's issue table of contents sometimes keeps an entry the API doesn't have on that
+            # day: a document that 404s (withdrawn) or that the API dates to another day. GPO's own issue file
+            # agreed with the listing on all three such days checked (2025-06-13, 2025-09-23, 2026-07-28), so these
+            # are recorded, not counted as gaps.
+            r = api.get(f"{api.BASE}/documents/{n}.json", params={"fields[]": ["publication_date"]})
+            if r.status_code == 404 or (r.status_code == 200 and r.json().get("publication_date") != day.isoformat()):
+                toc_stale.append({"document_number": n, "api": "404" if r.status_code == 404 else r.json().get("publication_date")})
+            else:
+                missing_from_listing.append(n)
         day_checks.append({
             "date": day.isoformat(), "facet_count": facet.get(day.isoformat()), "query_count": api_count,
             "listed": listed, "duplicates_in_listing": dupes, "listed_with_other_date": wrong_date,
             "toc_count": None if toc is None else len(toc), "toc_missing_from_listing": missing_from_listing,
+            "toc_stale_entries": toc_stale,
             "listing_not_in_toc": None if toc is None else len(have - toc),
         })
 
