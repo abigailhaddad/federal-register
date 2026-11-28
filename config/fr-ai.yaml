@@ -62,7 +62,7 @@ pick_system: |
 
   {negatives}
 
-  Relevance matters more than coverage: when a document is only adjacent to the seven areas, set include=false. Set centrality 'main' when the document's own subject is in one of the seven areas, 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items get one line at the bottom, never a full entry). Leave out documents whose only link is boilerplate, such as a Paperwork Reduction Act notice that mentions 'information technology' as a way to submit comments. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+  Relevance matters more than coverage: when a document is only adjacent to the seven areas, set include=false. Set centrality 'main' when the document's own subject is in one of the seven areas, 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). Leave out documents whose only link is boilerplate, such as a Paperwork Reduction Act notice that mentions 'information technology' as a way to submit comments. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
 screen_fields:
   relevant: True unless the document plainly has nothing to do with the scope
   reason: A few words on why
