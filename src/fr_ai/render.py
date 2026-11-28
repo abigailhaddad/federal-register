@@ -156,14 +156,7 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
     if passing:
         out.append("**Also in the Register**")
         out.append("\n".join(also_md(i) for i in passing))
-    note = []
-    if any_claude:
-        note.append(f"Written with Claude ({model}): it chose the items and wrote each description; code checked "
-                    f"that each description is backed by a passage quoted word for word from the document, and "
-                    f"wrote the agencies, dates and links.")
-    if any(i["pick"]["source"] == "code" for i in items + explored):
-        note.append("Items whose reason starts \"Matched the screen\" were listed by code without a Claude reason.")
-    note.append(f"[How this list is made]({HUB})")
+    note = (["Written with Claude."] if any_claude else []) + [f"[How this is made]({HUB})"]   # model and checks: methods page
     out.append("---\n" + " ".join(note))
     return "\n\n".join(out) + "\n"
 

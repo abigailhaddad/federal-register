@@ -41,7 +41,7 @@ def test_build_with_fake_model(monkeypatch):
     assert len(shown) == 2                                   # two explored items, in the Notices section
     assert all(b.index("**Notices**") < b.index(f"[{t}]") for t in shown)
     assert "[explore]" in e["full_list"]
-    assert "Written with Claude (claude-sonnet-5-5)" in b
+    assert "Written with Claude." in b
     tiers = sorted({r["tier"] for r in e["log"]})
     assert tiers == ["control", "explore", "main"] and all(r["in_scope"] == "true" for r in e["log"])
 
