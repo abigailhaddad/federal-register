@@ -179,3 +179,18 @@ def test_explored_items_sit_in_their_section_and_never_lead():
     assert "Found outside" not in b and b.index("**Rules**") < b.index("[Protecting Consumers From SIM-Swap")
     only = render.body([], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
     assert only.startswith("**Rules**")
+
+
+def test_publish_example_writes_post_with_note_and_no_email(tmp_path, monkeypatch):
+    import sys
+    monkeypatch.setitem(sys.modules, "topic_mail", None)   # any attempt to import the mailer fails the test
+    email = tmp_path / "2026-11-16_fr-ai.md"
+    email.write_text("[Example] AI safety in the Federal Register: week of Nov 16\n\nCommerce's Bureau of Industry "
+                     "and Security issued a rule: [X](https://fr/x). Requires licenses.\n")
+    p = run.publish_example(email, dt.date(2026, 11, 16), root=tmp_path)
+    text = p.read_text()
+    assert p == tmp_path / "posts" / "fr-ai" / "2026-11-16.md"
+    assert 'subject: "AI safety in the Federal Register: week of Nov 16"' in text and "[Example]" not in text
+    body = text.split("---\n", 2)[2]
+    assert body.startswith("*Example edition: built from the week of Nov 16–22 before the first email went out.*\n\n"
+                           "Commerce's Bureau of Industry and Security issued a rule")

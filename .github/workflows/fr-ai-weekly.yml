@@ -26,8 +26,12 @@ on:
         description: "Example: save a labelled draft and email a test copy to the PREVIEW_TO secret only (overrides mode)"
         type: boolean
         default: false
+      publish_example_from_run:
+        description: "Run id of an APPROVED example run: publish its email to posts/ for the hub, with an 'Example edition' note. Emails no one. Needs week."
+        required: false
 
 permissions:
+  actions: read     # download an approved example run's artifact (publish_example_from_run)
   contents: write   # commits posts/ after a real send, and exploration/log.csv
   issues: write     # screen proposals from the exploration log (never edits patterns.py)
 
@@ -52,6 +56,13 @@ jobs:
       - name: Build the week
         run: |
           set -o pipefail
+          if [ -n "${{ inputs.publish_example_from_run }}" ]; then
+            if [ -z "${{ inputs.week }}" ]; then echo "::error::publish_example_from_run needs week"; exit 1; fi
+            RUN="${{ inputs.publish_example_from_run }}"
+            GH_TOKEN="$GITHUB_TOKEN" gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "fr-ai-$RUN" -D approved
+            fr-ai --week "${{ inputs.week }}" --publish-example "approved/out/${{ inputs.week }}_fr-ai.md"
+            exit 0
+          fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ vars.SEND_ENABLED }}" = "true" ]; then MODE=send; else MODE=draft; fi
             ARGS=(--mode "$MODE" --out out --open-issues)
