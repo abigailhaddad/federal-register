@@ -21,17 +21,15 @@ from . import facts
 from .config import load as _cfg
 
 TOPIC = _cfg()["tag"]   # config/fr-ai.yaml
+TEXT = _cfg()["text"]   # every fixed word of the email, config/fr-ai.yaml
 
-HUB = "https://data-stories.abigailhaddad.com/fr-ai/#how"
+HUB = TEXT["methods_url"]
 # The code link in the footer: this repo, from GITHUB_REPOSITORY in Actions, else the default.
 REPO_URL = "https://github.com/" + (os.environ.get("GITHUB_REPOSITORY") or "abigailhaddad/federal-register")
-SECTIONS = [("Rule", "Rules"), ("Proposed Rule", "Proposed rules"), ("Presidential Document", "Presidential documents"),
-            ("Notice", "Notices")]
+SECTIONS = list(TEXT["sections"].items())
 TYPE_RANK = {"Rule": 0, "Presidential Document": 1, "Proposed Rule": 2, "Notice": 3}
-TYPE_WORD = {"Rule": "rule", "Proposed Rule": "proposed rule", "Presidential Document": "presidential document",
-             "Notice": "notice"}
-LEAD_VERB = {"Rule": "issued a rule", "Proposed Rule": "proposed a rule", "Notice": "published a notice",
-             "Presidential Document": "published a presidential document"}
+TYPE_WORD = TEXT["type_word"]
+LEAD_VERB = TEXT["lead_verb"]
 CENTRAL = {"main": 0, "substantial": 1, "passing": 2}
 MAX_QUOTE_WORDS = 30
 
@@ -85,14 +83,14 @@ def lead_key(item: dict, sent: dt.date):
 
 
 def facts_line(doc: dict, sent: dt.date) -> str:
-    bits = [facts.agency_short(doc), TYPE_WORD.get(doc.get("type"), (doc.get("type") or "document").lower()),
-            f"published {day(doc.get('publication_date'))}"]
+    bits = [facts.agency_short(doc), TYPE_WORD.get(doc.get("type"), (doc.get("type") or TEXT["type_word_default"]).lower()),
+            TEXT["published"].format(date=day(doc.get("publication_date")))]
     if doc.get("type") == "Rule" and doc.get("effective_on"):
-        bits.append(f"effective {day(doc['effective_on'])}")
+        bits.append(TEXT["effective"].format(date=day(doc["effective_on"])))
     c = deadline(doc)
     if c:
         later_year = c[:4] != (doc.get("publication_date") or "")[:4]
-        bits.append(f"{'comments due' if open_comments(doc, sent) else 'comments closed'} {day(c, later_year)}")
+        bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=day(c, later_year)))
     return " · ".join(bits)
 
 
@@ -113,14 +111,21 @@ def item_md(item: dict, sent: dt.date) -> str:
 
 def lead_md(item: dict, sent: dt.date) -> str:
     d, p = item["doc"], item["pick"]
-    who = facts.agency_long(d)
-    s = f"{who[0].upper()}{who[1:]} {LEAD_VERB.get(d.get('type'), 'published a document')}: {link(d)}. {p['why']}"
+    s = lead_plain(item)
     if open_comments(d, sent):
         c = deadline(d)
-        s += f" Comments are due {day(c, c[:4] != (d.get('publication_date') or '')[:4])}."
+        s += TEXT["lead_comments_due"].format(date=day(c, c[:4] != (d.get("publication_date") or "")[:4]))
     elif d.get("type") == "Rule" and d.get("effective_on") and d["effective_on"] >= (d.get("publication_date") or ""):
-        s += f" It takes effect {day(d['effective_on'])}."
+        s += TEXT["lead_takes_effect"].format(date=day(d["effective_on"]))
     return s
+
+
+def lead_plain(item: dict) -> str:
+    """The lead without the comment deadline or effective date."""
+    d = item["doc"]
+    who = facts.agency_long(d)
+    return TEXT["lead"].format(agency=f"{who[0].upper()}{who[1:]}", verb=LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"]),
+                               link=link(d), why=item["pick"]["why"])
 
 
 def numbers_outside_links(s: str) -> int:
@@ -142,21 +147,19 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
         if lead:
             lead_text = lead_md(lead, sent)
             if numbers_outside_links(lead_text) > 1:   # house style: at most one number in the lead
-                who = facts.agency_long(lead["doc"])
-                lead_text = (f"{who[0].upper()}{who[1:]} {LEAD_VERB.get(lead['doc'].get('type'), 'published a document')}: "
-                             f"{link(lead['doc'])}. {lead['pick']['why']}")
+                lead_text = lead_plain(lead)
             out.append(lead_text)
-        for typ, heading in SECTIONS + [(None, "Other documents")]:
+        for typ, heading in SECTIONS + [(None, TEXT["other_section"])]:
             sec = [i for i in rest if (i["doc"].get("type") == typ if typ else i["doc"].get("type") not in dict(SECTIONS))]
             if not sec:
                 continue
             sec.sort(key=lambda i: lead_key(i, sent))
             out.append(f"**{heading}**")
             out.extend(item_md(i, sent) for i in sec)
-    note = (["Written with Claude."] if any_claude else []) + [f"[How this is made]({HUB}) · [Code]({REPO_URL})"]
+    note = ([TEXT["footer_claude"]] if any_claude else []) + [TEXT["footer"].format(methods=HUB, repo=REPO_URL)]
     out.append("---\n" + " ".join(note))
     return "\n\n".join(out) + "\n"
 
 
 def subject(start: dt.date) -> str:
-    return f"{TOPIC}: week of {week_label(start)}"
+    return TEXT["subject"].format(topic=TOPIC, week=week_label(start))

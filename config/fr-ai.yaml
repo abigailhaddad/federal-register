@@ -3,6 +3,47 @@
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/patterns.py.
 tag: AI news in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
+# Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
+text:
+  subject: "{topic}: week of {week}"
+  methods_url: https://data-stories.abigailhaddad.com/fr-ai/#how
+  sections:                       # document type -> heading, in the order the email lists them
+    Rule: Rules
+    Proposed Rule: Proposed rules
+    Presidential Document: Presidential documents
+    Notice: Notices
+  other_section: Other documents
+  type_word:
+    Rule: rule
+    Proposed Rule: proposed rule
+    Presidential Document: presidential document
+    Notice: notice
+  type_word_default: document     # a type not listed above is shown lower-cased; with no type at all, this
+  lead_verb:
+    Rule: issued a rule
+    Proposed Rule: proposed a rule
+    Notice: published a notice
+    Presidential Document: published a presidential document
+  lead_verb_default: published a document
+  lead: "{agency} {verb}: {link}. {why}"
+  lead_comments_due: " Comments are due {date}."
+  lead_takes_effect: " It takes effect {date}."
+  published: published {date}
+  effective: effective {date}
+  comments_due: comments due {date}
+  comments_closed: comments closed {date}
+  footer_claude: Written with Claude.
+  footer: "[How this is made]({methods}) · [Code]({repo})"
+  full_title: "# Full list, week of {week}"
+  full_failed: "not in the email: Claude's answer failed the checks ({problems})"
+  full_passing: "not in the email: passing mention"
+  full_in_email: "in the email ({centrality})"
+  full_declined: declined by Claude
+  full_dropped: "dropped by the screen model: {reason}"
+  full_unclassified: not classified
+  full_note: " Note: {note}."
+  full_why: " Why: {why}"
+  full_quote: ' Quote: "{quote}"'
 models:
   screen: claude-haiku-5-5
   pick: claude-sonnet-5-5

@@ -1,4 +1,4 @@
-"""Build (and optionally send) one week of "AI news in the Federal Register".
+"""Build (and optionally send) one week of the fr-ai email (name and text in config/fr-ai.yaml).
 
     fr-ai --week 2026-11-16 --mode dry-run --out out/
 
@@ -75,25 +75,26 @@ def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
 def full_list(decisions: list[dict], start: dt.date) -> str:
     """Every document Claude was asked about, with what happened to it: kept (and how central), dropped by the
     screen model, declined, or kept off the email because Claude's answer failed the checks."""
-    lines = [f"# Full list, week of {start}", ""]
+    T = render.TEXT
+    lines = [T["full_title"].format(week=start), ""]
     for r in decisions:
         p, sc = r.get("pick") or {}, r.get("screen") or {}
         if r.get("full_list_only"):
-            status = f"not in the email: Claude's answer failed the checks ({'; '.join(p.get('problems') or [])})"
+            status = T["full_failed"].format(problems="; ".join(p.get("problems") or []))
         elif p.get("include") and p.get("centrality") == "passing":
-            status = "not in the email: passing mention"
+            status = T["full_passing"]
         elif p.get("include"):
-            status = f"in the email ({p.get('centrality', '?')})"
+            status = T["full_in_email"].format(centrality=p.get("centrality", "?"))
         elif p:
-            status = "declined by Claude"
+            status = T["full_declined"]
         elif sc and not sc.get("relevant"):
-            status = f"dropped by the screen model: {sc.get('reason', '')}"
+            status = T["full_dropped"].format(reason=sc.get("reason", ""))
         else:
-            status = "not classified"
-        extra = f" Note: {r['comment_date_note']}." if r.get("comment_date_note") else ""
-        why = f" Why: {p['why']}" if p.get("why") and p.get("include") else ""
+            status = T["full_unclassified"]
+        extra = T["full_note"].format(note=r["comment_date_note"]) if r.get("comment_date_note") else ""
+        why = T["full_why"].format(why=p["why"]) if p.get("why") and p.get("include") else ""
         if p.get("quote") and p.get("include"):
-            why += f' Quote: "{p["quote"]}"'
+            why += T["full_quote"].format(quote=p["quote"])
         lines.append(f"- [{r['tier']}] {r['document_number']} {r['type']}: [{r['title']}]({r['html_url']}) "
                      f"({r['agency']}). {status}.{why}{extra}")
     return "\n".join(lines) + "\n"

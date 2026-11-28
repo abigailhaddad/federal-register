@@ -1,4 +1,4 @@
-"""The regex screen for "AI news in the Federal Register": edit this file to change what reaches Claude.
+"""The regex screen for the fr-ai topic (name in config/fr-ai.yaml): edit this file to change what reaches Claude.
 
 The screen is deliberately about topics, not AI words. CISA's CIRCIA rule (RIN 1670-AA04) never says
 "artificial intelligence", and it is exactly the kind of document this list is for. A document passes if any
