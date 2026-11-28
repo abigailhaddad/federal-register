@@ -12,6 +12,7 @@ text:
     Proposed Rule: Proposed rules
     Presidential Document: Presidential documents
     Notice: Notices
+  top_section: Top item          # heading over the opening item
   other_section: Other documents
   type_word:
     Rule: rule

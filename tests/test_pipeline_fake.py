@@ -35,7 +35,7 @@ def test_build_with_fake_model(monkeypatch):
     assert m["explored_in_scope"] == 10 and m["explored_in_email"] == 2       # capped at two in the email
     assert set(m["cost"]["by_tier"]) == {"main", "explore", "control"}
     b = e["body"]
-    assert b.startswith("The Bureau of Industry and Security issued a rule: [Export Controls on Advanced Computing Items]")
+    assert b.startswith("**Top item**\n\nThe Bureau of Industry and Security issued a rule: [Export Controls on Advanced Computing Items]")
     assert "Found outside the usual search" not in b
     shown = [x["title"] for x in DOCS[1:] if f"[{x['title']}]" in b]
     assert len(shown) == 2                                   # two explored items, in the Notices section

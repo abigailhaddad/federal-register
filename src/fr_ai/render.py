@@ -148,6 +148,7 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
             lead_text = lead_md(lead, sent)
             if numbers_outside_links(lead_text) > 1:   # house style: at most one number in the lead
                 lead_text = lead_plain(lead)
+            out.append(f"**{TEXT['top_section']}**")
             out.append(lead_text)
         for typ, heading in SECTIONS + [(None, TEXT["other_section"])]:
             sec = [i for i in rest if (i["doc"].get("type") == typ if typ else i["doc"].get("type") not in dict(SECTIONS))]

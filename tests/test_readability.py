@@ -69,7 +69,8 @@ def test_agency_names_read_normally():
 # 3. the lead
 def test_lead_names_agency_once_in_plain_words():
     b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
-    first = b.split("\n\n")[0]
+    first = b.split("\n\n")[1]
+    assert b.split("\n\n")[0] == "**Top item**"
     assert first.startswith("Commerce's Bureau of Industry and Security issued a rule: [Addressing Remote Access")
     assert "to know this week" not in first and "Industry and Security Bureau" not in first
 
@@ -133,7 +134,7 @@ def test_passing_items_never_appear_in_the_email():
                  cons=2, central="main", why="Requests comment on policies for generative AI in adjudication.")
     found = item(doc("3", "Notice", "Passing explored notice"), central="passing", why="Mentions chips once.")
     b = render.body([big, small], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
-    assert b.startswith("The Administrative Conference of the United States published a notice")
+    assert b.startswith("**Top item**\n\nThe Administrative Conference of the United States published a notice")
     assert "Also in the Register" not in b and "Comprehensive Regulations" not in b and "Passing explored" not in b
     assert not hasattr(render, "also_md")
 
@@ -195,7 +196,7 @@ def test_explored_items_sit_in_their_section_and_never_lead():
                     agencies=[{"name": "Administrative Conference of the United States", "id": 3, "parent_id": None}]),
                 cons=1, central="main", why="Requests comment on policies for generative AI in adjudication.")
     b = render.body([main], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
-    assert b.startswith("The Administrative Conference")
+    assert b.startswith("**Top item**\n\nThe Administrative Conference")
     assert "Found outside" not in b and b.index("**Rules**") < b.index("[Protecting Consumers From SIM-Swap")
     only = render.body([], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
     assert only.startswith("**Rules**")
