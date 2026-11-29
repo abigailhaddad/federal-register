@@ -15,6 +15,9 @@ RINS = set(patterns.RINS)
 SCREEN_FIELDS = getattr(patterns, "FIELDS", None)
 # FULL_LIST_ONLY: title patterns for routine documents. They pass, but go to the full list without a model call.
 ROUTINE = [re.compile(p, re.I) for p in getattr(patterns, "FULL_LIST_ONLY", [])]
+# routine_reason(doc): a topic's own test for routine documents, reading more than the title (fr-pra: an information
+# collection that only extends or revises an approved one). Returns the document's words that decided, or None.
+ROUTINE_REASON = getattr(patterns, "routine_reason", None)
 
 
 def fields(doc: dict) -> dict[str, str]:
@@ -55,7 +58,12 @@ def screen(doc: dict) -> dict:
 
 
 def routine(doc: dict) -> str | None:
-    """The words of the title a FULL_LIST_ONLY pattern matched (its last group, if it has groups), or None."""
+    """The words of the title a FULL_LIST_ONLY pattern matched (its last group, if it has groups), or the words
+    the topic's routine_reason() returned, or None."""
+    if ROUTINE_REASON:
+        r = ROUTINE_REASON(doc)
+        if r:
+            return r
     for rx in ROUTINE:
         m = rx.search(doc.get("title") or "")
         if m:

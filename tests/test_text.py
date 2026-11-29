@@ -21,7 +21,9 @@ def strings(v):
 
 @pytest.mark.parametrize("slug", slugs())
 def test_no_text_typed_into_code(slug):
-    for s in [load(slug)["name"], load(slug)["tag"], *strings(load(slug)["text"])]:
+    # Not the tag: it only routes the email in Buttondown, and some tags are the name of a law the screen must match
+    # ("Paperwork Reduction Act").
+    for s in [load(slug)["name"], *strings(load(slug)["text"])]:
         head = s.strip()[:40]
         if len(head) < 12:          # short words ("rule", "Notices") also name document types in the logic
             continue

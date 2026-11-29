@@ -32,6 +32,9 @@ LISTS = Path(_cfg().get("lists_dir", "lists"))   # each sent edition's full list
 # Optional in a topic's patterns module: look this many days back for an earlier document with the same docket,
 # type and title (a notice re-published every week); a repeat goes to the full list only.
 REPEAT_DAYS = getattr(patterns, "REPEAT_LOOKBACK_DAYS", 0)
+# Optional: same_collection(doc) -> key. Two documents of the same week with the same key are listed once (the first
+# published); the other goes to the full list. Earlier weeks never count: each email stands alone.
+SAME_KEY = getattr(patterns, "same_collection", None)
 
 
 def eastern_today() -> dt.date:
@@ -93,6 +96,22 @@ def mark_repeats(cands: list[dict], start: dt.date, earlier=earlier_same) -> Non
         e = earlier(d, start)
         if e:
             c["repeat_of"] = e
+
+
+def mark_same_week(cands: list[dict], key=None) -> None:
+    """c['repeat_of'] for a document whose same_collection() key matches one published earlier in the same week."""
+    key = key or SAME_KEY
+    seen = {}
+    for c in sorted(cands, key=lambda c: (c["doc"].get("publication_date") or "", c["doc"]["document_number"])):
+        if c.get("routine") or c.get("repeat_of"):
+            continue
+        k = key(c["doc"])
+        if not k:
+            continue
+        if k in seen:
+            c["repeat_of"] = seen[k]
+        else:
+            seen[k] = {"document_number": c["doc"]["document_number"], "publication_date": c["doc"].get("publication_date")}
 
 
 def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
@@ -167,6 +186,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             c["routine"] = m
     if REPEAT_DAYS:
         mark_repeats(cands, start)
+    if SAME_KEY:
+        mark_same_week(cands)
     in_main = {c["doc"]["document_number"] for c in cands}
     sampled = explore.sample([d for d in docs if d["document_number"] not in in_main], start.isoformat())
     ledger = llm.Ledger(cap)

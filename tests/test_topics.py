@@ -40,7 +40,7 @@ def screen_in_topic(slug: str, fixture: Path) -> dict:
 
 
 def test_the_new_topics():
-    assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-privacy", "fr-workforce"]
+    assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-pra", "fr-privacy", "fr-workforce"]
 
 
 @pytest.mark.parametrize("slug", NEW)

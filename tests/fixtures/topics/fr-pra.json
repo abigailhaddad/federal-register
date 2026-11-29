@@ -1,0 +1,1196 @@
+[
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20476",
+   "publication_date": "2026-10-06",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; New Information Collection: Hours of Service of Drivers: Pilot Program To Allow Commercial Drivers To Pause Their 14-Hour Driving Window",
+   "abstract": "In accordance with the Paperwork Reduction Act of 1995, FMCSA announces its plan to submit the Information Collection Request (ICR) described below to the Office of Management and Budget (OMB) for review and approval and invites public comment. This notice invites comments on a proposed information collection titled Hours of Service of Drivers: Pilot Program to Allow Commercial Drivers to Pause Their 14- Hour Driving Window. This research study will collect data on commercial motor vehicle (CMV) drivers to examine if extending the 14- hour \"driving window\" with up to 3 hours of off duty, sleeper berth, or on-duty/not driving time (provided it is taken at the location of cargo delivery or pickup) improves the working conditions and quality of life of America's truck drivers and result in an equivalent or greater level of safety relative to operations under the current regulations. Approximately 256 CMV drivers will provide data in the study. The study will provide FMCSA with data to examine driver fatigue and driving performance while operating under current hours of service (HOS) regulations and while operating under split duty period (SDP) exemptions.",
+   "action": "Notice and request for comments.",
+   "dates": "Comments on this notice must be received on or before December 7, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Federal Motor Carrier Safety Administration",
+     "name": "Federal Motor Carrier Safety Administration",
+     "id": 181,
+     "url": "https://www.federalregister.gov/agencies/federal-motor-carrier-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/181",
+     "parent_id": 492,
+     "slug": "federal-motor-carrier-safety-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. FMCSA-2026-2081"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "FMCSA",
+     "documents": [
+      {
+       "comment_count": 38,
+       "comment_start_date": "2026-10-06",
+       "updated_at": "2026-11-28T00:56:35.246-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/FMCSA-2026-2081-0001",
+       "allow_late_comments": false,
+       "id": "FMCSA-2026-2081-0001",
+       "comment_end_date": "2026-12-08",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "FMCSA-2026-2081",
+     "title": "Agency Information Collection Activities; New Information Collection, Renewal, or Revision of an Approved Information Collection: Hours of Service of Drivers: Pilot Program to Allow Commercial Drivers to Pause Their 14-Hour Driving Window"
+    }
+   ],
+   "comments_close_on": "2026-12-07",
+   "comment_url": "http://www.regulations.gov/commenton/FMCSA-2026-2081-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/FMCSA-2026-2081-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 63640",
+   "volume": 91,
+   "start_page": 63640,
+   "end_page": 63642,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Pilot Program to Allow Commercial Drivers to Pause Their 14-Hour Driving Window",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20476/agency-information-collection-activities-new-information-collection-hours-of-service-of-drivers",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20476.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/06/2026-20476.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/06/2026-20476.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/06/2026-20476.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20476?publication_date=2026-10-06",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20476.pdf?1791204320",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Transportation Department",
+    "Federal Motor Carrier Safety Administration"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 192 (Tuesday, October 6, 2026)]\n[Notices]\n[Pages 63640-63642]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-20476]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF TRANSPORTATION\n\nFederal Motor Carrier Safety Administration\n\n[Docket No. FMCSA-2026-2081]\n\n\nAgency Information Collection Activities; New Information \nCollection: Hours of Service of Drivers: Pilot Program To Allow \nCommercial Drivers To Pause Their 14-Hour Driving Window\n\nAGENCY: Federal Motor Carrier Safety Administration (FMCSA), Department \nof Transportation (DOT).\n\nACTION: Notice and request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In accordance with the Paperwork Reduction Act of 1995, FMCSA \nannounces its plan to submit the Information Collection Request (ICR) \ndescribed below to the Office of Management and Budget (OMB) for review \nand approval and invites public comment. This notice invites comments \non a proposed information collection titled Hours of Service of \nDrivers: Pilot Program to Allow Commercial Drivers to Pause Their 14-\nHour Driving Window. This research study will collect data on \ncommercial motor vehicle (CMV) drivers to examine if extending the 14-\nhour ``driving window'' with up to 3 hours of off duty, sleeper berth, \nor on-duty/not driving time (provided it is taken at the location of \ncargo delivery or pickup) improves the working conditions and quality \nof life of America's truck drivers and result in an equivalent or \ngreater level of safety relative to operations under the current \nregulations. Approximately 256 CMV drivers will provide data in the \nstudy. The study will provide FMCSA with data to examine driver fatigue \nand driving performance while operating under current hours of service \n(HOS) regulations and while operating under split duty period (SDP) \nexemptions.\n\nDATES: Comments on this notice must be received on or before December \n7, 2026.\n\nADDRESSES: You may submit comments identified by Docket Number FMCSA-\n2026-2081 using any of the following methods:\n     Federal eRulemaking Portal: https://www.regulations.gov. \nFollow the online instructions for submitting comments.\n     Mail: Dockets Operations; U.S. Department of \nTransportation, 1200 New Jersey Avenue SE, W58-213, Washington, DC \n20590-0001.\n     Hand Delivery or Courier: Dockets Operations, U.S. \nDepartment of Transportation, 1200 New Jersey\n\n[[Page 63641]]\n\nAvenue SE, W58-213, Washington, DC 20590-0001 between 9 a.m. and 5 p.m. \nET, Monday through Friday, except Federal holidays.\n     Fax: (202) 493-2251.\n    To avoid duplication, please use only one of these four methods. \nSee the ``Public Participation and Request for Comments'' portion of \nthe SUPPLEMENTARY INFORMATION section for instructions on submitting \ncomments.\n\nFOR FURTHER INFORMATION CONTACT: Samuel White, Research Division, DOT, \nFMCSA, 1200 New Jersey Avenue SE, West Building, 6th Floor, Washington, \nDC 20590-0001; 202-366-3068; [email protected].\n\nSUPPLEMENTARY INFORMATION: \n\nInstructions\n\n    All submissions must include the Agency name and docket number. For \ndetailed instructions on submitting comments, see the Public \nParticipation heading below. Note that all comments received will be \nposted without change to https://www.regulations.gov, including any \npersonal information provided. Please see the Privacy Act heading \nbelow.\n\nPublic Participation and Request for Comments\n\n    If you submit a comment, please include the docket number for this \nnotice (FMCSA-2026-2081), indicate the specific section of this \ndocument to which your comment applies, and provide a reason for each \nsuggestion or recommendation. You may submit your comments and material \nonline or by fax, mail, or hand delivery, but please use only one of \nthese means. FMCSA recommends that you include your name and a mailing \naddress, an email address, or a phone number in the body of your \ndocument so FMCSA can contact you if there are questions regarding your \nsubmission.\n    To submit your comment online, go to https://www.regulations.gov/docket/FMCSA-2026-2081/document, click on this notice, click \n``Comment,'' and type your comment into the text box on the following \nscreen.\n    If you submit your comments by mail or hand delivery, submit them \nin an unbound format, no larger than 8\\1/2\\ by 11 inches, suitable for \ncopying and electronic filing.\n    FMCSA will consider all comments and material received during the \ncomment period.\n\nPrivacy Act\n\n    In accordance with 5 U.S.C. 553(c), DOT solicits comments from the \npublic to better inform its regulatory process. DOT posts these \ncomments, including any personal information the commenter provides, to \nwww.regulations.gov as described in the system of records notice DOT/\nALL 14 (Federal Docket Management System (FDMS)), which can be reviewed \nat https://www.transportation.gov/individuals/privacy/privacy-act-system-records-notices. The comments are posted without edits and are \nsearchable by the name of the submitter.\n\nBackground\n\n    HOS is a high-priority topic for FMCSA. Addressing driver fatigue, \nwhich is a serious safety concern for our nation's truck drivers and \nthose who share the road with them, is at the heart of HOS regulations. \nPrevious research has shown that driver fatigue is associated with an \nincreased risk of being involved in a safety-critical event and may be \ninvolved in over 30 percent of fatal CMV crashes. As a result, HOS \nregulations are designed to limit the number of driving hours within a \n24-hour period and across a 7- or 8-day window.\n    Under 49 CFR 395.3(a)(2), a driver of a property-carrying CMV may \ndrive only during a period of 14 consecutive hours after coming on duty \nfollowing 10 consecutive hours off duty. The driver may not drive after \nthe end of the 14-consecutive-hour period without first taking 10 \nconsecutive hours off duty or in the sleeper berth (including the \noption to take the ``equivalent of at least 10 consecutive hours off-\nduty'' as referenced in Sec.  395.1(g)(1)(i)(E)).\n    On August 22, 2019, FMCSA published a notice of proposed rulemaking \n(NPRM) concerning drivers' HOS which proposed certain amendments to \nprovide greater flexibility for drivers, without adversely affecting \nsafety (84 FR 44190). As part of that rulemaking, FMCSA proposed that a \nsingle off-duty period of between 30 minutes and 3 consecutive hours \ncould be excluded from the 14-hour ``driving window,'' provided the \ndriver complies with the existing requirement to take 10 consecutive \nhours off-duty before beginning driving. The Agency explained that a \nsingle pause of up to 3 hours would provide significantly more \nflexibility than was allowed under the current rules. The pause would \nhave allowed drivers to take an off-duty break without concern of \nexhausting their available hours under the 14-hour ``driving window.'' \nThis would also have allowed them to get additional rest or avoid \ntraffic congestion.\n    After reviewing the public comments to the NPRM, the Agency decided \nnot to include the pause to the 14-hour ``driving window'' in the final \nrule (85 FR 33396, June 1, 2020). Although FMCSA explained that it \ncontinued to believe that an opportunity for a single off-duty pause in \nthe 14-hour ``driving window'' would provide flexibility for drivers \nwithout compromising safety, many commenters believed that drivers \nwould be pressured by carriers, shippers, or receivers to use the break \nfor reasons other than accommodating their own rest or schedule. These \ncomments suggested that the pause could have unintended consequences \nthat were not adequately evaluated in the development of the NPRM.\n    To further evaluate the outcomes of a split duty period, the Agency \nlater proposed a pilot program which would have examined the level of \nsafety of extending the 14-hour ``driving window'' after a 30-minute to \n3-hour off-duty period (85 FR 55061, Sept. 3, 2020). Due to changes in \nprogrammatic priorities over time, FMCSA ultimately did not initiate \nthe pilot program. Since then, drivers have continued to encounter \nvarious scenarios in which they might have benefited from the \nflexibility to extend the 14-hour ``driving window,'' including \nencountering unreasonably long periods of ``detention time'' when \nwaiting to load or unload. The previously proposed pilot program, \nhowever, would not have allowed on-duty time of any type to count \ntoward a ``pause,'' even if that program had been completed.\n    As such, this study will assess the safety and performance impacts \nof additional flexibility for CMV drivers to pause their 14-hour \ndriving window. Specifically, the study will collect multiple sources \nof data to examine driver fatigue and driving performance while \noperating under current HOS regulations and while operating under SDP \nexemptions.\n    The study includes data collection via pre- and post-study surveys, \npsychomotor vigilance tests, subjective sleepiness ratings, a wrist \nactigraphy device, drivers' record of duty status (RODS), and a non-\nintrusive telematics device. These data will provide information on \ndrivers' schedules, the use of SDP exemptions, fatigue, and driving \nperformance. This information will allow FMCSA to assess whether \nadditional flexibility in how drivers may pause their 14-hour driving \nwindow achieves a level of safety equivalent to that which would be \nachieved absent the regulatory relief. After agreeing to participate in \nthe study, drivers will participate in the study for 16 weeks.\n    Eligibility to participate will be based on carrier and driver \nsafety records. A\n\n[[Page 63642]]\n\nmotor carrier's participation in the pilot program shall be contingent \nupon the carrier meeting the following eligibility criteria:\n    1. Must have applicable interstate operating authority and \nregistration;\n    2. Must have the minimum levels of financial responsibility under \n49 CFR part 387, if applicable;\n    3. Must not be a high or moderate risk carrier, as defined in the \nAgency's Federal Register notice titled ``Notification of Changes to \nthe Definition of a High-Risk Motor Carrier and Associated \nInvestigation Procedures'' (81 FR 11875, Mar. 7, 2016);\n    4. Must not have a ``Unsatisfactory'' safety rating;\n    5. Must not have any FMCSA enforcement actions within the past 3 \nyears;\n    6. Must not have a driver out of service (OOS) rate above the \nNational average; and\n    7. Must not have a vehicle OOS rate above the National average.\n    In addition, unpaid civil penalties may be grounds for exclusion \nfrom participating in the pilot program.\n    Further, motor carriers participating in the pilot program would be \nrequired to:\n     Grant permission for drivers to participate in the pilot \nprogram;\n     Agree to comply with all pilot program procedures;\n     Grant permission for the Virginia Tech Transportation \nInstitute to gather RODS information for each participating driver \nthroughout the study duration; and\n     Grant permission for drivers participating in the study to \noperate under the applicable exemption.\n    A driver would not be eligible for participation in the pilot \nprogram if the driver is identified in FMCSA's Drug and Alcohol \nClearinghouse, regardless of whether the driver has completed the \nreturn-to-duty process, or during the 2-year period immediately \npreceding the date of participation, the driver had his or her license \nsuspended, revoked, cancelled, or has been disqualified for a \nconviction of one of the disqualifying offenses listed in Sec.  383.51. \nIn addition, drivers would be required to:\n     Possess a valid commercial driver's license;\n     Maintain a valid medical certificate from a healthcare \nprofessional on the Agency's National Registry of Certified Medical \nExaminers while participating in the pilot program;\n     Be employed by a motor carrier who has been approved for \nparticipation in the pilot program and/or certify as an owner-operator;\n     Agree to the release of specific information to FMCSA for \npurposes of the pilot; and\n     Agree to comply with all study procedures, including the \nuse of actigraphs and RODS.\n    FMCSA would also reserve the right to exclude from participation \nany driver whom the Agency believes has a safety history incompatible \nwith the interests of the pilot programs.\n    The study will use a convenience sampling approach, where \nparticipating carriers and drivers volunteer to participate. This is \nexpected to attract drivers who are likely to use the exemption, which \nis key to obtaining sufficient data during the exemption period and \nmaximizing statistical power for analyses. However, the sample of \ndrivers will be drawn from carriers who are representative of the \noverall distribution of carrier sizes in the population of interstate \nmotor carriers utilizing drivers beyond a 100-mile radius. A total of \n256 CMV drivers will participate in this study.\n    The ``method of comparison'' for the ``safety analysis plan'' will \nvary depending on the data, but may include t-tests, [chi]\\2\\ tests, \nother inferential/descriptive statistics, and/or qualitative analyses \nto include case narratives (e.g., for crash events). To make effective \ncomparisons between drivers operating in compliance with the current \nregulations and drivers operating under the conditions of the \nexemption, the study has been structured as a within-subjects research \ndesign, which will compare data for the same drivers operating under \nboth conditions.\n    Title: Hours of Service of Drivers: Pilot Program to Allow \nCommercial Drivers to Pause Their 14-hour Driving Window.\n    OMB Control Number: 2126-00XX.\n    Type of Request: New ICR.\n    Respondents: CMV drivers.\n    Estimated Number of Respondents: 256 CMV drivers.\n    Estimated Time per Response: Varies depending on the task, 16.68 \ntotal hours per respondent over 16 weeks.\n    Expiration Date: This is a new ICR.\n    Frequency of Response: Daily.\n    Estimated Total Annual Burden: 4,270.92 hours.\n    Public comments invited: You are asked to comment on any aspect of \nthis information collection, including: (1) whether the proposed \ncollection is necessary for the performance of FMCSA's functions; (2) \nthe accuracy of the estimated burden; (3) ways for FMCSA to enhance the \nquality, usefulness, and clarity of the collected information; and (4) \nways that the burden could be minimized without reducing the quality of \nthe collected information. The Agency will summarize or include your \ncomments in the request for OMB's clearance of this ICR.\n\n    Issued under the authority of 49 CFR 1.87.\nNicole S. Michel,\nActing Associate Administrator, Office of Research and Registration.\n[FR Doc. 2026-20476 Filed 10-5-26; 8:45 am]\nBILLING CODE 4910-EX-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22736",
+   "publication_date": "2026-11-09",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; National Park Service Concessioner Services Customer Satisfaction Survey",
+   "abstract": "In accordance with the Paperwork Reduction Act of 1995, we, the National Park Service (NPS) are proposing a new a information collection.",
+   "action": "Notice of information collection; request for comment.",
+   "dates": "Interested persons are invited to submit comments, which NPS must receive on or before December 9, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE INTERIOR",
+     "name": "Interior Department",
+     "id": 253,
+     "url": "https://www.federalregister.gov/agencies/interior-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+     "parent_id": null,
+     "slug": "interior-department"
+    },
+    {
+     "raw_name": "National Park Service",
+     "name": "National Park Service",
+     "id": 362,
+     "url": "https://www.federalregister.gov/agencies/national-park-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/362",
+     "parent_id": 253,
+     "slug": "national-park-service"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "NPS-WASO- BSD-CONC-NPS0043831",
+    "PPWOBSADC0 PPMVSCS1Y.Y00000",
+    "OMB Control Number 1024-NEW"
+   ],
+   "dockets": [],
+   "comments_close_on": "2026-12-09",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 70895",
+   "volume": 91,
+   "start_page": 70895,
+   "end_page": 70895,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "National Park Service Concessioner Services Customer Satisfaction Survey",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/09/2026-22736/agency-information-collection-activities-national-park-service-concessioner-services-customer",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22736.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/09/2026-22736.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/09/2026-22736.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/09/2026-22736.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22736?publication_date=2026-11-09",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22736.pdf?1793972709",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Interior Department",
+    "National Park Service"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 215 (Monday, November 9, 2026)]\n[Notices]\n[Page 70895]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-22736]\n\n\n\n[[Page 70895]]\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF THE INTERIOR\n\nNational Park Service\n\n[NPS-WASO- BSD-CONC--NPS0043831; PPWOBSADC0 PPMVSCS1Y.Y00000; OMB \nControl Number 1024-NEW]\n\n\nAgency Information Collection Activities; National Park Service \nConcessioner Services Customer Satisfaction Survey\n\nAGENCY: National Park Service, Interior.\n\nACTION: Notice of information collection; request for comment.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In accordance with the Paperwork Reduction Act of 1995, we, \nthe National Park Service (NPS) are proposing a new a information \ncollection.\n\nDATES: Interested persons are invited to submit comments, which NPS \nmust receive on or before December 9, 2026.\n\nADDRESSES: Written comments and suggestions on the information \ncollection requirements should be submitted by the date specified above \nin DATES to https://www.reginfo.gov/public/do/PRAMain. Find this \nparticular information collection by selecting ``Currently under \nReview--Open for Public Comments'' or by using the search function. \nPlease provide a copy of your comments to the NPS Information \nCollection Clearance Officer (ADIR-ICCO), 13461 Sunrise Valley Drive, \n(MS-263) Herndon, VA 20191 (mail); or [email protected] (email). \nPlease reference Office of Management and Budget (OMB) Control Number \n1024-NEW in the subject line of your comments.\n\nFOR FURTHER INFORMATION CONTACT: Katy Canetta, Concession Specialist, \nWASO Commercial Services Program, Contract Management Branch, at \n[email protected] (email) or (307) 250-6535 (telephone). Please \nreference OMB Control Number 1024-NEW (Concessioner's Satisfaction \nSurvey) in the subject line of your comments. Individuals in the United \nStates who are deaf, deafblind, hard of hearing, or have a speech \ndisability may dial 711 (TTY, TDD, or TeleBraille) to access \ntelecommunications relay services. Individuals outside the United \nStates should use the relay services offered within their country to \nmake international calls to the point-of-contact in the United States. \nYou may also view the Information Collection Request (ICR) at http://www.reginfo.gov/public/do/PRAMain\n\nSUPPLEMENTARY INFORMATION: In accordance with the Paperwork Reduction \nAct of 1995 (PRA, 44 U.S.C. 3501 et seq.) and 5 CFR 1320.8(d)(1), all \ninformation collections require approval under the PRA. As part of our \ncontinuing effort to reduce paperwork and respondent burdens, we invite \nthe public and other Federal agencies to comment on new, proposed, \nrevised, and continuing collections of information. This helps us \nassess the impact of our information collection requirements and \nminimize the public's reporting burden. It also helps the public \nunderstand our information collection requirements and provide the \nrequested data in the desired format.\n    AFederalRegister notice with a 60-day public comment period \nsoliciting comments on this collection of information was published on \nJuly 25, 2024 (89 FR 60449). No comments were received.\n    We are especially interested in public comment addressing the \nfollowing:\n    (1) Whether or not the collection of information is necessary for \nthe proper performance of the functions of the agency, including \nwhether or not the information will have practical utility.\n    (2) The accuracy of our estimate of the burden for this collection \nof information, including the validity of the methodology and \nassumptions used.\n    (3) Ways to enhance the quality, utility, and clarity of the \ninformation to be collected.\n    (4) How might the agency minimize the burden of the collection of \ninformation on those who are to respond, including through the use of \nappropriate automated, electronic, mechanical, or other technological \ncollection techniques or other forms of information technology, e.g., \npermitting electronic submission of response.\n    Comments that you submit in response to this notice are a matter of \npublic record. We will include or summarize each comment in our request \nto OMB to approve this information collection request (ICR). Before \nincluding your address, phone number, email address, or other personal \nidentifying information in your comment, you should be aware that your \nentire comment--including your personal identifying information--may be \nmade publicly available at any time. While you can ask us in your \ncomment to withhold your personal identifying information from public \nreview, we cannot guarantee that we will be able to do so.\n    Abstract: The National Park Service (NPS) is responsible for \npreserving park resources and ensuring they remain unimpaired for \nfuture generations, as required under the 1916 Organic Act and the 1970 \nGeneral Authorities Act. Through its Commercial Services Program (CSP), \nthe NPS manages more than 400 concession contracts that provide \nessential visitor services, including lodging, food, retail, and guided \nrecreation. To meet statutory requirements--such as those outlined in \nthe Concessions Management Improvement Act of 1998--the NPS evaluates \nconcessioner performance and ensures that services are delivered \nsafely, lawfully, and at reasonable prices.\n    The proposed information collection will help the CSP and \nindividual parks assess visitor experiences with concession-provided \nservices. Feedback gathered through this collection will allow the NPS \nto evaluate concessioner performance, understand visitor expectations, \nand identify areas for improvement. These insights will guide \nmanagement decisions that enhance service quality and support positive \nvisitor experiences across the National Park System.\n    Title of Collection: National Park Service Concessioner Services \nCustomer Satisfaction Survey.\n    OMB Control Number: 1024-NEW.\n    Form Number: None.\n    Type of Review: New Collection\n    Respondents/Affected Public: Individuals and Households.\n    Total Estimated Number of Annual Responses: 522,000.\n    Estimated Completion Time per Response: 5 minutes.\n    Total Estimated Number of Annual Burden Hours: 43,500.\n    Respondent's Obligation: Voluntary.\n    Frequency of Collection: On occasion.\n    Total Estimated Annual Non hour Burden Cost: None.\n    An agency may not conduct or sponsor and a person is not required \nto respond to a collection of information unless it displays a \ncurrently valid OMB control number.\n    The authority for this action is the Paperwork Reduction Act of \n1995 (44 U.S.C. 3501 et seq.).\n\nPhadrea Ponds,\nInformation Collection Clearance Officer, National Park Service.\n[FR Doc. 2026-22736 Filed 11-6-26; 8:45 am]\nBILLING CODE 4312-52-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21830",
+   "publication_date": "2026-10-27",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Proposed Data Collection Submitted for Public Comment and Recommendations",
+   "abstract": "The Centers for Disease Control and Prevention (CDC), as part of its continuing effort to reduce public burden and maximize the utility of government information, invites the general public and other federal agencies the opportunity to comment on a proposed information collection, as required by the Paperwork Reduction Act of 1995. This notice invites comment on a proposed information collection project titled National Tuberculosis (TB) Laboratory Services Survey. This project will conduct a comprehensive, national update of a prior tuberculosis (TB) laboratory services assessment by collecting current information on U.S. laboratories' capacity, capabilities, and accessibility to deliver high-quality mycobacteriology diagnostic services.",
+   "action": "Notice with comment period.",
+   "dates": "CDC must receive written comments on or before December 28, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Centers for Disease Control and Prevention",
+     "name": "Centers for Disease Control and Prevention",
+     "id": 44,
+     "url": "https://www.federalregister.gov/agencies/centers-for-disease-control-and-prevention",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/44",
+     "parent_id": 221,
+     "slug": "centers-for-disease-control-and-prevention"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "60Day-27-0302",
+    "Docket No. CDC-2026-1717"
+   ],
+   "dockets": [],
+   "comments_close_on": "2026-12-28",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 67579",
+   "volume": 91,
+   "start_page": 67579,
+   "end_page": 67580,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21830/proposed-data-collection-submitted-for-public-comment-and-recommendations",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-27/pdf/2026-21830.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/27/2026-21830.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/27/2026-21830.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/27/2026-21830.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21830?publication_date=2026-10-27",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21830.pdf?1793018711",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Centers for Disease Control and Prevention"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 206 (Tuesday, October 27, 2026)]\n[Notices]\n[Pages 67579-67580]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-21830]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF HEALTH AND HUMAN SERVICES\n\nCenters for Disease Control and Prevention\n\n[60Day-27-0302; Docket No. CDC-2026-1717]\n\n\nProposed Data Collection Submitted for Public Comment and \nRecommendations\n\nAGENCY: Centers for Disease Control and Prevention (CDC), Department of \nHealth and Human Services (HHS).\n\nACTION: Notice with comment period.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The Centers for Disease Control and Prevention (CDC), as part \nof its continuing effort to reduce public burden and maximize the \nutility of government information, invites the general public and other \nfederal agencies the opportunity to comment on a proposed information \ncollection, as required by the Paperwork Reduction Act of 1995. This \nnotice invites comment on a proposed information collection project \ntitled National Tuberculosis (TB) Laboratory Services Survey. This \nproject will conduct a comprehensive, national update of a prior \ntuberculosis (TB) laboratory services assessment by collecting current \ninformation on U.S. laboratories' capacity, capabilities, and \naccessibility to deliver high-quality mycobacteriology diagnostic \nservices.\n\nDATES: CDC must receive written comments on or before December 28, \n2026.\n\nADDRESSES: You may submit comments, identified by Docket No. CDC-2026-\n1717 by either of the following methods:\n     Federal eRulemaking Portal: www.regulations.gov. Follow \nthe instructions for submitting comments.\n     Mail: Jeffrey M. Zirger, Information Collection Review \nOffice, Centers for Disease Control and Prevention, 1600 Clifton Road \nNE, MS H21-8, Atlanta, Georgia 30329.\n    Instructions: All submissions received must include the agency name \nand Docket Number. CDC will post, without change, all relevant comments \nto www.regulations.gov.\n\n[[Page 67580]]\n\n    Please note: Submit all comments through the Federal eRulemaking \nportal (www.regulations.gov) or by U.S. mail to the address listed \nabove.\n\nFOR FURTHER INFORMATION CONTACT: To request more information on the \nproposed project or to obtain a copy of the information collection plan \nand instruments, contact Jeffrey M. Zirger, Information Collection \nReview Office, Centers for Disease Control and Prevention, 1600 Clifton \nRoad NE, MS H21-8, Atlanta, Georgia 30329; Telephone: 404-639-7570; \nEmail: [email protected].\n\nSUPPLEMENTARY INFORMATION: Under the Paperwork Reduction Act of 1995 \n(PRA) (44 U.S.C. 3501-3520), federal agencies must obtain approval from \nthe Office of Management and Budget (OMB) for each collection of \ninformation they conduct or sponsor. In addition, the PRA also requires \nfederal agencies to provide a 60-day notice in the Federal Register \nconcerning each proposed collection of information, including each new \nproposed collection, each proposed extension of the existing collection \nof information, and each reinstatement of previously approved \ninformation collection before submitting the collection to the OMB for \napproval. To comply with this requirement, we are publishing this \nnotice of a proposed data collection as described below.\n    The OMB is particularly interested in comments that will help:\n    1. Evaluate whether the proposed collection of information is \nnecessary for the proper performance of the functions of the agency, \nincluding whether the information will have practical utility;\n    2. Evaluate the accuracy of the agency's estimate of the burden of \nthe proposed collection of information, including the validity of the \nmethodology and assumptions used;\n    3. Enhance the quality, utility, and clarity of the information to \nbe collected;\n    4. Minimize the burden of collecting information on those to \nrespond, including using appropriate automated, electronic, mechanical, \nor other technological collection techniques or other forms of \ninformation technology, e.g., permitting electronic responses; and\n    5. Assess information collection costs.\n\nProposed Project\n\n    National Tuberculosis (TB) Laboratory Services Survey--New--\nNational Center for HIV, Viral Hepatitis, STD, and TB Prevention \n(NCHHSTP), Centers for Disease Control and Prevention (CDC).\n\nBackground and Brief Description\n\n    The purpose of National Tuberculosis (TB) Laboratory Services \nSurvey is to conduct a comprehensive, national update of a prior \ntuberculosis (TB) laboratory services assessment by collecting current \ninformation on U.S. laboratories' capacity, capabilities, and \naccessibility to deliver high-quality mycobacteriology diagnostic \nservices. An electronic survey will be developed collaboratively with \nthe Association of Public Health Laboratories (APHL) and distributed by \nAPHL via email with an embedded link to no more than 1,000 clinical, \ncommercial, federal, academic medical, and public health laboratories. \nThe survey will collect information on laboratory services, testing \nmethods and volumes, specimen types, referral and reference testing \npractices, specimen handling and transport, reporting practices, \ntraining needs, and proficiency testing and quality assurance. The \nproject aims to assess testing service offerings, volumes, methods, and \nreferral practices, to identify gaps that impede timely, accurate TB \ndiagnosis.\n    Responses will be collected and analyzed by APHL. All respondent \ndata will be handled securely. Data will be electronically stored on \nAPHL servers. Raw data may be shared with CDC. Any information on \nspecific individuals included on behalf of the organization submitting \nresponses will be removed prior to APHL providing data to CDC. CDC may \nbe engaged in the project by consulting on analysis or interpretation. \nIn addition, aggregate summaries may be provided to CDC after analysis \nof responses by APHL.\n    CDC requests OMB approval for a total estimated annual burden of \n417 hours. Respondents will not receive federal funds to participate in \nthis project. There are no additional costs to respondents other than \ntheir time.\n\n----------------------------------------------------------------------------------------------------------------\n                                                                     Number of    Average burden\n      Type of respondent            Form name        Number of     responses per   per response    Total burden\n                                                    respondents     respondent        (hours)          hours\n----------------------------------------------------------------------------------------------------------------\nDomestic Tuberculosis           Online Survey              1,000               1           25/60             417\n Laboratory.                     Instrument.\n                                                 ---------------------------------------------------------------\n    Total.....................  ................  ..............  ..............  ..............             417\n----------------------------------------------------------------------------------------------------------------\n\n\nJeffrey M. Zirger,\nLead, Information Collection Review Office, Office of Public Health \nEthics and Regulations, Office of Science, Centers for Disease Control \nand Prevention.\n[FR Doc. 2026-21830 Filed 10-26-26; 8:45 am]\nBILLING CODE 4163-18-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22384",
+   "publication_date": "2026-11-03",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; Comment Request on Individual Retirement Account Compliance Resolution System",
+   "abstract": "In accordance with the Paperwork Reduction Act of 1995, the IRS is inviting comments on the information collection request outlined in this notice.",
+   "action": "Notice of information collection; request for comments.",
+   "dates": "Written comments should be received on or before January 4, 2027 to be assured of consideration.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE TREASURY",
+     "name": "Treasury Department",
+     "id": 497,
+     "url": "https://www.federalregister.gov/agencies/treasury-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+     "parent_id": null,
+     "slug": "treasury-department"
+    },
+    {
+     "raw_name": "Internal Revenue Service",
+     "name": "Internal Revenue Service",
+     "id": 254,
+     "url": "https://www.federalregister.gov/agencies/internal-revenue-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/254",
+     "parent_id": 497,
+     "slug": "internal-revenue-service"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2027-01-04",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 69311",
+   "volume": 91,
+   "start_page": 69311,
+   "end_page": 69312,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Individual Retirement Account Compliance Resolution System",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/03/2026-22384/agency-information-collection-activities-comment-request-on-individual-retirement-account-compliance",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-03/pdf/2026-22384.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/03/2026-22384.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/03/2026-22384.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/03/2026-22384.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22384?publication_date=2026-11-03",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22384.pdf?1793627111",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Treasury Department",
+    "Internal Revenue Service"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 211 (Tuesday, November 3, 2026)]\n[Notices]\n[Pages 69311-69312]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-22384]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF THE TREASURY\n\nInternal Revenue Service\n\n\nAgency Information Collection Activities; Comment Request on \nIndividual Retirement Account Compliance Resolution System\n\nAGENCY: Internal Revenue Service (IRS), Treasury.\n\nACTION: Notice of information collection; request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In accordance with the Paperwork Reduction Act of 1995, the \nIRS is inviting comments on the information collection request outlined \nin this notice.\n\nDATES: Written comments should be received on or before January 4, 2027 \nto be assured of consideration.\n\nADDRESSES: Direct all written comments to Andres Garcia, Internal \nRevenue Service, Room 6526, 1111 Constitution Avenue NW, Washington, DC \n20224, or by email to [email protected]. Include ``OMB Control No. \n1545-NEW'' in the subject line of the message.\n\nFOR FURTHER INFORMATION CONTACT: Requests for additional information or \ncopies of this collection should be directed to Jason Schoonmaker, \n(801) 620-6008.\n\nSUPPLEMENTARY INFORMATION: The IRS, in accordance with the Paperwork \nReduction Act of 1995 (PRA) (44 U.S.C. 3506(c)(2)(A)), provides the \ngeneral public and Federal agencies with an opportunity to comment on \nproposed, revised, and continuing collections of information. This \nhelps the IRS assess the impact and minimize the burden of its \ninformation collection requirements. Comments submitted in response to \nthis notice will be summarized and/or included in the request for OMB \napproval. All comments will become a matter of public record, and \nviewable on relevant websites. For this reason, please do not include \nin your comments information of a confidential nature, such as \nsensitive personal information. Comments are invited on: (a) Whether \nthe collection of information is necessary for the proper performance \nof the functions of the agency, including whether the information shall \nhave practical utility; (b) the accuracy of the agency's estimate of \nthe burden of the collection of information; (c) ways to enhance the \nquality, utility, and clarity\n\n[[Page 69312]]\n\nof the information to be collected; (d) ways to minimize the burden of \nthe collection of information on respondents, including through the use \nof automated collection techniques or other forms of information \ntechnology; and (e) estimates of capital or start-up costs and costs of \noperation, maintenance, and purchase of services to provide \ninformation.\n    Title: Individual Retirement Account Compliance Resolution System.\n    OMB Control Number: 1545-NEW.\n    Form Number: 15443, 15745, 15745-A, 15745-B, 15745-C.\n    Regulation Project Number: Revenue Procedure 2026-33.\n    Abstract: This revenue procedure establishes the IRA Compliance \nResolution System (ICRS), a new correction program for individual \nretirement accounts and annuities (IRAs). The program permits IRA \ncustodians and IRA owners to correct certain eligible inadvertent \nfailures that occur due to custodian errors or inadvertent errors by a \nservice provider. ICRS also transitions requests for waivers of the 60-\nday rollover requirement from private letter ruling requests under Rev. \nProc. 2026-4 to requests for waivers under ICRS.\n    Form 15443 is used by an IRA custodian or owner to apply for the \nIndividual Retirement Account/Annuity (IRA) Voluntary Correction \nProgram (IVCP) or to request a pre-submission conference to discuss a \npotential IVCP submission.\n    Form 15745 is used by IVCP applicants to describe the eligible \ninadvertent failures the applicant wishes to correct under IVCP and the \nproposed methods of correction. If applicable, applicants that are IRA \ncustodians also describe proposed procedures to locate lost IRA owners \nor beneficiaries and proposed revisions to administrative procedures.\n    Form 15745-A is used by IVCP applicants to identify required \nminimum distribution failures, to describe proposed methods of \ncorrection, and request relief related to those failures. If \napplicable, applicants that are IRA custodians also describe changes to \nadministrative procedures.\n    Form 15745-B is used by IVCP applicants to identify nonspouse \nbeneficiary distribution or rollover failures and IRA establishment \nfailures and to describe proposed methods of correction and request \nrelief related to those failures. If applicable, applicants that are \nIRA custodians also describe changes to administrative procedures.\n    Form 15745-C is used by IVCP applicants to identify 60-day rollover \nfailures and to describe proposed methods of correction and request \nrelief related to those failures.\n    Current Actions: This is a new information collection.\n    Type of Review: New collection of information.\n    Affected Public: Business or other for-profit organizations.\n    Estimated Number of Responses: 30,750.\n    Estimated Time per Response: 1 hour, 16 minutes.\n    Estimated Total Annual Burden Hours: 38,909.\n\n    Dated: October 29, 2026.\nJason M. Schoonmaker,\nTax Analyst.\n[FR Doc. 2026-22384 Filed 11-2-26; 8:45 am]\nBILLING CODE 4831-GV-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21460",
+   "publication_date": "2026-10-20",
+   "type": "Notice",
+   "subtype": null,
+   "title": "60-Day Notice of Proposed Information Collection: National Contact Point Web Page",
+   "abstract": "The Department of State is seeking Office of Management and Budget (OMB) approval for the information collection described below. In accordance with the Paperwork Reduction Act of 1995, we are requesting comments on this collection from all interested individuals and organizations. The purpose of this notice is to allow 60 days for public comment preceding submission of the collection to OMB.",
+   "action": "Notice of request for public comment.",
+   "dates": "The Department will accept comments from the public up to December 21, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF STATE",
+     "name": "State Department",
+     "id": 476,
+     "url": "https://www.federalregister.gov/agencies/state-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/476",
+     "parent_id": null,
+     "slug": "state-department"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Public Notice 13152"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "DOS",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-10-20",
+       "updated_at": "2026-11-10T00:56:29.508-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/DOS-2026-1157-0001",
+       "allow_late_comments": false,
+       "id": "DOS-2026-1157-0001",
+       "comment_end_date": "2026-12-22",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "DOS-2026-1157",
+     "title": "60-Day Notice of Proposed Information Collection: National Contact Point Webpage"
+    }
+   ],
+   "comments_close_on": "2026-12-21",
+   "comment_url": "http://www.regulations.gov/commenton/DOS-2026-1157-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/DOS-2026-1157-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66383",
+   "volume": 91,
+   "start_page": 66383,
+   "end_page": 66384,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "National Contact Point Webpage",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/20/2026-21460/60-day-notice-of-proposed-information-collection-national-contact-point-web-page",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-20/pdf/2026-21460.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/20/2026-21460.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/20/2026-21460.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/20/2026-21460.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21460?publication_date=2026-10-20",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21460.pdf?1792413917",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "State Department"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 201 (Tuesday, October 20, 2026)]\n[Notices]\n[Pages 66383-66384]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-21460]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF STATE\n\n[Public Notice 13152]\n\n\n60-Day Notice of Proposed Information Collection: National \nContact Point Web Page\n\nACTION: Notice of request for public comment.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The Department of State is seeking Office of Management and \nBudget (OMB) approval for the information collection described below. \nIn accordance with the Paperwork Reduction Act of 1995, we are \nrequesting comments on this collection\n\n[[Page 66384]]\n\nfrom all interested individuals and organizations. The purpose of this \nnotice is to allow 60 days for public comment preceding submission of \nthe collection to OMB.\n\nDATES: The Department will accept comments from the public up to \nDecember 21, 2026.\n\nADDRESSES: You may submit comments by any of the following methods:\n     Web: Persons with access to the internet may comment on \nthis notice by going to www.Regulations.gov. You can search for the \ndocument by entering ``Docket Number: DOS-2026-1157'' in the Search \nfield. Then click the ``Comment Now'' button and complete the comment \nform.\n     Email: [email protected]\n    You must include the DS form number (if applicable), information \ncollection title, and the OMB control number in any correspondence.\n\nFOR FURTHER INFORMATION CONTACT: Direct requests for additional \ninformation regarding the collection listed in this notice, including \nrequests for copies of the proposed collection instrument and \nsupporting documents, to Alan Krill, who may be reached on \n[email protected].\n\nSUPPLEMENTARY INFORMATION: \n     Title of Information Collection: National Contact Point \nWeb Page.\n     OMB Control Number: None.\n     Type of Request: New Collection.\n     Originating Office: EEB/IFD/OIA.\n     Form Number: No form.\n     Respondents: Individuals or organizations submitting \ninformation as part of the Specific Instance Process under the OECD \nGuidelines for Multinational Enterprises on Responsible Business \nConduct.\n     Estimated Number of Respondents: 180 per year.\n     Estimated Number of Responses: 180.\n     Average Time per Response: 20 minutes.\n     Total Estimated Burden Time: 60 hours.\n     Frequency: On occasion.\n     Obligation to Respond: Voluntary.\n    We are soliciting public comments to permit the Department to:\n     Evaluate whether the proposed information collection is \nnecessary for the proper functions of the Department.\n     Evaluate the accuracy of our estimate of the time and cost \nburden for this proposed collection, including the validity of the \nmethodology and assumptions used.\n     Enhance the quality, utility, and clarity of the \ninformation to be collected.\n     Minimize the reporting burden on those who are to respond, \nincluding through the use of automated collection techniques or other \nforms of information technology.\n    Please note that comments submitted in response to this Notice are \npublic record. Before including any detailed personal information, you \nshould be aware that your comments as submitted, including your \npersonal information, will be available for public review.\n\nAbstract of Proposed Collection\n\n    The information collected will be used by the U.S. National Contact \nPoint (U.S. NCP) to administer the Specific Instance process under the \nOECD Guidelines for Multinational Enterprises on Responsible Business \nConduct. The information enables the U.S. NCP to understand the issues \nraised by a submitter, determine whether a matter is eligible for \nfurther consideration, obtain relevant information from the parties, \nfacilitate dialogue or mediation where appropriate, and prepare any \nresulting statements or recommendations. The information may also be \nused to communicate with the parties, manage the case, and support the \nU.S. NCP's reporting and other responsibilities under the OECD \nGuidelines. Especially due to a recent increase in the volume of \ninquiries and submissions to the NCP, the collection is necessary for \nthe Department to evaluate and process Specific Instance submissions \nand efficiently and effectively carry out the U.S. NCP' Specific \nInstance functions.\n\nMethodology\n\n    This collection will be completed totally online, through a \ndedicated web page.\n\nAlice M. Kottmyer,\nAttorney-Adviser, Office of the Legal Adviser, Department of State.\n[FR Doc. 2026-21460 Filed 10-19-26; 8:45 am]\nBILLING CODE 4710-07-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22036",
+   "publication_date": "2026-10-29",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: Proposed Information Collection; Submission for OMB Review; Applications for Licensing or Registration To Issue Payment Stablecoins Under the GENIUS Act; Correction",
+   "abstract": "In the Federal Register of October 23, 2026, the OCC published a notice as part of its continuing effort to reduce paperwork and respondent burden, and invited comment on a new information collection, as required by the Paperwork Reduction Act of 1995 (PRA). The OCC proposed a new information collection to comply with the Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act or the Act) requirement for entities seeking to issue payment stablecoins in the United States, titled \"Applications for Licensing or Registration to Issue Payment Stablecoins Under the GENIUS Act.\" The SUPPLEMENTARY INFORMATION section contained a typographical error in the effective date for the Act.",
+   "action": "Notice and request for comment; correction.",
+   "dates": "Comments must be received by November 23, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE TREASURY",
+     "name": "Treasury Department",
+     "id": 497,
+     "url": "https://www.federalregister.gov/agencies/treasury-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+     "parent_id": null,
+     "slug": "treasury-department"
+    },
+    {
+     "raw_name": "Office of the Comptroller of the Currency",
+     "name": "Comptroller of the Currency",
+     "id": 80,
+     "url": "https://www.federalregister.gov/agencies/comptroller-of-the-currency",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/80",
+     "parent_id": 497,
+     "slug": "comptroller-of-the-currency"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2026-11-23",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 68229",
+   "volume": 91,
+   "start_page": 68229,
+   "end_page": 68230,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Applications for Licensing or Registration to Issue Payment Stablecoins under the GENIUS Act; Correction",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/29/2026-22036/agency-information-collection-activities-proposed-information-collection-submission-for-omb-review",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-29/pdf/2026-22036.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/29/2026-22036.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/29/2026-22036.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/29/2026-22036.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22036?publication_date=2026-10-29",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22036.pdf?1793191511",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Treasury Department",
+    "Comptroller of the Currency"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 208 (Thursday, October 29, 2026)]\n[Notices]\n[Pages 68229-68230]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-22036]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF THE TREASURY\n\nOffice of the Comptroller of the Currency\n\n\nAgency Information Collection Activities: Proposed Information \nCollection; Submission for OMB Review; Applications for Licensing or \nRegistration To Issue Payment Stablecoins Under the GENIUS Act; \nCorrection\n\nAGENCY: Office of the Comptroller of the Currency (OCC), Treasury.\n\nACTION: Notice and request for comment; correction.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In the Federal Register of October 23, 2026, the OCC published \na\n\n[[Page 68230]]\n\nnotice as part of its continuing effort to reduce paperwork and \nrespondent burden, and invited comment on a new information collection, \nas required by the Paperwork Reduction Act of 1995 (PRA). The OCC \nproposed a new information collection to comply with the Guiding and \nEstablishing National Innovation for U.S. Stablecoins Act (GENIUS Act \nor the Act) requirement for entities seeking to issue payment \nstablecoins in the United States, titled ``Applications for Licensing \nor Registration to Issue Payment Stablecoins Under the GENIUS Act.'' \nThe SUPPLEMENTARY INFORMATION section contained a typographical error \nin the effective date for the Act.\n\nDATES: Comments must be received by November 23, 2026.\n\nADDRESSES: Commenters are encouraged to submit comments by email, if \npossible. You may submit comments by any of the following methods:\n     Email: [email protected].\n     Mail: Chief Counsel's Office, Attention: Comment \nProcessing, Office of the Comptroller of the Currency, Attention: 1557-\nNEW, 400 7th Street SW, Suite 1E-216, Washington, DC 20219.\n     Hand Delivery/Courier: 400 7th Street SW, Suite 1E-216, \nWashington, DC 20219.\n     Fax: (571) 293-4835.\n    Instructions: You must include ``OCC'' as the agency name and \n``1557-NEW'' in your comment. In general, the OCC will publish comments \non www.reginfo.gov without change, including any business or personal \ninformation provided, such as name and address information, email \naddresses, or phone numbers. Comments received, including attachments \nand other supporting materials, are part of the public record and \nsubject to public disclosure. Do not include any information in your \ncomment or supporting materials that you consider confidential or \ninappropriate for public disclosure.\n    Written comments and recommendations for the proposed information \ncollection should also be sent within 30 days of publication of this \nnotice to www.reginfo.gov/public/do/PRAMain. You can find this \ninformation collection by selecting ``Currently under 30-day Review--\nOpen for Public Comments'' or by using the search function.\n    You may review comments and other related materials that pertain to \nthis information collection following the close of the 30-day comment \nperiod for this notice by the method set forth in the next bullet.\n     Viewing Comments Electronically: Go to www.reginfo.gov. \nHover over the ``Information Collection Review'' tab and click on \n``Information Collection Review'' from the drop-down menu. From the \n``Currently under Review'' drop-down menu, select ``Department of the \nTreasury'' and then click ``submit.'' This information collection can \nbe located by searching OMB control number ``1557-NEW'' or \n``Applications for Licensing or Registration to Issue Payment \nStablecoins Under the GENIUS Act.'' Upon finding the appropriate \ninformation collection, click on the related ``ICR Reference Number.'' \nOn the next screen, select ``View Supporting Statement and Other \nDocuments'' and then click on the link to any comment listed at the \nbottom of the screen.\n    For assistance in navigating www.reginfo.gov, please contact the \nRegulatory Information Service Center at (202) 482-7340.\n\nFOR FURTHER INFORMATION CONTACT: Shaquita Merritt, Clearance Officer, \n(202) 649-5490, Chief Counsel's Office, Office of the Comptroller of \nthe Currency, 400 7th Street SW, Washington, DC 20219. If you are deaf, \nhard of hearing, or have a speech disability, please dial 7-1-1 to \naccess telecommunications relay services.\n\nSUPPLEMENTARY INFORMATION: \n\nCorrection\n\n    In the October 23, 2026, issue of the Federal Register, in FR Doc. \n2026-21704, on page 66939, in the third column, in the Description \nsection, remove ``January 18, 2026'' and add in its place ``January 18, \n2027.''\n\nSarah E. Turney,\nAssistant Director, Office of the Comptroller of the Currency.\n[FR Doc. 2026-22036 Filed 10-28-26; 8:45 am]\nBILLING CODE 4810-33-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20975",
+   "publication_date": "2026-10-14",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; Comment Request; IHE Considerations Around Program Closure: How External Pressures and Internal Policies Shape Decision Making",
+   "abstract": "In accordance with the Paperwork Reduction Act (PRA) of 1995, the Department is proposing a new information collection request (ICR).",
+   "action": "Notice.",
+   "dates": "Interested persons are invited to submit comments on or before December 14, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF EDUCATION",
+     "name": "Education Department",
+     "id": 126,
+     "url": "https://www.federalregister.gov/agencies/education-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/126",
+     "parent_id": null,
+     "slug": "education-department"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No.: ED-2026-SCC-3070"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [
+      {
+       "title": "Forms and Instruments",
+       "document_id": "ED-2026-SCC-3070-0003"
+      },
+      {
+       "title": "Supporting Statements",
+       "document_id": "ED-2026-SCC-3070-0002"
+      }
+     ],
+     "agency_name": "ED",
+     "documents": [
+      {
+       "comment_count": 3,
+       "comment_start_date": "2026-10-14",
+       "updated_at": "2026-11-22T00:56:03.509-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/ED-2026-SCC-3070-0001",
+       "allow_late_comments": false,
+       "id": "ED-2026-SCC-3070-0001",
+       "comment_end_date": "2026-12-15",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 2,
+     "id": "ED-2026-SCC-3070",
+     "title": "IHE Considerations Around Program Closure: How External Pressures and Internal Policies Shape Decision Making"
+    }
+   ],
+   "comments_close_on": "2026-12-14",
+   "comment_url": "http://www.regulations.gov/commenton/ED-2026-SCC-3070-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/ED-2026-SCC-3070-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 65200",
+   "volume": 91,
+   "start_page": 65200,
+   "end_page": 65201,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "IHE Considerations Around Program Closure: How External Pressures and Internal Policies Shape Decision Making",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/14/2026-20975/agency-information-collection-activities-comment-request-ihe-considerations-around-program-closure",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-14/pdf/2026-20975.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/14/2026-20975.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/14/2026-20975.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/14/2026-20975.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20975?publication_date=2026-10-14",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20975.pdf?1791895519",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Education Department"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 197 (Wednesday, October 14, 2026)]\n[Notices]\n[Pages 65200-65201]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-20975]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF EDUCATION\n\n[Docket No.: ED-2026-SCC-3070]\n\n\nAgency Information Collection Activities; Comment Request; IHE \nConsiderations Around Program Closure: How External Pressures and \nInternal Policies Shape Decision Making\n\nAGENCY: National Center for Education Evaluation and Regional \nAssistance (NCEE), Institute of Education Sciences (IES), Department of \nEducation (ED).\n\nACTION: Notice.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In accordance with the Paperwork Reduction Act (PRA) of 1995, \nthe Department is proposing a new information collection request (ICR).\n\nDATES: Interested persons are invited to submit comments on or before \nDecember 14, 2026.\n\nADDRESSES: To access and review all the documents related to the \ninformation collection listed in this notice, please use http://www.regulations.gov by searching the Docket ID number ED-2026-SCC-3070. \nComments submitted in response to this notice should be submitted \nelectronically through the Federal eRulemaking Portal at http://www.regulations.gov by selecting the Docket ID number or via postal \nmail, commercial delivery, or hand delivery. If the regulations.gov \nsite is not available to the public for any reason, the Department will \ntemporarily accept comments at [email protected]. Please include the \ndocket ID number and the title of the information collection request \nwhen requesting documents or submitting comments. Please note that \ncomments submitted after the comment period will not be accepted. \nWritten requests for information or comments submitted by postal mail \nor delivery should be addressed to the National Center for Education \nEvaluation and Regional Assistance (NCEE); Institute of Education \nSciences; U.S. Department of Education; IES--D Street; Room 10.8.0.D; \n400 Maryland Ave. SW; Washington, DC 20202.\n\nFOR FURTHER INFORMATION CONTACT: For specific questions related to \ncollection activities, please contact Diana Epstein at \n[email protected].\n\nSUPPLEMENTARY INFORMATION: The Department, in accordance with the \nPaperwork Reduction Act of 1995 (PRA) (44 U.S.C. 3506(c)(2)(A)), \nprovides the general public and Federal agencies with an opportunity to \ncomment on proposed, revised, and continuing collections of \ninformation. This helps the Department assess the impact of its \ninformation collection requirements and minimize the public's reporting \nburden. It also helps the public understand the Department's \ninformation collection requirements and provide the requested data in \nthe desired format. The Department is soliciting comments on the \nproposed information collection request (ICR) that is described below. \nThe Department is especially interested in public comment addressing \nthe following issues: (1) is the estimated burden of the data \ncollection accurate; (2) how might the Department enhance the quality, \nutility, and clarity of the information to be collected; and (3) how \nmight the Department minimize the burden of this collection on the \nrespondents, including through the use of information technology. \nPlease note that written comments received in response to this notice \nwill be considered public records.\n    Title of Collection: IHE Considerations Around Program Closure: How \nExternal Pressures and Internal Policies Shape Decision Making.\n    OMB Control Number: 1850-NEW.\n    Type of Review: A new ICR.\n    Respondents/Affected Public: State, Local, and Tribal Governments.\n    Total Estimated Number of Annual Responses: 2,160.\n    Total Estimated Number of Annual Burden Hours: 384.\n    Abstract: The Institute of Education Sciences (IES) within the U.S. \nDepartment of Education (ED) requests public comment in advance of a \nrequest for clearance from the Office of Management and Budget (OMB) to \nconduct new data collection activities for the IHE Considerations \nAround Program Closure: How External Pressures and Internal Policies \nShape Decision Making study. This is the first and only request for the \ncollection of data for this study.\n    The purpose of the planned information collection is to understand \nthe factors linked to program closure and suspension in U.S. \ninstitutions of higher education (IHEs), including how IHE policies and \nprocedures shape these program decisions. The study will combine extant \ndata with new data collection, including a national survey of IHEs that \nappear to have closed or suspended programs since 2022 and structured \ninterviews with institutional leaders. This mixed-methods approach will \nreveal patterns of closure, explain decision-making processes, and \nexplore how IHE governance and human\n\n[[Page 65201]]\n\nresources (HR) policies play a role in decision making.\n\nRoss Santy,\nChief Data Officer, Office of Planning, Evaluation and Policy \nDevelopment.\n[FR Doc. 2026-20975 Filed 10-13-26; 8:45 am]\nBILLING CODE 4000-01-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23408",
+   "publication_date": "2026-11-18",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Extension: Rules 8b-1 to 8b-5; 8b-10 to 8b-22; and 8b-25 to 8b-31",
+   "abstract": null,
+   "action": null,
+   "dates": null,
+   "agencies": [
+    {
+     "raw_name": "SECURITIES AND EXCHANGE COMMISSION",
+     "name": "Securities and Exchange Commission",
+     "id": 466,
+     "url": "https://www.federalregister.gov/agencies/securities-and-exchange-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/466",
+     "parent_id": null,
+     "slug": "securities-and-exchange-commission"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "OMB Control No. 3235-0176"
+   ],
+   "dockets": [],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 74223",
+   "volume": 91,
+   "start_page": 74223,
+   "end_page": 74223,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23408/agency-information-collection-activities-submission-for-omb-review-comment-request-extension-rules",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-18/pdf/2026-23408.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/18/2026-23408.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/18/2026-23408.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/18/2026-23408.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23408?publication_date=2026-11-18",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23408.pdf?1794923112",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Securities and Exchange Commission"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 221 (Wednesday, November 18, 2026)]\n[Notices]\n[Page 74223]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23408]\n\n\n-----------------------------------------------------------------------\n\nSECURITIES AND EXCHANGE COMMISSION\n\n[OMB Control No. 3235-0176]\n\n\nAgency Information Collection Activities; Submission for OMB \nReview; Comment Request; Extension: Rules 8b-1 to 8b-5; 8b-10 to 8b-22; \nand 8b-25 to 8b-31\n\nUpon Written Request, Copies Available From: Securities and Exchange \nCommission, Office of FOIA Services, 100 F Street NE, Washington, DC \n20549-2736\n\n    Notice is hereby given that, pursuant to the Paperwork Reduction \nAct of 1995 (44 U.S.C. 3501 et seq.), the Securities and Exchange \nCommission (SEC or ``Commission'') is submitting to the Office of \nManagement and Budget (OMB) this request for extension of the \npreviously approved collection of information discussed below.\n    Rules 8b-1 to 8b-5; 8b-10 to 8b-22; and 8b-25 to 8b-31 (``rules \nunder Section 8(b)'') (17 CFR 270.8b-1 to 8b-31) under the Investment \nCompany Act of 1940 (15 U.S.C. 80a-1 et seq.) (``Investment Company \nAct'') set forth the procedures for preparing and filing a registration \nstatement under the Investment Company Act. These procedures are \nintended to facilitate the registration process. These rules generally \ndo not require respondents to report information.\\1\\\n---------------------------------------------------------------------------\n\n    \\1\\ Although the rules under Section 8(b) of the Investment \nCompany Act are generally procedural in nature, two of the rules \nrequire respondents to disclose some limited information. Rule 8b-3 \n(17 CFR 270.8b-3) provides that whenever a registration form \nrequires the title of securities to be stated, the registrant must \nindicate the type and general character of the securities to be \nissued. Rule 8b-22 (17 CFR 270.8b-22) provides that if the existence \nof control is open to reasonable doubt, the registrant may disclaim \nthe existence of control, but it must state the material facts \npertinent to the possible existence of control. The information \nrequired by both of these rules is necessary to ensure that \ninvestors have clear and complete information upon which to base an \ninvestment decision.\n---------------------------------------------------------------------------\n\n    The Commission believes that it is appropriate to estimate the \ntotal respondent burden associated with preparing each registration \nstatement form rather than attempt to isolate the impact of the \nprocedural instructions under Section 8(b) of the Investment Company \nAct, which impose burdens only in the context of the preparation of the \nvarious registration statement forms. Accordingly, the Commission is \nnot submitting a separate burden estimate for the rules under Section \n8(b), but instead will include the burden for these rules in its \nestimates of burden for each of the registration forms under the \nInvestment Company Act. The Commission is, however, submitting an \nhourly burden estimate of one hour for administrative purposes.\n    The collection of information under the rules under Section 8(b) is \nmandatory. The information provided under the rules under Section 8(b) \nis not kept confidential.\n    An agency may not conduct or sponsor, and a person is not required \nto respond to, a collection of information unless it displays a \ncurrently valid OMB control number.\n    The public may view and comment on this information collection \nrequest at: https://www.reginfo.gov/public/do/PRAViewICR?ref_nbr=202608-3235-001 or email comment to \n[email protected] within 30 days of the day \nafter publication of this notice, by December 21, 2026.\n\n    Dated: November 13, 2026.\nJ. Matthew DeLesDernier,\nDeputy Secretary.\n[FR Doc. 2026-23408 Filed 11-17-26; 8:45 am]\nBILLING CODE 8011-01-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-21492",
+   "publication_date": "2026-10-21",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities Under OMB Review",
+   "abstract": "In compliance with the Paperwork Reduction Act of 1995 (\"PRA\"), this notice announces that the Information Collection Request (\"ICR\") abstracted below has been forwarded to the Office of Information and Regulatory Affairs (\"OIRA\"), of the Office of Management and Budget (\"OMB\"), for review and comment. The ICR describes the nature of the information collection and its expected costs and burden.",
+   "action": "Notice.",
+   "dates": "Comments must be submitted on or before November 20, 2026.",
+   "agencies": [
+    {
+     "raw_name": "COMMODITY FUTURES TRADING COMMISSION",
+     "name": "Commodity Futures Trading Commission",
+     "id": 77,
+     "url": "https://www.federalregister.gov/agencies/commodity-futures-trading-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/77",
+     "parent_id": null,
+     "slug": "commodity-futures-trading-commission"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "CFTC",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-10-21",
+       "updated_at": "2026-11-21T00:06:39.936-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/CFTC-2026-2245-0001",
+       "allow_late_comments": false,
+       "id": "CFTC-2026-2245-0001",
+       "comment_end_date": "2026-11-21",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "CFTC-2026-2245",
+     "title": "Agency Information Collection Activities Under OMB Review"
+    }
+   ],
+   "comments_close_on": "2026-11-20",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66549",
+   "volume": 91,
+   "start_page": 66549,
+   "end_page": 66551,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/21/2026-21492/agency-information-collection-activities-under-omb-review",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-21/pdf/2026-21492.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/21/2026-21492.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/21/2026-21492.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/21/2026-21492.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21492?publication_date=2026-10-21",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21492.pdf?1792500309",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Commodity Futures Trading Commission"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 202 (Wednesday, October 21, 2026)]\n[Notices]\n[Pages 66549-66551]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-21492]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nCOMMODITY FUTURES TRADING COMMISSION\n\n\nAgency Information Collection Activities Under OMB Review\n\nAGENCY: Commodity Futures Trading Commission.\n\nACTION: Notice.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In compliance with the Paperwork Reduction Act of 1995 \n(``PRA''), this notice announces that the\n\n[[Page 66550]]\n\nInformation Collection Request (``ICR'') abstracted below has been \nforwarded to the Office of Information and Regulatory Affairs \n(``OIRA''), of the Office of Management and Budget (``OMB''), for \nreview and comment. The ICR describes the nature of the information \ncollection and its expected costs and burden.\n\nDATES: Comments must be submitted on or before November 20, 2026.\n\nADDRESSES: Written comments and recommendations for the proposed \ninformation collection should be submitted within 30 days of this \nnotice's publication to OIRA, at https://www.reginfo.gov/public/do/PRAMain. Please find this particular information collection by \nselecting ``Currently under 30-day Review--Open for Public Comments'' \nor by using the website's search function. Comments can be entered \nelectronically by clicking on the ``comment'' button next to the \ninformation collection on the ``OIRA Information Collections Under \nReview'' page, or the ``View ICR--Agency Submission'' page. A copy of \nthe supporting statement for the collection of information discussed \nherein may be obtained by visiting https://www.reginfo.gov/public/do/PRAMain.\n    In addition to the submission of comments to https://Reginfo.gov as \nindicated above, a copy of all comments submitted to OIRA may also be \nsubmitted to the Commodity Futures Trading Commission (the \n``Commission'' or ``CFTC'') by any of the following methods:\n     Regulations.gov: Go to https://www.regulations.gov and \npress the ``Search'' button, then proceed as follows:\n    1. Under Refine Documents Results--check the box to ``Only show \ndocuments open for comment'';\n    2. Under Agency--select ``See More'' and check the box for \n``Commodity Futures Trading Commission,'' then press the Apply button;\n    3. Identify this proposal in the list of CFTC documents open for \ncomment, press the ``Comment'' button to open the submission form, and \nfollow the instructions on the form.\n    Alternatively, if you are viewing this proposal on \nwww.federalregister.gov, click the ``Submit A Public Comment'' button \nat the top of the page to open the comment form. Follow the \ninstructions on the form to submit your comment to Regulations.gov.\n     Mail: Send to--Christopher Kirkpatrick, Secretary of the \nCommission, Commodity Futures Trading Commission, Three Lafayette \nCentre, 1155 21st Street NW, Washington, DC 20581.\n     Hand Delivery/Courier: Address to--CFTC Comment \nSubmission, Attn: Christopher Kirkpatrick, Secretary of the Commission, \nCommodity Futures Trading Commission, Three Lafayette Centre, 1155 21st \nStreet NW, Washington, DC 20581.\n    Please submit your comments using only one of these methods. To \navoid possible delays with mail or in-person deliveries, submissions \nthrough Regulations.gov are encouraged.\n    All comments must be submitted in English or, if not, accompanied \nby an English translation. Do not include in your comment text or \nattachments any personal identifying information or business \ninformation that you do not want published online. Comments (regardless \nof submission method) will be published without review for, and without \nremoval of, any personal identifying information or information your \nbusiness may consider confidential.\n    If you wish to submit confidential information for the Commission's \nconsideration, please contact the CFTC personnel listed in this Notice \nunder FOR FURTHER INFORMATION CONTACT before making any submission. \nPlease also carefully review the Commission's procedures in 17 CFR \n145.9 for requesting confidential treatment under the Freedom of \nInformation Act (FOIA) of information submitted to the Commission.\n    The CFTC reserves the right, but shall have no obligation, to \nreview, pre-screen, filter, or redact all or any part of your comment \nsubmission. The CFTC also reserves the right, without further \nnotification, to refuse to publish or to remove from public view all or \nany part of your submission to the extent it contains content \ninappropriate for publication in a comment file, such as--without \nlimitation--obscene language, threats of violence, solicitations for \ncommercial sales or illegal activity, or obvious spam. If a submission \nthat is refused for or withdrawn from publication because of \ninappropriate content also contains comments on the merits of this \nproposal, such submission will be retained in the record for the matter \nand will be considered as required under the Administrative Procedure \nAct and other applicable laws, and may be accessible under the FOIA.\n\nFOR FURTHER INFORMATION CONTACT: Jennifer Narvaez, Attorney Advisor, \nMarket Participants Division, Commodity Futures Trading Commission, \n(202) 418-5152, [email protected], and refer to OMB Control No. 3038-\n0091.\n\nSUPPLEMENTARY INFORMATION: \n    Title: Disclosure and Retention of Certain Information Relating to \nCleared Swaps Customer Collateral (OMB Control No. 3038-0091). This is \na request for extension of a currently approved information collection.\n    Abstract: Section 724(a) of the Dodd-Frank Wall Street Reform and \nConsumer Protection Act, Public Law 111-023, 124 stat. 1376, amended \nthe Commodity Exchange Act (``CEA''), 7 U.S.C. 1 et seq., to add, as \nsection 4d(f) thereof, provisions concerning the protection of \ncollateral provided by a Cleared Swaps Customer to margin, guaranty, or \nsecure a swap cleared by or through a derivatives clearing organization \n(``DCO''). Broadly speaking, in cleared swaps transactions customers \nprovide collateral to futures commission merchants (``FCMs'') through \nwhom they clear their transactions. FCMs, in turn, may provide customer \ncollateral to DCOs, through which FCMs clear transactions for their \ncustomers. 17 CFR part 22 is intended to implement CEA section 4d(f). \nSeveral of the sections of part 22 require collections of information.\n    Section 22.2(g) requires each FCM with Cleared Swaps Customer \nAccounts to compute daily the amount of Cleared Swaps Customer \nCollateral on deposit in Cleared Swaps Customer Accounts, the amount of \nsuch collateral required to be on deposit in such accounts and the \namount of the FCM's residual financial interest in such accounts. The \npurpose of this collection of information is to help ensure that FCMs' \nCleared Swaps Customer Accounts are in compliance at all times with \nstatutory and regulatory requirements for such accounts.\n    Section 22.5(a) requires an FCM or DCO to obtain, from each \ndepository with which it deposits cleared swaps customer funds, a \nletter acknowledging that such funds belong to the Cleared Swaps \nCustomers of the FCM, and not the FCM itself or any other person. The \npurpose of this collection of information is to confirm that the \ndepository understands its responsibilities with respect to protection \nof cleared swaps customer funds.\n    Section 22.11 requires each FCM that intermediates cleared swaps \nfor customers on or subject to the rules of a DCO, whether directly as \na clearing member or indirectly through a Collecting FCM, to provide \nthe DCO with information sufficient to identify each customer of the \nFCM whose swaps are cleared by the FCM. Section 22.11 also requires the \nFCM, at least once daily, to provide the DCO with information \nsufficient to identify each\n\n[[Page 66551]]\n\ncustomer's portfolio of rights and obligations arising out of cleared \nswaps intermediated by the FCM. The purpose of this collection of \ninformation is to facilitate risk management by DCOs in the event of \ndefault by the FCM, to enable DCOs to perform their duty, pursuant to \nsection 22.15, to treat the collateral attributed to each customer of \nthe FCM on an individual basis.\n    Section 22.12 requires that each DCO and FCM, on a daily basis, \ncalculate, based on information received pursuant to section 22.11 and \non information generated and used in the ordinary course of business by \nthe DCO or FCM, and record certain information about the amount of \ncollateral required for each Cleared Swaps Customer and the sum of \nthese amounts. As with section 22.11, the purpose of this collection of \ninformation is to facilitate risk management by DCOs and in the event \nof default by the FCM, to enable DCOs to perform their duty, pursuant \nto section 22.15, to treat the collateral attributed to each customer \nof the FCM on an individual basis.\n    Section 22.16 requires that each FCM who has Cleared Swaps \nCustomers disclose to each of such customers the governing provisions, \nas established by DCO rules or customer agreements between collecting \nand depositing FCMs, relating to use of customer collateral, transfer, \nneutralization of the risks, or liquidation of cleared swaps in the \nevent of a default by a Depositing FCM relating to a Cleared Swaps \nCustomer Account. The purpose of this collection of information is to \nensure that Cleared Swaps Customers are informed of the procedures to \nwhich accounts containing their swaps collateral may be subject in the \nevent of a default by their FCM.\n    Section 22.17 requires that each FCM produce a written notice of \nthe reasons and the details concerning withdrawals from a Cleared Swaps \nCustomers Account not for the benefit of Cleared Swap Customers if such \nwithdrawal will exceed 25% of the FCMs residual interest in such \naccount.\n    An agency may not conduct or sponsor, and a person is not required \nto respond to, a collection of information unless it displays a \ncurrently valid OMB control number. On August 6, 2026, the Commission \npublished in the Federal Register notice of the proposed extension of \nthis information collection and provided 60 days for public comment on \nthe proposed extension, 91 FR 50817 (``60-Day Notice''). The Commission \nreceived two relevant comments on the 60-Day Notice.\\1\\ One commenter \nargued that the current reporting framework is outdated and \nstructurally deficient, and suggested the Commission modernize its \ninformation collection requirements.\\2\\ While revisions to the \nreporting framework for Part 22 would ultimately revise the burden \nestimates in this notice, revising the current reporting framework is \nbeyond the scope of this renewal. Another commenter supported renewing \nthis collection because daily collateral calculations, customer-level \nrecords, and depository acknowledgments are essential to safeguarding \ncustomer assets and to performing orderly default management.\\3\\ The \ncommenter urged the Commission to provide standardized, non-identifying \npublic summaries of collateral sufficiency and compliance issues, \nstrengthen disclosure and reporting practices, and ensure burden \nestimates are transparent and validated. The Commission acknowledges \nthe commenter's recommendation for additional public disclosures. The \nCommission notes, however, that it publishes extensive information \nregarding firms' financial condition and the amount of customer funds \nheld in segregation. In determining the scope of publicly available \ninformation, the Commission has balanced the benefits of disclosure \nwith the potential risk that the publication may undermine market \nintegrity and/or compromise customer confidentiality. Based on these \nconsiderations, the Commission has determined not to further expand the \ncontent of the publicly available information at this time.\n---------------------------------------------------------------------------\n\n    \\1\\ Comments are available for public review at https://www.regulations.gov.\n    \\2\\ Comment Letter from Mak Conan, CFTC-2026-1684-0003, \navailable at: https://www.regulations.gov/comment/CFTC-2026-1684-0003.\n    \\3\\ Comment Letter from Michelle Maher, CFTC-2026-1684-0004, \navailable at: https://www.regulations.gov/comment/CFTC-2026-1684-0004.\n---------------------------------------------------------------------------\n\n    Burden Statement: The Commission is revising its estimate of the \nburden for this collection for 95 respondents (71 FCMs and 24 DCOs). \nThe respondent burden for this collection is estimated to be as \nfollows:\n    Estimated Number of Respondents: 95.\n    Estimated Average Burden Hours per Respondent: 314.\n    Estimated Total Annual Burden Hours: 29,830.\n    Frequency of Collection: Section 22.2(g)--Daily. Section 22.5(a)--\nOnce. Section 22.11--Daily. Section 22.12--Daily. Section 22.16--Once. \nSection 22.17--On occasion.\n    There are no capital costs or operating and maintenance costs \nassociated with this collection.\n\n(Authority: 44 U.S.C. 3501 et seq.)\n\n    Dated: October 19, 2026.\nRobert Sidman,\nDeputy Secretary of the Commission.\n[FR Doc. 2026-21492 Filed 10-20-26; 8:45 am]\nBILLING CODE 6351-01-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23481",
+   "publication_date": "2026-11-18",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Information Collection Being Submitted for Review and Approval to Office of Management and Budget",
+   "abstract": "As part of its continuing effort to reduce paperwork burdens, as required by the Paperwork Reduction Act (PRA) of 1995, the Federal Communications Commission (FCC or the Commission) invites the general public and other Federal Agencies to take this opportunity to comment on the following information collection. Pursuant to the Small Business Paperwork Relief Act of 2002, the FCC seeks specific comment on how it can further reduce the information collection burden for small business concerns with fewer than 25 employees.",
+   "action": "Notice; request for comments.",
+   "dates": "Written comments and recommendations for the proposed information collection should be submitted on or before December 18, 2026.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL COMMUNICATIONS COMMISSION",
+     "name": "Federal Communications Commission",
+     "id": 161,
+     "url": "https://www.federalregister.gov/agencies/federal-communications-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/161",
+     "parent_id": null,
+     "slug": "federal-communications-commission"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "OMB 3060-1280",
+    "FR ID 378381"
+   ],
+   "dockets": [],
+   "comments_close_on": "2026-12-18",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 74166",
+   "volume": 91,
+   "start_page": 74166,
+   "end_page": 74167,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23481/information-collection-being-submitted-for-review-and-approval-to-office-of-management-and-budget",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-18/pdf/2026-23481.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/18/2026-23481.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/18/2026-23481.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/18/2026-23481.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23481?publication_date=2026-11-18",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23481.pdf?1794923121",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Federal Communications Commission"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 221 (Wednesday, November 18, 2026)]\n[Notices]\n[Pages 74166-74167]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23481]\n\n\n-----------------------------------------------------------------------\n\nFEDERAL COMMUNICATIONS COMMISSION\n\n[OMB 3060-1280; FR ID 378381]\n\n\nInformation Collection Being Submitted for Review and Approval to \nOffice of Management and Budget\n\nAGENCY: Federal Communications Commission.\n\nACTION: Notice; request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: As part of its continuing effort to reduce paperwork burdens, \nas required by the Paperwork Reduction Act (PRA) of 1995, the Federal \nCommunications Commission (FCC or the Commission) invites the general \npublic and other Federal Agencies to take this opportunity to comment \non the following information collection. Pursuant to the Small Business \nPaperwork Relief Act of 2002, the FCC seeks specific comment on how it \ncan further reduce the information collection burden for small business \nconcerns with fewer than 25 employees.\n\nDATES: Written comments and recommendations for the proposed \ninformation collection should be submitted on or before December 18, \n2026.\n\nADDRESSES: Comments should be sent to www.reginfo.gov/public/do/PRAMain. Find this particular information collection by selecting \n``Currently under 30-day Review--Open for Public Comments'' or by using \nthe search function. Your comment must be submitted into \nwww.reginfo.gov per the above instructions for it to be considered. In \naddition to submitting in www.reginfo.gov also send a copy of your \ncomment on the proposed information collection to Nicole Ongele, FCC, \nvia email to [email protected] and to [email protected]. Include in the \ncomments the OMB control number as shown in the SUPPLEMENTARY \nINFORMATION below.\n\nFOR FURTHER INFORMATION CONTACT: For additional information or copies \nof the information collection, contact Nicole Ongele at (202) 418-2991. \nTo view a copy of this information collection request (ICR) submitted \nto OMB: (1) go to the web page http://www.reginfo.gov/public/do/PRAMain, (2) look for the section of the web page called ``Currently \nUnder Review,'' (3) click on the downward-pointing arrow in the \n``Select Agency'' box below the ``Currently Under Review'' heading, (4) \nselect ``Federal Communications Commission'' from the list of agencies \npresented in the ``Select Agency'' box, (5) click the ``Submit'' button \nto the right of the ``Select Agency'' box, (6) when the list of FCC \nICRs currently under review appears, look for the Title of this ICR and \nthen click on the ICR Reference Number. A copy of the FCC submission to \nOMB will be displayed.\n\nSUPPLEMENTARY INFORMATION: The Commission may not conduct or sponsor a \ncollection of information unless it displays a currently valid Office \nof Management and Budget (OMB) control number. No person shall be \nsubject to any penalty for failing to comply with a collection of \ninformation subject to the PRA that does not display a valid OMB \ncontrol number.\n    As part of its continuing effort to reduce paperwork burdens, as \nrequired by the Paperwork Reduction Act (PRA) of 1995 (44 U.S.C. 3501-\n3520), the FCC invited the general public and other Federal Agencies to \ntake this opportunity to comment on the following information \ncollection. Comments are requested concerning: (a) Whether the proposed \ncollection of information is necessary for the proper performance of \nthe functions of the Commission, including whether the information \nshall have practical utility; (b) the accuracy of the Commission's \nburden estimates; (c) ways to enhance the quality, utility, and clarity \nof the information collected; and (d) ways to minimize the burden of \nthe collection of information on the respondents, including the use of \nautomated collection techniques or other forms of information \ntechnology. Pursuant to the Small Business Paperwork Relief Act of \n2002, Public Law 107-198, see 44 U.S.C. 3506(c)(4), the FCC seeks \nspecific comment on how it might ``further reduce the information \ncollection burden for small business concerns with fewer than 25 \nemployees.''\n    OMB Control Number: 3060-1280.\n    Title: E911 Compliance for Fixed Telephony and Multi-line Telephone \nSystems.\n    Form Number: N/A.\n    Type of Review: Extension of a currently approved collection.\n    Respondents: Business or other for-profit entities, Not-for-profit \ninstitutions, and State, local, and tribal governments.\n    Number of Respondents and Responses: 1,423,960 respondents; \n47,526,905 responses.\n    Estimated Time per Response: 0.016 hours (one minute).\n    Frequency of Response: One-time, on occasion, third party \ndisclosure requirement, and recordkeeping requirement.\n    Obligation to Respond: Mandatory. Statutory authority for this \ninformation collection is contained in 47 U.S.C. 151-154, 152(a), \n155(c), 157, 160, 201, 202, 208, 210, 214, 218, 219, 222, 225, 251(e), \n255, 301, 302, 303, 307, 308, 309, 310, 316, 319, 332, 403, 405, 605, \n610, 615, 615 note, 615a, 615b, 615c, 615a-1, 616, 620, 621, 623, 623 \nnote, 721, and 1471.\n    Total Annual Burden: 792,576 hours.\n    Total Annual Cost: $2,057,691.\n    Needs and Uses: The Commission is obligated by statute to promote \n``safety of life and property'' and to ``encourage and facilitate the \nprompt deployment throughout the United States of a seamless, \nubiquitous, and reliable end-to-end infrastructure'' for public safety. \nCongress has established 911 as the national emergency number to enable \nall citizens to reach emergency services directly and efficiently, \nirrespective of whether a citizen uses wireline or wireless technology \nwhen calling for help by dialing 911.\n    Efforts by federal, state, and local government, along with the \nsignificant efforts of wireline and wireless service providers, have \nresulted in the nearly ubiquitous deployment of this life-saving \nservice.\n    Section 506 of RAY BAUM'S Act requires the Commission to ``consider \nadopting rules to ensure that the dispatchable location is conveyed \nwith a 9-1-1 call, regardless of the technological platform used and \nincluding with calls from multi-line telephone system.'' RAY BAUM'S Act \nalso states that, ``[i]n conducting the proceeding . . . the Commission \nmay consider information and conclusions from other Commission \nproceedings regarding the accuracy of the dispatchable location for a \n9-1-1 call . . . .'' RAY BAUM'S Act defines a ``9-1-1 call'' as a voice \ncall that is placed, or a message that is sent by other means of \ncommunication, to a Public Safety Answering Point (PSAP) for the \npurpose of requesting emergency services.\n    As part of implementing Section 506 of RAY BAUM'S Act, on August 1, \n2019, the Commission adopted a Report and Order (2019 Order) that set \nforth rules requiring Fixed Telephony providers and MLTS providers to \nensure that dispatchable location is conveyed with 911 calls.\n    The Commission's 2019 Order adopted Sec. Sec.  9.8(a) and \n9.16(b)(3)(i), (ii), and (iii) to facilitate the provision of automated \ndispatchable location. For Fixed Telephony and in fixed Multi-line\n\n[[Page 74167]]\n\nTelephone Systems (MLTS) environments, providers must provide automated \ndispatchable location with 911 calls. For on-premises, non-fixed \ndevices associated with an MLTS, the MLTS operator or manager must \nprovide automated dispatchable location to the appropriate PSAP when \ntechnically feasible; otherwise they must provide either dispatchable \nlocation based on end-user manual update, or alternative location \ninformation. For off-premises MLTS calls to 911, the MLTS operator or \nmanager must provide automatic dispatchable location if it is \ntechnically feasible to do so. If this is not technically feasible, the \nMLTS operator or manager must provide either dispatchable location \nbased on end user manual update or enhanced location information. \nEnhanced location information may be coordinate-based and shall consist \nof the best available location that can be obtained from any available \ntechnology or combination of technologies at reasonable cost. The \nrequirements adopted in the 2019 Order account for variance in the \nfeasibility of providing dispatchable location for non-fixed MLTS 911 \ncalls and the means available to provide it.\n    The information collection requirements associated with these rules \nwill ensure that Fixed Telephony and MLTS providers have the means to \nprovide 91l callers' locations to PSAPs, thus reducing response times \nfor emergency services.\n\nFederal Communications Commission.\nMarlene Dortch,\nSecretary, Office of the Secretary.\n[FR Doc. 2026-23481 Filed 11-17-26; 8:45 am]\nBILLING CODE 6712-01-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23986",
+   "publication_date": "2026-11-25",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: Supplemental Nutrition Assistance Program (SNAP) Forms: Applications, Periodic Reporting, and Notices",
+   "abstract": "In accordance with the Paperwork Reduction Act of 1995, this notice invites the general public and other public agencies to comment on this proposed information collection. This collection is a revision of the currently approved collection for the applications, periodic reporting, and notices burden calculations for the Supplemental Nutrition Assistance Program (SNAP).",
+   "action": "Notice.",
+   "dates": "Written comments must be received on or before January 25, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF AGRICULTURE",
+     "name": "Agriculture Department",
+     "id": 12,
+     "url": "https://www.federalregister.gov/agencies/agriculture-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+     "parent_id": null,
+     "slug": "agriculture-department"
+    },
+    {
+     "raw_name": "Food and Nutrition Administration",
+     "name": "Food and Nutrition Administration",
+     "id": 625,
+     "url": "https://www.federalregister.gov/agencies/food-and-nutrition-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/625",
+     "parent_id": 12,
+     "slug": "food-and-nutrition-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "FNA",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-11-25",
+       "updated_at": "2026-11-28T00:56:34.378-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/FNA-2026-0793-0001",
+       "allow_late_comments": false,
+       "id": "FNA-2026-0793-0001",
+       "comment_end_date": "2027-01-26",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "FNA-2026-0793",
+     "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Supplemental Nutrition Assistance Program Forms: Applications, Periodic Reporting, and Notices"
+    }
+   ],
+   "comments_close_on": "2027-01-25",
+   "comment_url": "http://www.regulations.gov/commenton/FNA-2026-0793-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/FNA-2026-0793-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 76218",
+   "volume": 91,
+   "start_page": 76218,
+   "end_page": 76227,
+   "page_length": 10,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Supplemental Nutrition Assistance Program Forms: Applications, Periodic Reporting, and Notices",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/25/2026-23986/agency-information-collection-activities-supplemental-nutrition-assistance-program-snap-forms",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-25/pdf/2026-23986.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/25/2026-23986.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/25/2026-23986.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/25/2026-23986.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23986?publication_date=2026-11-25",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23986.pdf?1795527913",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Agriculture Department",
+    "Food and Nutrition Administration"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 226 (Wednesday, November 25, 2026)]\n[Notices]\n[Pages 76218-76227]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23986]\n\n\n\u0000========================================================================\n\u0000Notices\n\u0000                                                Federal Register\n\u0000________________________________________________________________________\n\u0000\n\u0000This section of the FEDERAL REGISTER contains documents other than rules \n\u0000or proposed rules that are applicable to the public. Notices of hearings \n\u0000and investigations, committee meetings, agency decisions and rulings, \n\u0000delegations of authority, filing of petitions and applications and agency \n\u0000statements of organization and functions are examples of documents \n\u0000appearing in this section.\n\u0000\n\u0000========================================================================\n\u0000\n\n\u0000\u0000Federal Register / Vol. 91, No. 226 / Wednesday, November 25, 2026 / \nNotices\u0000\u0000\n\n[[Page 76218]]\n\n\n\nDEPARTMENT OF AGRICULTURE\n\nFood and Nutrition Administration\n\n\nAgency Information Collection Activities: Supplemental Nutrition \nAssistance Program (SNAP) Forms: Applications, Periodic Reporting, and \nNotices\n\nAGENCY: Food and Nutrition Administration (FNA), USDA.\n\nACTION: Notice.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In accordance with the Paperwork Reduction Act of 1995, this \nnotice invites the general public and other public agencies to comment \non this proposed information collection. This collection is a revision \nof the currently approved collection for the applications, periodic \nreporting, and notices burden calculations for the Supplemental \nNutrition Assistance Program (SNAP).\n\nDATES: Written comments must be received on or before January 25, 2027.\n\nADDRESSES: Comments may be sent to: Kari Hardgrove, Certification \nPolicy Branch, Program Development Division, Food and Nutrition \nAdministration, U.S. Department of Agriculture (USDA), 201 14th St. SW, \nWashington, DC 20227. Comments may also be submitted via email to \n[email protected]. Comments will also be accepted through the \nFederal eRulemaking Portal. Go to http://www.regulations.gov, and \nfollow the online instructions for submitting comments electronically. \nAll responses to this notice will be summarized and included in the \nrequest for Office of Management and Budget approval. All comments will \nbe a matter of public record.\n\nFOR FURTHER INFORMATION CONTACT: Requests for additional information or \ncopies of this information collection should be directed to Kari \nHardgrove via email at [email protected] or by phone at 703-305-\n2022.\n\nSUPPLEMENTARY INFORMATION: Comments are invited on: (a) Whether the \nproposed collection of information is necessary for the proper \nperformance of the functions of the agency, including whether the \ninformation shall have practical utility; (b) the accuracy of the \nagency's estimate of the burden of the proposed collection of \ninformation, including the validity of the methodology and assumptions \nthat were used; (c) ways to enhance the quality, utility, and clarity \nof the information to be collected; and (d) ways to minimize the burden \nof the collection of information on those who are to respond, including \nuse of appropriate automated, electronic, mechanical, or other \ntechnological collection techniques or other forms of information \ntechnology.\n    Title: Supplemental Nutrition Assistance Program Forms: \nApplications, Periodic Reporting, and Notices.\n    Form Number: N/A.\n    OMB Control Number: 0584-0064.\n    Expiration Date: 6/30/2027.\n    Type of Request: Revision of a currently approved collection.\n    Abstract: The information collection addresses the burden estimates \nassociated with applications, which are designed at the State level; \nclient reporting; and notices sent to SNAP participants or applicants \n(Individuals/Households). Following Federal requirements, State \nagencies are responsible for determining the eligibility of SNAP \nhouseholds and issuing benefits to those households entitled to \nbenefits under the Food and Nutrition Act of 2008 (the Act). State \nagencies obtain demographics such as names, social security numbers, \nand dates of birth of all household members; addresses; and individual \nor household income information from households through the initial \napplication and recertification processes as well as through various \nreports to determine program eligibility and benefit levels. SNAP \nnotices sent to individuals or households addresses are the primary \nmethod State agencies communicate with SNAP applicants and current \nparticipants. This information must be collected from households to \nensure that they are eligible for the program and that they receive the \ncorrect amount of SNAP benefits.\n    State agencies are limited in the use or disclosure of information \nobtained from SNAP application forms or contained in case files of \nparticipating SNAP households to certain persons, specifically those \ndirectly connected with: the administration of SNAP; the administration \nof other Federal or Federally assisted means-tested programs; the \nverification of immigration status of aliens; the Office of the \nComptroller General of the U.S. for audit and examination authorized by \nany other provisions of law; local, State, or Federal law enforcement \nfor the purpose of investigating an alleged violation of the Act or \nSNAP regulations; local, State, or Federal law enforcement for the \npurpose of investigating if a household member is a fleeing felon or a \nparole violator; and agencies of the Federal Government for the \npurposes of collecting the amount of an over issuance from Federal pay.\n    Additionally, State agencies must provide USDA with certain records \nthrough the system of records USDA/FNS-15, ``National Supplemental \nNutrition Assistance Program (SNAP) Information Database.'' This system \nincludes information on individuals who have received, are currently \nreceiving, or are applying to receive SNAP benefits, including SNAP \nparticipant name; Social Security Number (SSN); date of birth; \nresidential address; case record identifier number or other identifiers \nor data elements used to identify SNAP participants. This system will \nalso include information used to issue SNAP benefits and make them \navailable to participants, including Electronic Benefit Transfer (EBT) \ncard number; issuance amounts; and benefit available dates for each \nparticipating household. These data elements are developed and held as \nrecords by either SNAP State agencies or by EBT processers for the \ncertification and issuance processes. USDA and FNA use the SNAP data in \nthis system to ensure the integrity of Government programs, including \nby verifying SNAP recipient eligibility against federally maintained \ndatabases, identifying and eliminating duplicate enrollments, and \nperforming additional eligibility and program integrity checks.\n    The Federal procedures for implementing the application and \ncertification procedures, as well as third-party disclosure requests, \nin the Act are in Parts 271, 272, and 273 of Title 7 of the Code of \nFederal\n\n[[Page 76219]]\n\nRegulations (CFR). Part 271 contains general information and \ndefinitions, Part 272 contains requirements for participating State \nagencies, and Part 273 contains procedures for the certification of \neligible households. Part 274 of Title 7 of the CFR also contains \nrequirements for benefit issuance, which relates to the SNAP data \nsubmission requirements.\n    In the process of renewing this information collection, FNA \nmodified the burden of some of its reporting and recordkeeping \nrequirements to reflect current SNAP caseload levels and more recent \ndata sources, where possible. FNA is also removing all line items \nrelated to work requirements from this information collection and \nmoving them to OMB Control Number 0584-0479, ``Supplemental Nutrition \nAssistance Program: Work Requirements and Screening'' (Expiration Date: \n7/31/2028). FNA detailed this change in the December 17, 2024, final \nrule, ``Supplemental Nutrition Assistance Program: Program Purpose and \nWork Requirement Provisions of the Fiscal Responsibility Act of 2023'' \n(RIN 0584-AF01).\n    In total, these adjustments and changes represent a decrease of \n74,172,143.62 total annual responses and 9,969,342 total annual burden \nhours for 53 State agencies, 2,724 Local agencies, and 22,438,348 \nIndividuals/Households compared to the last to the burden in the \ncurrently approved information collection.\n\nReporting Burden for State Agencies\n\n    Estimated Total Number of Respondents: 53.\n    Estimated Frequency of Responses per Respondents: 7,917,558.71.\n    Estimated Total Annual Responses: 419,630,611.60.\n    Estimated Time per response: 0.13.\n    Estimated Total Annual Reporting Burden: 55,984,998.82.\n\nReporting Burden for Individual/Households\n\n    Estimated Total Number of Respondents: 22,438,348.\n    Estimated Frequency of Responses per Respondents: 18.12.\n    Estimated Total Annual Responses: 406,549,580.60.\n    Estimated Time per response: 0.18.\n    Estimated Total Annual Reporting Burden: 72,223,905.77.\n\nReporting Burden for Businesses\n\n    Estimated Total Number of Respondents: 2.\n    Estimated Frequency of Responses per Respondents: 730.\n    Estimated Total Annual Responses: 1,460.00.\n    Estimated Time per response: 0.51.\n    Estimated Total Annual Reporting Burden: 742.19.\n\nRecordkeeping Burden for Local Agencies\n\n    Estimated Total Number of Recordkeepers: 2,724.\n    Estimated Frequency of Responses per Recordkeeper: 59,558.10.\n    Estimated Total Annual Responses: 162,236,273.00.\n    Estimated Time per Record: 0.03.\n    Estimated Total Annual Recordkeeping Burden: 4,641,101.56.\n\nThird Party Disclosure for State Agencies\n\n    Estimated Total Number of Respondents: 53.\n    Estimated Frequency of Responses per Respondents: 36.00.\n    Estimated Total Annual Responses: 1,908.00.\n    Estimated Time per response: 0.50.\n    Estimated Total Annual Reporting Burden: 954.00.\n\nTotal Burden Estimate\n\n    Estimated Overall Total Number of Respondents: 22,441,127.\n    Estimated Overall Frequency of Responses per Respondents: 44.05.\n    Estimated Overall Total Annual Responses: 988,419,833.19.\n    Estimated Overall Time per Response: 0.13.\n    Estimated Overall Total Annual Reporting, Recordkeeping, and Third-\nParty Disclosure Burden: 132,851,702.34.\n\n[[Page 76220]]\n\n\n\n                                                      FNA SNAP Forms ICR Reporting Burden Estimate\n                                                               [OMB Control No. 0584-0064]\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                                                                    Estimated average\n        Regulatory section             Burden activity         Number of        Responses per       Total annual        hours per       Estimated total\n                                                              respondents         respondent         responses           response            hours\nC                                   D....................                  E                  F                  G                  H          I = G x H\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                  Affected Public: State, Local, or Tribal Governments\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                 State Agency Reporting\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                       Application\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2.............................  New application......                 53         396,923.60         21,036,951             0.3173       6,675,024.55\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                        Interview\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2(e)(1).......................  Interview: Initial                    53         299,565.00         15,876,945             0.6346      10,075,509.30\n                                     Interview\n                                     (Telephone).\n273.2(e)(1).......................  Interview: Initial                    53          97,358.60          5,160,006             0.6346       3,274,539.81\n                                     Interview (In\n                                     Person).\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                      Verification\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2(f)(1) & (2).................  Verification: Income.                 53         396,923.60         21,036,951             0.0835       1,756,585.41\n273.2(f)(1) & (2).................  Verification:                         53         396,923.60         21,036,951             0.0835       1,756,585.41\n                                     Identity.\n273.2(f)(1) & (2).................  Verification: Alien                   53         396,923.60         21,036,951             0.0835       1,756,585.41\n                                     Eligibility.\n273.2(f)(1) & (2).................  Verification: Social                  53         396,923.60         21,036,951             0.0835       1,756,585.41\n                                     Security Number.\n273.2(f)(1) & (2).................  Verification: Medical                 53          24,131.81          1,278,986             0.0835         106,795.32\n                                     expenses (if claimed\n                                     and to receive\n                                     income deduction).\n273.2(f)(1) & (2).................  Verification:                         53         396,923.60         21,036,951             0.0835       1,756,585.41\n                                     Residency.\n273.2(f)(1) & (2).................  Verification: Utility                 53         288,734.97         15,302,953             0.0835       1,277,796.60\n                                     expenses (if the\n                                     State agency does\n                                     not utilize a\n                                     standard utility\n                                     allowance and the\n                                     applicant wishes to\n                                     claim expenses or\n                                     the State chooses to\n                                     optionally verify).\n273.2(f)(1) & (2).................  Verification: Hours                    0               0.00                  0             0.0000               0.00\n                                     worked (Time Limited\n                                     Participants).\n273.2(f)(1) & (2).................  Verification: Legal                   53           5,080.38            269,260             0.0835          22,483.22\n                                     obligation to pay\n                                     child support and\n                                     actual child support\n                                     payments.\n273.2(f)(1) & (2).................  Verification:                         53          71,972.06          3,814,519             0.0835         318,512.35\n                                     Disability.\n273.2(f)(1) & (2).................  Verification:                         53         396,923.60         21,036,951             0.0835       1,756,585.41\n                                     Household\n                                     composition.\n273.2(f)(1) & (2).................  Verification:                         53          15,818.02            838,355             0.1002          84,003.17\n                                     Questionable\n                                     Information.\n\n[[Page 76221]]\n\n \n273.2(f)(1) & (2).................  Verification: Newly                   53           5,325.30            282,241             0.0835          23,567.12\n                                     certified households\n                                     w/dependent care.\n273.2(f)(1) & (2).................  Verification:                         53           8,890.67            471,205             0.0501          23,607.39\n                                     Existing households\n                                     w/dependent care.\n273.5(b)(5).......................  Verification: Student                 53          15,230.04            807,192             0.1002          80,880.64\n                                     Work Hours.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                               Recertification Application\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.14(b).........................  Recertification                       53         265,746.89         14,084,585               0.25       3,521,146.25\n                                     application.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                Recertification Interview\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.14(b)(3)......................  Interview:                            53         265,746.89         14,084,585               0.50       7,042,292.50\n                                     Recertification.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                              Recertification Verification\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2(f)(8)(i)....................  Recertification                       53         132,873.45          7,042,293             0.1002         705,637.76\n                                     Verification: Income\n                                     (if source changed\n                                     or amount changed by\n                                     more than $50).\n273.2(f)(8)(i)....................  Recertification                       53           2,657.47            140,846             0.1002          14,112.77\n                                     Verification: Social\n                                     Security Number (if\n                                     Social Security\n                                     number is new).\n273.2(f)(8)(i)....................  Recertification                       53           5,314.94            281,692             0.1002          28,225.54\n                                     Verification:\n                                     Medical expenses\n                                     (unreported and\n                                     reoccurring expenses\n                                     that have changed by\n                                     more than $25).\n273.2(f)(8)(i)....................  Recertification                       53           2,037.36            107,980             0.1002          10,819.60\n                                     Verification: Legal\n                                     obligation to pay\n                                     child support (if\n                                     there were changes\n                                     in obligation to\n                                     pay).\n273.2(f)(8)(i)....................  Recertification                       53         115,789.70          6,136,854             0.1002         614,912.77\n                                     Verification:\n                                     Utility expenses (if\n                                     has changed by more\n                                     than $25).\n273.2(f)(8)(i)....................  Recertification                        0               0.00                  0             0.0000               0.00\n                                     Verification: Hours\n                                     worked (Time Limited\n                                     Participants).\n273.2(f)(8)(i)....................  Recertification                       53         179,109.19          9,492,787             0.1002         951,177.28\n                                     Verification: Other\n                                     information which\n                                     has changed may be\n                                     verified.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                         Reports\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.21............................  Monthly Reports......                  1       3,455,507.00          3,455,507             0.1169         403,948.77\n273.12(a)(4)......................  Quarterly Reports....                  1           1,347.00              1,347             0.1336             179.96\n273.12(a)(5)......................  Simplified or                         52         263,111.21         13,681,783             0.1837       2,513,343.49\n                                     Periodic Reports.\n273.12(a)(1)......................  Change Reports.......                 20         424,084.80          8,481,696             0.1837       1,558,087.56\n\n[[Page 76222]]\n\n \n273.24(b)(7)......................  Report of Time                         0               0.00                  0             0.0000               0.00\n                                     Limited Participants\n                                     Change in Work Hours\n                                     Below 20 Hours per\n                                     Week.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                         Notices\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.10(g)(1)(i) & (ii) & (iii)....  Notice of                             53         783,246.72         41,512,076             0.0501       2,079,755.01\n                                     Eligibility, Denial,\n                                     or Pending Status.\n273.12(a)(4)(iii) &                 Notice of Missing or                  53           1,149.51             60,924             0.0501           3,052.29\n 273.12(a)(5)(iii)(D).               Incomplete Report.\n273.12(c)(4)(i)...................  Failure to Report                     53          28,050.05          1,486,653             0.0334          49,654.20\n                                     Shelter Cost Change\n                                     due to move notices.\n273.2(h)(1)(i)(D) &                 Notice of Missed                      53          44,500.98          2,358,552             0.0501         118,163.46\n 273.14(b)(3)(iii).                  Interviews.\n273.14(b)(1)......................  Notice of Expiration.                 53         416,612.55         22,080,465             0.0501       1,106,231.30\n273.14(b)(5)......................  Provide list of                        0               0.00                  0             0.0000               0.00\n                                     available Employment\n                                     and Training (E&T)\n                                     services.\n273.13(a).........................  Notice of Adverse                     53          31,217.96          1,654,552             0.0501          82,893.06\n                                     Action.\n273.13(a).........................  Combined Notice of                    53           8,022.72            425,204             0.0501          21,302.72\n                                     Match Results and\n                                     Notice of Adverse\n                                     Action.\n273.12(a)(4)(v) & 273.13(b).......  Adequate Notice......                 53           6,897.09            365,546             0.0501          18,313.85\n273.12(c)(3)(i)...................  Request for Contact..                 53          10,301.92            546,002             0.0501          27,354.70\n273.11(o)(2)......................  Notice of option to                   53           6,626.70            351,215             0.0501          17,595.87\n                                     disqualify custodial\n                                     parent for failure\n                                     to cooperate.\n273.12(c)(3)(iii),                  Notice of Match                       53          18,324.64            971,206             0.0501          48,657.42\n 272.18(c)(3)(iii).                  Results.\n273.7(c)(1).......................  Notice of Subject to                   0               0.00                  0             0.0000               0.00\n                                     Work Requirements.\n273.7(c)(1)(ii) & (iii) and         Inform Time Limited                    0               0.00                  0             0.0000               0.00\n 273.24(b)(8).                       Participants of the\n                                     time limit\n                                     requirement.\n273.7(c)(2).......................  Referral to E&T and                    0               0.00                  0             0.0000               0.00\n                                     Notice of\n                                     Requirements.\n273.7(c)(18)(i)...................  Inform E&T                             0               0.00                  0             0.0000               0.00\n                                     Participants of\n                                     Provider\n                                     Determination.\n273.2(c)(5).......................  Notice of Required                    53         662,670.49         35,121,536             0.0501       1,759,588.95\n                                     Verification.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                          Other\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.14(b)(5)......................  Review and modify                      0               0.00                  0             0.0000               0.00\n                                     list of available\n                                     Employment and\n                                     Training (E&T)\n                                     Services.\n\n[[Page 76223]]\n\n \n273.11(n)(3) & (4)................  Fleeing felon and                     53          13,253.42            702,431             0.0501          35,191.79\n                                     probation or parole\n                                     violators\n                                     determination.\n273.12(e)(3)......................  Mass change in                        53               1.00                 53                 62           3,286.00\n                                     Federal benefits\n                                     procedures.\n273.12(b)(4)......................  Providing households                  53         822,702.49         43,603,232             0.0167         728,173.97\n                                     with a Change Report\n                                     Form.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                      Data Sharing\n--------------------------------------------------------------------------------------------------------------------------------------------------------\nN/A...............................  Update data file of                   53             365.00             19,345             1.0000          19,345.00\n                                     SSN and DOB.\nN/A...............................  Transmit data file of                 53             365.00             19,345             0.0167             323.06\n                                     SSN and DOB to USDA.\n                                                          ----------------------------------------------------------------------------------------------\n    State Agency Reporting          .....................                 53       7,917,558.71        419,630,612             0.1334      55,984,998.82\n     Subtotal.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                 State Agency Public Disclosure/Third Party Notification\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n272.1(c)(1).......................  State Agency                          53              36.00              1,908             0.5000             954.00\n                                     disclosures to third-\n                                     parties.\n                                                          ----------------------------------------------------------------------------------------------\n    State Agency Disclosures to     .....................                 53              36.00              1,908             0.5000             954.00\n     Third-Parties Subtotal.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                               Local Agency Recordkeeping\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n272.1(f)..........................  Case Files...........              2,724          42,464.76        115,674,000             0.0334       3,863,511.60\n272.4(e)..........................  Monitoring Duplicate               2,724          17,093.35         46,562,273             0.0167         777,589.96\n                                     Participation.\n                                                          ----------------------------------------------------------------------------------------------\n    Local Agency Recordkeeping      .....................              2,724          59,558.10     162,236,273.00             0.0286       4,641,101.56\n     Subtotal.\n                                                          ----------------------------------------------------------------------------------------------\n    State, Local, and Tribal        .....................              2,777         209,531.43     581,868,792.60               0.10      60,627,054.38\n     Government Reporting, Third-\n     Party Disclosure, and\n     Recordkeeping Subtotal.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                         Affected Public: Individuals/Household\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                             Individuals/Household Reporting\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                       Application\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2.............................  New application......         21,036,951               1.00         21,036,951             0.3173       6,675,024.55\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                        Interview\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2(e)(1).......................  Initial interview....         21,036,951               1.00         21,036,951             0.6346      13,350,049.10\n273.2(e)(1).......................  Initial interview              5,160,006               1.00          5,160,006                  2      10,320,012.00\n                                     travel.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                      Verification\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2(f)(1) & (2).................  Verification: Income.         21,036,951               1.00         21,036,951             0.0668       1,405,268.33\n273.2(f)(1) & (2).................  Verification:                 21,036,951               1.00         21,036,951             0.0668       1,405,268.33\n                                     Identity.\n273.2(f)(1) & (2).................  Verification: Alien           21,036,951               1.00         21,036,951             0.0668       1,405,268.33\n                                     Eligibility.\n273.2(f)(1) & (2).................  Verification: Social          21,036,951               1.00         21,036,951             0.0668       1,405,268.33\n                                     Security Number.\n\n[[Page 76224]]\n\n \n273.2(f)(1) & (2).................  Verification: Medical          1,278,986               1.00          1,278,986             0.0668          85,436.25\n                                     expenses (if claimed\n                                     and to receive\n                                     income deduction).\n273.2(f)(1) & (2).................  Verification:                 21,036,951               1.00         21,036,951             0.0668       1,405,268.33\n                                     Residency.\n273.2(f)(1) & (2).................  Verification: Utility         15,302,953               1.00         15,302,953             0.0668       1,022,237.28\n                                     expenses (if the\n                                     State agency does\n                                     not utilize a\n                                     standard utility\n                                     allowance and the\n                                     applicant wishes to\n                                     claim expenses).\n273.2(f)(1) & (2).................  Verification: Hours                    0               0.00                  0             0.0000               0.00\n                                     worked (Time Limited\n                                     Participants).\n273.2(f)(1) & (2).................  Verification: Legal              269,260               1.00            269,260             0.0668          17,986.58\n                                     obligation to pay\n                                     child support and\n                                     actual child support\n                                     payments.\n273.2(f)(1) & (2).................  Verification:                  3,814,519               1.00          3,814,519             0.0668         254,809.88\n                                     Disability.\n273.2(f)(1) & (2).................  Verification:                 21,036,951               1.00         21,036,951             0.0668       1,405,268.33\n                                     Household\n                                     composition.\n273.2(f)(1) & (2).................  Verification:                    838,355               1.00            838,355             0.0668          56,002.11\n                                     Questionable\n                                     Information.\n273.2(f)(1) & (2).................  Verification: Student            807,192               1.00            807,192             0.0668          53,920.43\n                                     Work Hours.\n273.9(d)(4) and 273.10(e)(1)(i)(E)  Verification: Newly              282,241               1.00            282,241             0.0835          23,567.12\n                                     certified households\n                                     w/dependent care.\n273.9(d)(4) and 273.10(e)(1)(i)(E)  Verification:                    471,205               1.00            471,205             0.0334          15,738.26\n                                     Existing households\n                                     w/dependent care.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                               Recertification Application\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.14............................  Recertification               14,084,585               1.00         14,084,585               0.25       3,521,146.25\n                                     application.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                Recertification Interview\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.14(b)(3)......................  Recertification               14,084,585               1.00         14,084,585               0.50       7,042,292.50\n                                     interview.\n273.14(b)(3)......................  Recertification                2,816,917               1.00          2,816,917               2.00       5,633,834.00\n                                     travel time.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n\n[[Page 76225]]\n\n \n                                                              Recertification Verification\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.2(f)(8)(i)....................  Recertification                7,042,293               1.00          7,042,293             0.1002         705,637.76\n                                     Verification: Income\n                                     (if source changed\n                                     or amount changed by\n                                     more than $50).\n273.2(f)(8)(i)....................  Recertification                  140,846               1.00            140,846             0.1002          14,112.77\n                                     Verification: Social\n                                     Security Number (if\n                                     Social Security\n                                     number is new).\n273.2(f)(8)(i)....................  Recertification                  281,692               1.00            281,692             0.1002          28,225.54\n                                     Verification:\n                                     Medical expenses\n                                     (unreported and\n                                     reoccurring expenses\n                                     that have changed by\n                                     more than $25).\n273.2(f)(8)(i)....................  Recertification                  107,980               1.00            107,980             0.1002          10,819.60\n                                     Verification: Legal\n                                     obligation to pay\n                                     child support (if\n                                     there were changes\n                                     in obligation to\n                                     pay).\n273.2(f)(8)(i)....................  Recertification                6,136,854               1.00          6,136,854             0.1002         614,912.77\n                                     Verification:\n                                     Utility expenses (if\n                                     has changed by more\n                                     than $25).\n273.2(f)(8)(i)....................  Recertification                        0               0.00                  0             0.0000               0.00\n                                     Verification: Hours\n                                     worked (Time Limited\n                                     Participants).\n273.2(f)(8)(i)....................  Recertification                9,492,787               1.00          9,492,787             0.1002         951,177.28\n                                     Verification: Other\n                                     information which\n                                     has changed may be\n                                     verified.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                         Reports\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.21............................  Monthly Report.......            314,137              11.00          3,455,507             0.1169         403,948.77\n273.12(a)(4)......................  Quarterly Report.....                449               3.00              1,347             0.1336             179.96\n273.12(a)(5)......................  Simplified or                 13,681,783               1.00         13,681,783              0.167       2,284,857.72\n                                     Periodic Report.\n273.12(a)(1)......................  Change Report........          2,827,232               3.00          8,481,696              0.167       1,416,443.23\n273.24(b)(7)......................  Report of Time                         0               0.00                  0             0.0000               0.00\n                                     Limited Participant\n                                     Change in Work Hours\n                                     Below 20 Hours per\n                                     Week.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                         Notices\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.7(c)(18)(i)...................  Review Information on                  0               0.00                  0             0.0000               0.00\n                                     Provider\n                                     Determination.\n273.7(c)(1)(iii) & 273.24(b)(8)...  Read Time Limited                      0               0.00                  0             0.0000               0.00\n                                     Participant written\n                                     statement of work\n                                     requirements.\n273.10(g)(1)(i) & (ii) & (iii)....  Notice of                     33,209,661               1.00         33,209,661             0.0835       2,773,006.69\n                                     Eligibility, Denial,\n                                     or Pending Status.\n273.12(a)(4)(iii) &                 Notice of Missing or              48,739               1.00             48,739             0.0835           4,069.71\n 273.12(a)(5)(iii)(D).               Incomplete Report.\n\n[[Page 76226]]\n\n \n273.12(c)(4)(i)...................  Failure to Report              1,486,653               1.00          1,486,653             0.0167          24,827.10\n                                     Shelter Cost Change\n                                     due to move notices.\n273.2(h)(1)(i)(D) &                 Notice of Missed               1,886,842               1.00          1,886,842             0.0835         157,551.31\n 273.14(b)(3)(iii).                  Interviews.\n273.14(b)(1)......................  Notice of Expiration.         17,664,372               1.00         17,664,372             0.0835       1,474,975.06\n273.14(b)(5)......................  Read list of                           0               0.00                  0             0.0000               0.00\n                                     available Employment\n                                     and Training (E&T)\n                                     Services.\n273.13(a).........................  Notice of Adverse              1,323,642               1.00          1,323,642             0.0835         110,524.11\n                                     Action.\n273.13(a).........................  Combined Notice of               340,163               1.00            340,163             0.0835          28,403.61\n                                     Match Results and\n                                     Notice of Adverse\n                                     Action.\n273.12(a)(4)(v) & 273.13(b).......  Adequate Notice......            292,437               1.00            292,437             0.0835          24,418.49\n273.12(c)(3)(i)...................  Request for Contact..            436,802               1.00            436,802             0.0835          36,472.97\n273.11(o)(2)......................  Notice of option to              351,215               1.00            351,215             0.0835          29,326.45\n                                     disqualify custodial\n                                     parent for failure\n                                     to cooperate.\n273.12(c)(3)(iii),                  Notice of Match                  776,965               1.00            776,965             0.0835          64,876.58\n 272.18(c)(3)(iii).                  Results.\n273.7(c)(1).......................  Notice of Subject to                   0               0.00                  0             0.0000               0.00\n                                     Work Requirements.\n273.7(c)(2).......................  Referral to E&T and                    0               0.00                  0             0.0000               0.00\n                                     Notice of\n                                     Requirements.\nb)(5).............................  Notice of Required            28,097,229               1.00         28,097,229             0.0835       2,346,118.62\n                                     Verification.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                          Other\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n273.11(n)(3) & (4)................  Fleeing felon and                702,431               1.00            702,431             0.0501          35,191.79\n                                     probation or parole\n                                     violators\n                                     determination.\n273.12(b)(4)......................  Review Change Report          43,603,232               1.00         43,603,232               0.05       2,180,161.60\n                                     Form.\n                                                          ----------------------------------------------------------------------------------------------\n    Individuals/Household           .....................         22,438,348            18.1185        406,549,581             0.1777      72,223,905.77\n     Reporting Subtotal.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                               Affected Public: Businesses\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                  Businesses Reporting\n--------------------------------------------------------------------------------------------------------------------------------------------------------\nN/A...............................  Update Data File.....                  2             365.00                730             1.0000             730.00\nN/A...............................  Transmit Data File to                  2             365.00                730             0.0167              12.19\n                                     USDA.\n                                                          ----------------------------------------------------------------------------------------------\n    Businesses Reporting Subtotal.  .....................                  2             730.00              1,460             0.5084             742.19\n                                                          ----------------------------------------------------------------------------------------------\n        Total Reporting,            .....................         22,441,127              44.05     988,419,833.19             0.1344     132,851,702.34\n         Recordkeeping, and Third-\n         Party Disclosure Burden.\n--------------------------------------------------------------------------------------------------------------------------------------------------------\n\n\n\n[[Page 76227]]\n\nShiela Corley,\nActing Administrator, Food and Nutrition Administration.\n[FR Doc. 2026-23986 Filed 11-24-26; 8:45 am]\nBILLING CODE 3410-30-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22750",
+   "publication_date": "2026-11-09",
+   "type": "Rule",
+   "subtype": null,
+   "title": "Calendar Year 2027 Home Health Prospective Payment System (HH PPS) Rate Update; Requirements for the HH Quality Reporting Program and the Expanded HH Value-Based Purchasing Model; Medicare Provider Enrollment, Durable Medical Equipment (DME), and DME, Prosthetics, Orthotics, and Supplies (DMEPOS) Policies",
+   "abstract": "This final rule sets forth routine updates to the Medicare home health payment rates in accordance with existing statutory and regulatory requirements. In addition, this final rule discusses the behavior adjustments and finalizes a temporary behavior adjustment. It also finalizes the recalibrated case-mix weights and updated functional impairment levels; comorbidity subgroups; and low-utilization payment adjustment (LUPA) thresholds for CY 2027. Additionally, this final rule discusses and responds to comments on the provision of home health palliative care services and includes a summary of comments received on the request for information (RFI) on a home health specific wage index included in the proposed rule. This rule also finalizes changes to the Home Health Quality Reporting Program (HH QRP) and summarizes potential initiatives to improve alignment between the HH QRP and expanded Home Health Value- Based Purchasing (HHVBP) Model. Lastly, the rule clarifies the application of the DMEPOS face-to- face encounter requirements for the replacement of DMEPOS items; makes changes to the provider and supplier enrollment requirements; makes changes to implement a DME benefit expansion for infusion pumps and drugs; and discusses collection of information requirement changes regarding the DMEPOS Competitive Bidding Program (CBP) country of origin.",
+   "action": "Final rule.",
+   "dates": "With the exception of the HH PPS and HH QRP provisions specified in sections II. and III. of this final rule and the regulatory changes at 42 CFR 484.245, these regulations are effective on January 4, 2026. The HH PPS and HH QRP provisions specified in sections II. and III. of this final rule and the regulatory changes at 42 CFR 484.245 are effective January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Centers for Medicare & Medicaid Services",
+     "name": "Centers for Medicare & Medicaid Services",
+     "id": 45,
+     "url": "https://www.federalregister.gov/agencies/centers-for-medicare-medicaid-services",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/45",
+     "parent_id": 221,
+     "slug": "centers-for-medicare-medicaid-services"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "405",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "410",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "414",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "422",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "423",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "424",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "484",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "498",
+     "title": 42
+    }
+   ],
+   "regulation_id_numbers": [
+    "0938-AV80"
+   ],
+   "docket_ids": [
+    "CMS-1844-F"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "CMS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-09",
+       "updated_at": "2026-11-10T09:58:31.945-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/CMS-2026-2311-0431",
+       "allow_late_comments": false,
+       "id": "CMS-2026-2311-0431",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "CMS-2026-2311",
+     "title": "CY 2027 Home Health Prospective Payment System Rate Update and Home Infusion Therapy Services Payment Update (CMS-1844-P)"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-01-04",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 72022",
+   "volume": 91,
+   "start_page": 72022,
+   "end_page": 72173,
+   "page_length": 152,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Administrative practice and procedure",
+    "Biologics",
+    "Diseases",
+    "Drugs",
+    "Emergency medical services",
+    "Health facilities",
+    "Health maintenance organizations (HMO)",
+    "Health professions",
+    "Incorporation by reference",
+    "Laboratories",
+    "Medical devices",
+    "Medicare",
+    "Penalties",
+    "Privacy",
+    "Reporting and recordkeeping requirements",
+    "Rural areas",
+    "X-rays"
+   ],
+   "toc_subject": "Calendar Year 2027 Home Health Prospective Payment System Rate Update",
+   "toc_doc": "Requirements for the HH Quality Reporting Program and the Expanded HH Value-Based Purchasing Model; Medicare Provider Enrollment, Durable Medical Equipment, and DME, Prosthetics, Orthotics, and Supplies Policies",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/09/2026-22750/calendar-year-2027-home-health-prospective-payment-system-hh-pps-rate-update-requirements-for-the-hh",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22750.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/09/2026-22750.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/09/2026-22750.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/09/2026-22750.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22750?publication_date=2026-11-09",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22750.pdf?1793829610",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Centers for Medicare & Medicaid Services"
+   ],
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-22328",
+   "publication_date": "2026-11-02",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Request for Information; Reopening of Comment Period",
+   "abstract": "The Office of Management and Budget (OMB) published in the Federal Register a request for information (RFI) regarding new and unused (idle) domestic, U.S.-based, and near shore production capabilities for Finished Dose Forms, Active Pharmaceutical Ingredients, and Key Starting Materials associated with the Administration for Strategic Preparedness and Response (ASPR) 86 List of essential medicines. The RFI provided for a 30-day response period which closed on October 26, 2026. OMB has determined that reopening the comment period until November 27, 2026, is appropriate. This action will allow interested parties additional time to prepare information and responses.",
+   "action": "Request for information; reopening of response period.",
+   "dates": "The response period for the notice published on September 25, 2026 (91 FR 60983), regarding the RFI on Domestic and Near Shore Manufacturing of Essential Medicines on the ASPR 86 List, is reopened. Responses must be received on or before November 27, 2026.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF MANAGEMENT AND BUDGET",
+     "name": "Management and Budget Office",
+     "id": 280,
+     "url": "https://www.federalregister.gov/agencies/management-and-budget-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/280",
+     "parent_id": null,
+     "slug": "management-and-budget-office"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "OMB",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-02",
+       "updated_at": "2026-11-02T09:02:09.654-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/OMB_FRDOC_0001-0416",
+       "allow_late_comments": false,
+       "id": "OMB_FRDOC_0001-0416",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "OMB_FRDOC_0001",
+     "title": "Recently Posted OMB Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 68988",
+   "volume": 91,
+   "start_page": 68988,
+   "end_page": 68988,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Request for Information",
+   "toc_doc": "Domestic and Near Shore Manufacturing of Essential Medicines on the Administration for Strategic Preparedness and Response 86 List; Reopening of Comment Period",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22328/request-for-information-reopening-of-comment-period",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/pdf/2026-22328.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/02/2026-22328.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/02/2026-22328.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/02/2026-22328.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22328?publication_date=2026-11-02",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22328.pdf?1793364316",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Management and Budget Office"
+   ],
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-20426",
+   "publication_date": "2026-10-06",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Request for Information: Nationwide Implementation of Prehospital Blood Transfusion",
+   "abstract": "The National Highway Traffic Safety Administration (NHTSA), on behalf of the Federal Interagency Committee on Emergency Medical Services (FICEMS), is seeking comments from all sources (public, private, governmental, academic, professional, public interest groups, and other interested parties) on the nationwide implementation of prehospital blood transfusion. The purpose of this notice is to solicit comments on strategies, barriers, and solutions to advance prehospital blood transfusion capabilities across State, local, tribal, and territorial emergency medical services (EMS) and 911 systems, and to request responses to specific questions provided below. This notice is an information-gathering inquiry and is neither a request for proposals nor an invitation for bids.",
+   "action": "Notice; Request for Information (RFI).",
+   "dates": "Comments on this announcement must be submitted on or before November 5, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "National Highway Traffic Safety Administration",
+     "name": "National Highway Traffic Safety Administration",
+     "id": 345,
+     "url": "https://www.federalregister.gov/agencies/national-highway-traffic-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/345",
+     "parent_id": 492,
+     "slug": "national-highway-traffic-safety-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. NHTSA-2026-2113"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "NHTSA",
+     "documents": [
+      {
+       "comment_count": 99,
+       "comment_start_date": "2026-10-06",
+       "updated_at": "2026-11-06T00:03:20.510-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/NHTSA-2026-2113-0001",
+       "allow_late_comments": false,
+       "id": "NHTSA-2026-2113-0001",
+       "comment_end_date": "2026-11-06",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "NHTSA-2026-2113",
+     "title": "FICEMS RFI on Blood"
+    }
+   ],
+   "comments_close_on": "2026-11-05",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 63650",
+   "volume": 91,
+   "start_page": 63650,
+   "end_page": 63651,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Request for Information",
+   "toc_doc": "Nationwide Implementation of Prehospital Blood Transfusion",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20426/request-for-information-nationwide-implementation-of-prehospital-blood-transfusion",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20426.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/06/2026-20426.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/06/2026-20426.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/06/2026-20426.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20426?publication_date=2026-10-06",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20426.pdf?1791204314",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Transportation Department",
+    "National Highway Traffic Safety Administration"
+   ],
+   "full_text": null
+  }
+ }
+]

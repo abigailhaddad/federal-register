@@ -18,7 +18,7 @@ import os
 import re
 
 from . import facts
-from .config import load as _cfg
+from .config import load as _cfg, topic_patterns
 
 NAME = _cfg()["name"]   # the readable name the subject line starts with, config/<slug>.yaml
 TAG = _cfg()["tag"]     # the Buttondown tag (and posts/ front matter topic:); never shown to readers
@@ -33,6 +33,11 @@ TYPE_WORD = TEXT["type_word"]
 LEAD_VERB = TEXT["lead_verb"]
 CENTRAL = {"main": 0, "substantial": 1, "passing": 2}
 MAX_QUOTE_WORDS = 30
+# Optional in a topic's patterns module (fr-pra): link_title(doc), a better link label from the document's text when
+# its title is generic; stage(doc), a key into the yaml's text.stage, shown on the facts line.
+_P = topic_patterns()
+LINK_TITLE = getattr(_P, "link_title", None)
+STAGE = getattr(_P, "stage", None)
 
 
 def day(s: str | None, year: bool = False) -> str:
@@ -92,11 +97,15 @@ def facts_line(doc: dict, sent: dt.date) -> str:
     if c:
         later_year = c[:4] != (doc.get("publication_date") or "")[:4]
         bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=day(c, later_year)))
+    st = STAGE(doc) if STAGE else None
+    if st:
+        bits.append(TEXT["stage"][st])
     return " · ".join(bits)
 
 
 def link(doc: dict) -> str:
-    return f"[{esc(facts.label(doc))}]({doc.get('html_url')})"
+    own = LINK_TITLE(doc) if LINK_TITLE else None
+    return f"[{esc(facts.label({'title': own} if own else doc))}]({doc.get('html_url')})"
 
 
 def quote_md(p: dict) -> str:
