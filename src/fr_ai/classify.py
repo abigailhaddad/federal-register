@@ -17,7 +17,7 @@ from . import llm
 
 from .config import load as _cfg
 
-# Prompts, scope, topics and field descriptions live in config/fr-ai.yaml.
+# Prompts, scope, topics and field descriptions live in config/<slug>.yaml (fr-ai: config/fr-ai.yaml).
 _C = _cfg()
 TOPICS = tuple(_C["topics"])
 SCOPE = _C["scope"]
@@ -230,6 +230,7 @@ GROUP_WORDS = {
     "defense_tech_advisory": "defense technology", "financial_tech": "financial technology",
     "agency": "agency", "rin": "rulemaking", "full_text": "full text",
 }
+GROUP_WORDS |= _C.get("group_words", {})   # a topic's own group names (config/<slug>.yaml; fr-ai has none)
 
 
 def fallback(doc: dict, hits: list[dict], status: str, problems: list[str]) -> dict:

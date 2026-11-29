@@ -1,12 +1,14 @@
-"""Every fixed word of the email lives in config/fr-ai.yaml (text:, tag:); none of it is typed into the code too."""
+"""Every fixed word of each topic's email lives in its config/<slug>.yaml (text:, tag:); none of it is typed into the
+code too."""
 import re
 from pathlib import Path
 
-from fr_ai.config import load
+import pytest
+
+from fr_ai.config import load, slugs
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = {p: p.read_text(encoding="utf-8") for p in (ROOT / "src").rglob("*.py")}
-TEXT = load()["text"]
 
 
 def strings(v):
@@ -17,8 +19,9 @@ def strings(v):
         yield v
 
 
-def test_no_text_typed_into_code():
-    for s in [load()["tag"], *strings(TEXT)]:
+@pytest.mark.parametrize("slug", slugs())
+def test_no_text_typed_into_code(slug):
+    for s in [load(slug)["tag"], *strings(load(slug)["text"])]:
         head = s.strip()[:40]
         if len(head) < 12:          # short words ("rule", "Notices") also name document types in the logic
             continue
@@ -26,7 +29,15 @@ def test_no_text_typed_into_code():
             assert head not in code, f"{p.name} repeats config text: {head!r}"
 
 
-def test_every_text_key_is_used():
+@pytest.mark.parametrize("slug", slugs())
+def test_every_text_key_is_used(slug):
     code = "\n".join(CODE.values())
-    for k in TEXT:
+    for k in load(slug)["text"]:
         assert re.search(rf"""TEXT\[["']{k}["']\]|T\[["']{k}["']\]|\[["']{k}["' ]""", code) or f'"{k}' in code, k
+
+
+def test_each_topic_has_its_own_tag_and_methods_link():
+    tags = [load(s)["tag"] for s in slugs()]
+    assert len(set(tags)) == len(tags)
+    for s in slugs():
+        assert load(s)["text"]["methods_url"] == f"https://data-stories.abigailhaddad.com/{s}/#how"

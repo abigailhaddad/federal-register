@@ -12,7 +12,7 @@ import re
 
 from .config import load as _cfg
 
-# Models, prices ($ per million tokens) and the weekly cap live in config/fr-ai.yaml.
+# Models, prices ($ per million tokens) and the weekly cap live in config/<slug>.yaml (fr-ai: config/fr-ai.yaml).
 SCREEN_MODEL = _cfg()["models"]["screen"]
 PICK_MODEL = _cfg()["models"]["pick"]
 PRICES = {m: (p["input"], p["output"]) for m, p in _cfg()["prices_per_million_tokens"].items()}

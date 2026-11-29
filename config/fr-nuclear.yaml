@@ -1,0 +1,124 @@
+# Prompts and settings for the weekly 'Nuclear energy in the Federal Register' email (fr-nuclear).
+# Not sent yet: no Buttondown tag, and the scheduled workflow runs fr-ai only. Run it with `fr-ai --topic fr-nuclear`.
+# src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
+# {scope} and {negatives} in the system prompts are filled in from the keys of those names.
+# The regex screen is in src/fr_ai/topics/fr_nuclear.py.
+tag: Nuclear energy in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
+patterns: fr_ai.topics.fr_nuclear
+lists_dir: lists/fr-nuclear
+exploration_log: exploration/fr-nuclear.csv
+# How the full list names each screen group of the topic's patterns module ("Matched the screen for ...").
+group_words:
+  reactors: reactors and nuclear power
+  fuel_cycle: the nuclear fuel cycle
+  fusion: fusion energy
+# Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
+text:
+  subject: "{topic}: week of {week}"
+  methods_url: https://data-stories.abigailhaddad.com/fr-nuclear/#how
+  sections:                       # document type -> heading, in the order the email lists them
+    Rule: Rules
+    Proposed Rule: Proposed rules
+    Presidential Document: Presidential documents
+    Notice: Notices
+  top_section: Top item          # heading over the opening item
+  other_section: Other documents
+  type_word:
+    Rule: rule
+    Proposed Rule: proposed rule
+    Presidential Document: presidential document
+    Notice: notice
+  type_word_default: document     # a type not listed above is shown lower-cased; with no type at all, this
+  lead_verb:
+    Rule: issued a rule
+    Proposed Rule: proposed a rule
+    Notice: published a notice
+    Presidential Document: published a presidential document
+  lead_verb_default: published a document
+  lead: "{agency} {verb}: {link}. {why}"
+  lead_comments_due: " Comments are due {date}."
+  lead_takes_effect: " It takes effect {date}."
+  published: published {date}
+  effective: effective {date}
+  comments_due: comments due {date}
+  comments_closed: comments closed {date}
+  footer_claude: Written with Claude.
+  footer: "[How this is made]({methods}) · [Code]({repo})"
+  full_title: "# Full list, week of {week}"
+  full_failed: "not in the email: Claude's answer failed the checks ({problems})"
+  full_passing: "not in the email: passing mention"
+  full_in_email: "in the email ({centrality})"
+  full_declined: declined by Claude
+  full_dropped: "dropped by the screen model: {reason}"
+  full_unclassified: not classified
+  full_note: " Note: {note}."
+  full_why: " Why: {why}"
+  full_quote: ' Quote: "{quote}"'
+  full_routine: "not in the email: routine notice (title has '{match}')"
+  full_repeat: "not in the email: published again; first published {date} ({number})"
+models:
+  screen: claude-haiku-5-5
+  pick: claude-sonnet-5-5
+prices_per_million_tokens:
+  claude-haiku-5-5:
+    input: 0.1
+    output: 0.5
+  claude-sonnet-5-5:
+    input: 2.0
+    output: 10.0
+weekly_cap_usd: 2.0
+topics:
+- Reactor licensing
+- NRC rules and guidance
+- Fuel cycle and enrichment
+- Spent fuel and waste
+- Fusion
+- DOE programs
+- Nuclear, other
+scope: |
+  The list is "Nuclear energy in the Federal Register": documents about civilian nuclear power and fuel.
+  In scope:
+  (1) reactor licensing: construction permits, limited work authorizations, combined licenses, early site permits,
+  design approvals and certifications, operating licenses and license renewals, and the applications for them;
+  (2) NRC rules, proposed rules, regulatory guides, interim staff guidance and policy statements, including how the
+  NRC reviews designs DOE or the Department of War has authorized;
+  (3) the fuel cycle: uranium recovery and conversion, enrichment (including HALEU), fuel fabrication and
+  reprocessing, and the environmental impact statements for those plants;
+  (4) spent fuel and waste: storage casks, interim storage, decommissioning rules and plans;
+  (5) fusion energy regulation and programs;
+  (6) DOE nuclear energy programs: reactor pilots, fuel programs, funding and loans for nuclear plants, and
+  presidential documents on nuclear energy.
+  Out of scope: nuclear weapons and the defense nuclear complex, medical uses of radioactive material, industrial
+  radiography, and documents that only mention a nuclear plant (for example a hydro license near one).
+negatives: |
+  Examples that are NOT in scope (include=false): a National Highway Traffic Safety Administration petition about a
+  Ford Fusion; an FDA guidance on transfusions; a DOE notice setting a security boundary at an accelerator
+  laboratory under the Atomic Energy Act; an NRC call for nominations to its medical-isotopes committee.
+screen_system: |
+  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
+pick_system: |
+  You choose and explain items for a weekly email about Federal Register documents. {scope}
+
+  {negatives}
+
+  Relevance matters more than coverage: when a document is only adjacent to the six areas, set include=false. Set centrality 'main' when the document's own subject is in one of the six areas, 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A license amendment, exemption or order for a single operating plant is 'passing' unless it changes what the plant may do in a large way (a power uprate, a license renewal, a restart). Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+screen_fields:
+  relevant: True unless the document plainly has nothing to do with the scope
+  reason: A few words on why
+pick_fields:
+  centrality: 'main: the document''s own subject is in scope (a construction permit, an NRC rule, an enrichment plant''s
+    environmental impact statement). substantial: a distinct, significant part of the document is in scope, beyond a
+    mention. passing: the document is about something else and the in-scope link is one provision or a mention, or it is
+    a routine action for a single operating plant.'
+  says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
+    notice or a title-only listing).
+  why: 'One plain sentence of at most 20 words saying what the document does, leading with the action: ''Issues a
+    construction permit for a four-unit plant at an industrial site on the Texas Gulf Coast''; ''Lets the NRC rely on
+    DOE safety reviews of reactor designs it has already authorized''. Say what it does, not why it matters. Don''t repeat
+    the title, and don''t name the issuing agency (the email already does). Use only names and numbers that appear in the
+    document. No advice, no hype, no he/she.'
+  quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
+    character; do not paraphrase or join separate passages.
+  consequence: '3: binding rule, executive order, construction permit or major new requirement or program; 2: proposal,
+    guidance, application, environmental impact statement, open comment request or notable action; 1: routine (meeting,
+    information collection, single amendment or listing)'

@@ -1,6 +1,6 @@
 # federal-register
 
-A daily mirror of the whole Federal Register on Hugging Face, and the weekly email "AI news in the Federal Register".
+A daily mirror of the whole Federal Register on Hugging Face, and the weekly email "AI news in the Federal Register" (plus other topics, not sent yet, listed below).
 
 ## Links
 
@@ -19,12 +19,21 @@ A daily mirror of the whole Federal Register on Hugging Face, and the weekly ema
 
 Real sends happen only when the repository variable `SEND_ENABLED` is `true`.
 
+## Topics not sent yet
+
+The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). These have no Buttondown tag and no hub page, and the weekly schedule runs `fr-ai` only; they run by hand from the workflow's `topic` input.
+
+- Permitting reform in the Federal Register: [`config/fr-permitting.yaml`](config/fr-permitting.yaml), [`src/fr_ai/topics/fr_permitting.py`](src/fr_ai/topics/fr_permitting.py), [methods](methods/fr-permitting.md)
+- Nuclear energy in the Federal Register: [`config/fr-nuclear.yaml`](config/fr-nuclear.yaml), [`src/fr_ai/topics/fr_nuclear.py`](src/fr_ai/topics/fr_nuclear.py), [methods](methods/fr-nuclear.md)
+- Federal workforce in the Federal Register: [`config/fr-workforce.yaml`](config/fr-workforce.yaml), [`src/fr_ai/topics/fr_workforce.py`](src/fr_ai/topics/fr_workforce.py), [methods](methods/fr-workforce.md)
+
 ## Running locally
 
 ```bash
 pip install -e ".[test]" && pytest
 fr-mirror month 2026-11 --dry          # build one month of the mirror without uploading
 fr-ai --week 2026-11-16 --mode dry-run # build one week's email; needs ANTHROPIC_API_KEY for the model steps
+fr-ai --topic fr-nuclear --week 2026-11-16 --no-llm   # another topic, regex screen only
 ```
 
 ## License
