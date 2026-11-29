@@ -103,11 +103,17 @@ def quote_md(p: dict) -> str:
     return f'> "{esc(short_quote(p["quote"]))}"' if p.get("quote") else ""
 
 
+def sentence(s: str) -> str:
+    """Claude's one-sentence "what it does", ending in a full stop (one came back without, 2026-11-29)."""
+    s = (s or "").rstrip()
+    return s if not s or s[-1] in ".!?" else s + "."
+
+
 def item_md(item: dict, sent: dt.date) -> str:
     """Link, facts, what the document does. The supporting quote is checked but shown only in the full list
     (Abigail, 2026-11-28: the quotes felt redundant next to the sentence)."""
     d, p = item["doc"], item["pick"]
-    return "  \n".join([link(d), facts_line(d, sent), p["why"]])
+    return "  \n".join([link(d), facts_line(d, sent), sentence(p["why"])])
 
 
 def lead_md(item: dict, sent: dt.date) -> str:
@@ -126,7 +132,7 @@ def lead_plain(item: dict) -> str:
     d = item["doc"]
     who = facts.agency_long(d)
     return TEXT["lead"].format(agency=f"{who[0].upper()}{who[1:]}", verb=LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"]),
-                               link=link(d), why=item["pick"]["why"])
+                               link=link(d), why=sentence(item["pick"]["why"]))
 
 
 def numbers_outside_links(s: str) -> int:

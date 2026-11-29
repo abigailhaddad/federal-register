@@ -77,13 +77,19 @@ def agencies(doc: dict) -> tuple[list[str], str | None]:
         keep = [n for n in keep if n not in GENERIC] or keep
     if not keep:
         keep = [n for n in (doc.get("agency_names") or []) if n not in GENERIC] or (doc.get("agency_names") or ["(no agency listed)"])
-    keep = list(dict.fromkeys(keep))
+    keep = list(dict.fromkeys(_no_stop(n) for n in keep))
     parent = None
     if len(keep) == 1:
-        child = next((a for a in ags if (a.get("name") or a.get("raw_name")) == keep[0]), None)
+        child = next((a for a in ags if _no_stop(a.get("name") or a.get("raw_name")) == keep[0]), None)
         if child and child.get("parent_id") in ids:
-            parent = ids[child["parent_id"]]
+            parent = _no_stop(ids[child["parent_id"]])
     return keep, parent
+
+
+def _no_stop(name: str) -> str:
+    """Some agency names in the Federal Register's data end in a full stop ("Centers for Medicare & Medicaid
+    Services."), which then lands mid-sentence; an initial ("U.S.") keeps its own."""
+    return name[:-1] if name.endswith(".") and not re.search(r"(^|[\s.])[A-Z]\.$", name) else name
 
 
 def agency_short(doc: dict) -> str:

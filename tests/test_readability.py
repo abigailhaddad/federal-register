@@ -284,3 +284,19 @@ def test_every_post_topic_is_its_slugs_tag():
         assert json.loads(topic) == load(p.parent.name)["tag"], p
         seen += 1
     assert seen
+
+
+def test_agency_names_lose_a_closing_full_stop_but_initials_keep_theirs():
+    from fr_ai import facts
+    doc = {"agencies": [{"name": "Health and Human Services Department", "id": 1},
+                        {"name": "Centers for Medicare & Medicaid Services.", "id": 2}]}
+    assert facts.agencies(doc)[0] == ["Health and Human Services Department", "Centers for Medicare & Medicaid Services"]
+    assert facts._no_stop("Office of the U.S.") == "Office of the U.S."
+    assert facts._no_stop("Justice Department") == "Justice Department"
+
+
+def test_what_it_does_sentence_always_ends_with_a_full_stop():
+    from fr_ai import render
+    assert render.sentence("Renames the Training Files system") == "Renames the Training Files system."
+    assert render.sentence("Creates a match.") == "Creates a match."
+    assert render.sentence("") == ""
