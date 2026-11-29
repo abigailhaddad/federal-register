@@ -20,10 +20,12 @@ import random
 import re
 from pathlib import Path
 
-from . import patterns
+from .config import SLUG, load, topic_patterns
 from .screen import fields
 
-LOG = Path("exploration/log.csv")
+patterns = topic_patterns()
+LOG = Path(load().get("exploration_log", "exploration/log.csv"))
+PATTERNS_FILE = "src/" + patterns.__name__.replace(".", "/") + ".py"
 COLUMNS = ["week", "document_number", "tier", "broad_terms", "title", "type", "agency", "html_url",
            "screen_relevant", "in_scope", "why", "quote", "source"]
 EXPLORE_RX = {k: re.compile(v, re.I) for k, v in patterns.EXPLORE.items()}
@@ -37,7 +39,7 @@ def broad_terms(doc: dict) -> list[str]:
 def sample(missed: list[dict], week: str, n_explore: int = patterns.EXPLORE_SAMPLE,
            n_control: int = patterns.CONTROL_SAMPLE) -> list[dict]:
     """[{'doc', 'tier': 'explore'|'control', 'broad_terms'}], reproducible for a given week (seeded by it)."""
-    rng = random.Random(f"fr-ai-explore-{week}")
+    rng = random.Random(f"{SLUG}-explore-{week}")
     missed = sorted(missed, key=lambda d: d["document_number"])
     tagged = [(d, broad_terms(d)) for d in missed]
     broad = [(d, t) for d, t in tagged if t]
@@ -202,23 +204,23 @@ def example_lines(rs: list[dict], n: int = 5) -> str:
 
 def term_proposal(term: str, s: dict, weeks: int = patterns.PROMOTE_WEEKS) -> tuple[str, str]:
     title = f"Screen proposal: move '{term}' into the main patterns"
-    body = (f"The exploration term **{term}** (`{patterns.EXPLORE.get(term, '')}` in `src/fr_ai/patterns.py`, "
+    body = (f"The exploration term **{term}** (`{patterns.EXPLORE.get(term, '')}` in `{PATTERNS_FILE}`, "
             f"EXPLORE) matched {s['sampled']} sampled documents outside the main screen over the last {weeks} "
             f"weeks; Claude judged {s['in_scope']} of them in scope ({s['rate']:.0%}). The threshold is at least "
             f"{patterns.PROMOTE_MIN_HITS} and at least {patterns.PROMOTE_MIN_RATE:.0%}.\n\n"
             f"In-scope examples:\n{example_lines(s['examples'])}\n\n"
             f"To accept, add a pattern for it to the right group in GROUPS (and a known positive to "
             f"tests/fixtures/recall_positives.json if one fits). To reject, close this issue. Nothing changes "
-            f"until a person edits patterns.py.\n\nOpened by the weekly fr-ai run from exploration/log.csv.")
+            f"until a person edits {PATTERNS_FILE.rsplit('/', 1)[-1]}.\n\nOpened by the weekly {SLUG} run from {LOG}.")
     return title, body
 
 
 def phrase_proposal(ph: str, rs: list[dict], weeks: int = patterns.PROMOTE_WEEKS) -> tuple[str, str]:
     title = f"Screen proposal: new term '{ph}'"
     body = (f"**{ph}** appears in the titles or quotes of {len(rs)} documents Claude judged in scope over the last "
-            f"{weeks} weeks, and no pattern in `src/fr_ai/patterns.py` matches it.\n\nExamples:\n{example_lines(rs)}\n\n"
+            f"{weeks} weeks, and no pattern in `{PATTERNS_FILE}` matches it.\n\nExamples:\n{example_lines(rs)}\n\n"
             f"To accept, add a pattern to GROUPS (to screen on it) or EXPLORE (to keep sampling it). To reject, close "
-            f"this issue.\n\nOpened by the weekly fr-ai run from exploration/log.csv.")
+            f"this issue.\n\nOpened by the weekly {SLUG} run from {LOG}.")
     return title, body
 
 

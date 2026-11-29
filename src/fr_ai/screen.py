@@ -1,13 +1,20 @@
-"""Stage 1, in code: which of the week's documents Claude reads. Patterns live in patterns.py."""
+"""Stage 1, in code: which of the week's documents Claude reads. Patterns live in the topic's patterns module
+(fr-ai: patterns.py; others: the module their config/<slug>.yaml names)."""
 from __future__ import annotations
 
 import re
 
-from . import patterns
+from .config import topic_patterns
 
+patterns = topic_patterns()
 COMPILED = {g: [re.compile(p, re.I) for p in ps] for g, ps in patterns.GROUPS.items()}
 AGENCIES = {a.lower() for a in patterns.AGENCIES}
 RINS = set(patterns.RINS)
+# Optional in a topic's patterns module (fr-ai uses none of these):
+# FIELDS: the only fields() the screen reads, e.g. title and abstract, so boilerplate elsewhere can't pass a document.
+SCREEN_FIELDS = getattr(patterns, "FIELDS", None)
+# FULL_LIST_ONLY: title patterns for routine documents. They pass, but go to the full list without a model call.
+ROUTINE = [re.compile(p, re.I) for p in getattr(patterns, "FULL_LIST_ONLY", [])]
 
 
 def fields(doc: dict) -> dict[str, str]:
@@ -29,7 +36,7 @@ def screen(doc: dict) -> dict:
     """{'passed': bool, 'groups': [...], 'hits': [{'group','field','match','context'}]} for one document."""
     hits = []
     for name, text in fields(doc).items():
-        if not text:
+        if not text or (SCREEN_FIELDS and name not in SCREEN_FIELDS):
             continue
         for g, regs in COMPILED.items():
             for rx in regs:
@@ -45,6 +52,15 @@ def screen(doc: dict) -> dict:
         hits.append({"group": "rin", "field": "regulation_id_numbers", "match": sorted(rins)[0], "context": ""})
     groups = sorted({h["group"] for h in hits})
     return {"passed": bool(hits), "groups": groups, "hits": hits}
+
+
+def routine(doc: dict) -> str | None:
+    """The words of the title a FULL_LIST_ONLY pattern matched (its last group, if it has groups), or None."""
+    for rx in ROUTINE:
+        m = rx.search(doc.get("title") or "")
+        if m:
+            return m.group(m.lastindex or 0)
+    return None
 
 
 FULL = [(n, re.compile(p, 0 if cs else re.I), k) for n, p, k, cs in patterns.FULL_TEXT]

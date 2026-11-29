@@ -1,7 +1,9 @@
-"""Build (and optionally send) one week of the fr-ai email (name and text in config/fr-ai.yaml).
+"""Build (and optionally send) one week of a topic's email (name and text in config/<slug>.yaml; default fr-ai).
 
     fr-ai --week 2026-11-16 --mode dry-run --out out/
+    fr-ai --topic fr-nuclear --week 2026-11-16 --no-llm --out out/
 
+--topic is read by cli.py before this module loads (see config.py).
 --week is the Monday the week starts (default: the last full Monday-Sunday week, Eastern time).
 Stages: regex screen in code (patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks and reasons,
 checked in code. --no-llm (or no ANTHROPIC_API_KEY) lists every regex candidate with a code-written reason
@@ -20,11 +22,16 @@ import os
 import sys
 from pathlib import Path
 
-from . import classify, data, explore, facts, llm, patterns, render
-from .screen import screen, screen_text
+from . import classify, data, explore, facts, llm, render
+from .config import SLUG, load as _cfg, topic_patterns
+from .screen import routine, screen, screen_text
 
 TOPIC = render.TOPIC
-SLUG = "fr-ai"
+patterns = topic_patterns()
+LISTS = Path(_cfg().get("lists_dir", "lists"))   # each sent edition's full list; fr-ai: lists/
+# Optional in a topic's patterns module: look this many days back for an earlier document with the same docket,
+# type and title (a notice re-published every week); a repeat goes to the full list only.
+REPEAT_DAYS = getattr(patterns, "REPEAT_LOOKBACK_DAYS", 0)
 
 
 def eastern_today() -> dt.date:
@@ -48,13 +55,58 @@ def candidates(docs: list[dict]) -> list[dict]:
     return out
 
 
+def earlier_same(doc: dict, start: dt.date) -> dict | None:
+    """An earlier document (within REPEAT_DAYS before the week) with the same docket, type and title, from
+    FederalRegister.gov: {'document_number', 'publication_date'} or None."""
+    from fr_mirror import api
+    title = " ".join((doc.get("title") or "").split()).lower()
+    for docket in sorted(doc.get("docket_ids") or [], key=lambda x: not x.startswith(("NRC-", "Docket"))):
+        r = api.get(f"{api.BASE}/documents.json", params={
+            "conditions[docket_id]": docket, "per_page": 100,
+            "conditions[publication_date][gte]": (start - dt.timedelta(days=REPEAT_DAYS)).isoformat(),
+            "conditions[publication_date][lte]": (start - dt.timedelta(days=1)).isoformat(),
+            "fields[]": ["document_number", "title", "type", "publication_date"]})
+        if r.status_code != 200:
+            raise api.FetchError(f"documents in docket {docket}: HTTP {r.status_code}")
+        same = [x for x in (r.json().get("results") or []) if x.get("type") == doc.get("type")
+                and " ".join((x.get("title") or "").split()).lower() == title]
+        if same:
+            first = min(same, key=lambda x: x["publication_date"])
+            return {"document_number": first["document_number"], "publication_date": first["publication_date"]}
+    return None
+
+
+def mark_repeats(cands: list[dict], start: dt.date, earlier=earlier_same) -> None:
+    """c['repeat_of'] for a notice that repeats one with the same docket and title: an earlier one this week, or one
+    in the REPEAT_DAYS before it. Only notices with a docket number are checked, and never corrections."""
+    seen = {}
+    for c in sorted(cands, key=lambda c: (c["doc"].get("publication_date") or "", c["doc"]["document_number"])):
+        d = c["doc"]
+        if c.get("routine") or not d.get("docket_ids") or d.get("type") != "Notice" or d.get("correction_of") \
+                or d["document_number"].startswith("C"):   # notices only; a correction is not a re-publication
+            continue
+        key = (tuple(sorted(d["docket_ids"])), d.get("type"), " ".join((d.get("title") or "").split()).lower())
+        if key in seen:
+            c["repeat_of"] = seen[key]
+            continue
+        seen[key] = {"document_number": d["document_number"], "publication_date": d.get("publication_date")}
+        e = earlier(d, start)
+        if e:
+            c["repeat_of"] = e
+
+
 def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
-    """Same classification for every tier: Haiku screen, then Sonnet pick (or the code fallback without the model)."""
+    """Same classification for every tier: Haiku screen, then Sonnet pick (or the code fallback without the model).
+    Routine documents and repeats (topics that define them) go to the full list without a model call."""
     d = c["doc"]
     rec = {"document_number": d["document_number"], "type": d.get("type"), "title": d.get("title"),
            "agency": " and ".join(facts.readable(n) for n in facts.agencies(d)[0]), "html_url": d.get("html_url"), "tier": c["tier"], "stage": c.get("stage"),
            "groups": c.get("groups", []), "broad_terms": c.get("broad_terms", []),
            "hits": [{k: h.get(k) for k in ("group", "field", "match", "count")} for h in c.get("hits", [])][:20]}
+    if c.get("routine"):
+        return rec | {"routine": c["routine"]}
+    if c.get("repeat_of"):
+        return rec | {"repeat_of": c["repeat_of"]}
     hits = c.get("hits") or [{"group": "explore", "field": "title", "match": t, "context": ""} for t in c.get("broad_terms", [])]
     if c["tier"] != "main" and not use_llm:
         return rec   # exploration is only worth logging when Claude judged it
@@ -79,7 +131,12 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
     lines = [T["full_title"].format(week=start), ""]
     for r in decisions:
         p, sc = r.get("pick") or {}, r.get("screen") or {}
-        if r.get("full_list_only"):
+        if r.get("routine"):
+            status = T["full_routine"].format(match=r["routine"])
+        elif r.get("repeat_of"):
+            status = T["full_repeat"].format(date=render.day(r["repeat_of"]["publication_date"]),
+                                             number=r["repeat_of"]["document_number"])
+        elif r.get("full_list_only"):
             status = T["full_failed"].format(problems="; ".join(p.get("problems") or []))
         elif p.get("include") and p.get("centrality") == "passing":
             status = T["full_passing"]
@@ -105,6 +162,11 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     cands = candidates(docs)
     for c in cands:
         c["tier"] = "main"
+        m = routine(c["doc"])
+        if m:
+            c["routine"] = m
+    if REPEAT_DAYS:
+        mark_repeats(cands, start)
     in_main = {c["doc"]["document_number"] for c in cands}
     sampled = explore.sample([d for d in docs if d["document_number"] not in in_main], start.isoformat())
     ledger = llm.Ledger(cap)
@@ -139,6 +201,9 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
             "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored)}
+    if any(c.get("routine") for c in cands) or any(c.get("repeat_of") for c in cands):   # topics with these rules
+        meta["full_list_only_routine"] = sum(1 for c in cands if c.get("routine"))
+        meta["full_list_only_repeat"] = sum(1 for c in cands if c.get("repeat_of"))
     out = {"meta": meta, "decisions": decisions, "log": log, "subject": None, "body": None,
            "full_list": full_list(decisions, start)}
     if emailable or shown_explored:
@@ -150,7 +215,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
 
 
 def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> Path:
-    """posts/fr-ai/<week>.md from an approved example's email file (first line subject, blank line, body).
+    """posts/<slug>/<week>.md from an approved example's email file (first line subject, blank line, body).
     The body is published exactly as approved. Front matter gets example: true (the hub then shows the week
     instead of a sent date). Nothing is emailed."""
     from .posts import write_post
@@ -158,18 +223,19 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     subject, _, body = text.partition("\n\n")
     subject = subject.removeprefix("[Example] ").strip()
     if not subject.startswith(TOPIC) or not body.strip():
-        raise SystemExit(f"{email_md} doesn't look like an fr-ai email")
+        raise SystemExit(f"{email_md} doesn't look like an {SLUG} email")
     if f"week of {render.week_label(start)}" not in subject:
         raise SystemExit(f"{email_md} is for another week ({subject})")
     full = email_md.with_name(email_md.name.replace(".md", ".full.md"))
     if full.exists():   # the approved run's full list goes with its edition
-        (root / "lists").mkdir(exist_ok=True)
-        (root / "lists" / f"{start}.md").write_text(full.read_text(encoding="utf-8"), encoding="utf-8")
+        (root / LISTS).mkdir(parents=True, exist_ok=True)
+        (root / LISTS / f"{start}.md").write_text(full.read_text(encoding="utf-8"), encoding="utf-8")
     return write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="fr-ai")
+    ap.add_argument("--topic", default=SLUG, help="config/<slug>.yaml to run (default fr-ai)")
     ap.add_argument("--week", help="Monday the week starts (default: last full week)")
     ap.add_argument("--mode", choices=["dry-run", "draft", "send"], default="dry-run")
     ap.add_argument("--out", type=Path, default=Path("out"))
@@ -181,10 +247,12 @@ def main(argv=None) -> int:
     ap.add_argument("--open-issues", action="store_true",
                     help="open GitHub issues for screen proposals (needs GITHUB_TOKEN)")
     ap.add_argument("--publish-example", type=Path, metavar="EMAIL_MD",
-                    help="write this already-built email (out/<week>_fr-ai.md from an approved example run) to "
-                         "posts/fr-ai/<week>.md for the hub (front matter example: true); emails no one")
+                    help="write this already-built email (out/<week>_<slug>.md from an approved example run) to "
+                         "posts/<slug>/<week>.md for the hub (front matter example: true); emails no one")
     ap.add_argument("--cap", type=float, default=llm.WEEKLY_CAP, help="hard dollar cap on model calls for the run")
     a = ap.parse_args(argv)
+    if a.topic != SLUG:
+        ap.error(f"--topic {a.topic} but this process loaded {SLUG}: run the fr-ai command, or set FR_TOPIC")
     if a.preview_to and a.mode != "draft":
         ap.error("--preview-to needs --mode draft")
     start = dt.date.fromisoformat(a.week) if a.week else data.last_full_week(eastern_today())
@@ -210,8 +278,8 @@ def main(argv=None) -> int:
                                                 "explored_in_scope", "passing", "full_list_only", "quiet")} | {"cost": e["meta"]["cost"]}))
     if use_llm:
         if a.mode == "send" and not a.example:   # lists/ holds the full list behind each edition people got
-            Path("lists").mkdir(exist_ok=True)
-            (Path("lists") / f"{start}.md").write_text(e["full_list"])
+            LISTS.mkdir(parents=True, exist_ok=True)
+            (LISTS / f"{start}.md").write_text(e["full_list"])
         explore.write_log(e["log"], a.log)
         props = explore.proposals(explore.read_log(a.log), eastern_today())
         print(json.dumps({"proposals": [t for t, _ in props]}))
