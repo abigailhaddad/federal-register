@@ -12,7 +12,7 @@ def test_notify_job_on_failure():
     assert job["needs"] == "week"
     cond = job["if"]
     for s in ("always()", "needs.week.result == 'failure'", "needs.week.result == 'cancelled'",
-              "github.event_name == 'schedule'", "!inputs.example", "inputs.mode != 'dry-run'"):
+              "github.event_name == 'schedule'", "!inputs.example", "!inputs.publish_example_from_run", "inputs.mode != 'dry-run'"):
         assert s in cond
     assert job["permissions"] == {"issues": "write"}
     run = job["steps"][0]["run"]
