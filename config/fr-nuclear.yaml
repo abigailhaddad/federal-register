@@ -4,7 +4,7 @@
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_nuclear.py.
 name: Nuclear energy in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
-tag: "Nuclear energy: Federal Register"   # the Buttondown tag, exactly; also posts/ front matter topic:
+tag: Nuclear energy   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
 patterns: fr_ai.topics.fr_nuclear
 lists_dir: lists/fr-nuclear
 exploration_log: exploration/fr-nuclear.csv

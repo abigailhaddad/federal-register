@@ -214,6 +214,12 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     return out
 
 
+def edition_key(start: dt.date, example: bool = False) -> str:
+    """topic-mail's once-only key for (tag, edition). The tag is shared with the Congress email on the same issue,
+    so the key starts with this topic's slug: fr-ai-2026-11-16, or fr-ai-2026-11-16-example for an example."""
+    return f"{SLUG}-{start}" + ("-example" if example else "")
+
+
 def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> Path:
     """posts/<slug>/<week>.md from an approved example's email file (first line subject, blank line, body).
     The body is published exactly as approved. Front matter gets example: true (the hub then shows the week
@@ -300,7 +306,7 @@ def main(argv=None) -> int:
         return 0
     from topic_mail import send
     subject = ("[Example] " if a.example else "") + e["subject"]
-    edition = f"{start}-example" if a.example else str(start)
+    edition = edition_key(start, a.example)
     r = send(TOPIC, subject[:250], e["body"], edition=edition, mode=mode, preview_to=a.preview_to or None)
     print(json.dumps({"topic": TOPIC, **{x: r.get(x) for x in ("action", "id", "status", "tag_id")}}))
     if mode == "send" and not a.example:

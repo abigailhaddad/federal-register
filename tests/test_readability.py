@@ -214,7 +214,7 @@ def test_publish_example_writes_post_with_note_and_no_email(tmp_path, monkeypatc
     text = p.read_text()
     assert p == tmp_path / "posts" / "fr-ai" / "2026-11-16.md"
     assert 'subject: "AI news in the Federal Register: week of Nov 16"' in text and "[Example]" not in text
-    assert '\ntopic: "AI: Federal Register"\n' in text   # front matter topic: is the Buttondown tag, not the name
+    assert '\ntopic: "AI news"\n' in text   # front matter topic: is the Buttondown tag, not the name
     assert "\nexample: true\n" in text.split("---\n", 2)[1] + "\n"
     body = text.split("---\n", 2)[2]
     assert body.startswith("Commerce's Bureau of Industry and Security issued a rule") and "Example" not in body

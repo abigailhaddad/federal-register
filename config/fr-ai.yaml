@@ -3,7 +3,7 @@
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/patterns.py.
 name: AI news in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
-tag: "AI: Federal Register"   # the Buttondown tag, exactly; also posts/ front matter topic:
+tag: AI news   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
 # Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
 text:
   subject: "{topic}: week of {week}"

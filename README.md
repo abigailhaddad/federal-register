@@ -13,7 +13,7 @@ A daily mirror of the whole Federal Register on Hugging Face, and the weekly ema
 - Mirror: [`src/fr_mirror/`](src/fr_mirror/), run by [`mirror-daily.yml`](.github/workflows/mirror-daily.yml) and [`mirror-backfill.yml`](.github/workflows/mirror-backfill.yml); an independent check against GPO's issue files is [`checks/govinfo_sample.py`](checks/govinfo_sample.py)
 - Email: [`src/fr_ai/`](src/fr_ai/), run by [`fr-ai-weekly.yml`](.github/workflows/fr-ai-weekly.yml)
 - Keyword screen: [`src/fr_ai/patterns.py`](src/fr_ai/patterns.py)
-- Prompts and settings: [`config/fr-ai.yaml`](config/fr-ai.yaml); the email goes to the Buttondown tag `AI: Federal Register`
+- Prompts and settings: [`config/fr-ai.yaml`](config/fr-ai.yaml); the email goes to the Buttondown tag `AI news`
 - Model check against known positives and negatives: [`src/fr_ai/evaluate.py`](src/fr_ai/evaluate.py), run by [`fr-ai-eval.yml`](.github/workflows/fr-ai-eval.yml)
 - Outputs kept in the repo: [`posts/`](posts/) (editions for the site), [`lists/`](lists/) (each edition's full list), [`exploration/`](exploration/) (sampling log)
 
@@ -21,11 +21,11 @@ Real sends happen only when the repository variable `SEND_ENABLED` is `true`.
 
 ## Topics not sent yet
 
-The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). The weekly schedule runs `fr-ai` only; these run by hand from the workflow's `topic` input. Each topic sends to one Buttondown tag, the `tag` in its yaml; the subject line starts with its `name`.
+The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). The weekly schedule runs `fr-ai` only; these run by hand from the workflow's `topic` input. Each topic sends to one Buttondown tag, the `tag` in its yaml, which the Congress email on the same issue shares (the edition key starts with the slug, so the two emails never collide); the subject line starts with its `name`.
 
-- Permitting reform in the Federal Register (tag `Permitting reform: Federal Register`): [`config/fr-permitting.yaml`](config/fr-permitting.yaml), [`src/fr_ai/topics/fr_permitting.py`](src/fr_ai/topics/fr_permitting.py), [methods](methods/fr-permitting.md)
-- Nuclear energy in the Federal Register (tag `Nuclear energy: Federal Register`): [`config/fr-nuclear.yaml`](config/fr-nuclear.yaml), [`src/fr_ai/topics/fr_nuclear.py`](src/fr_ai/topics/fr_nuclear.py), [methods](methods/fr-nuclear.md)
-- Federal workforce in the Federal Register (tag `Federal workforce: Federal Register`): [`config/fr-workforce.yaml`](config/fr-workforce.yaml), [`src/fr_ai/topics/fr_workforce.py`](src/fr_ai/topics/fr_workforce.py), [methods](methods/fr-workforce.md)
+- Permitting reform in the Federal Register (tag `Permitting reform`): [`config/fr-permitting.yaml`](config/fr-permitting.yaml), [`src/fr_ai/topics/fr_permitting.py`](src/fr_ai/topics/fr_permitting.py), [methods](methods/fr-permitting.md)
+- Nuclear energy in the Federal Register (tag `Nuclear energy`): [`config/fr-nuclear.yaml`](config/fr-nuclear.yaml), [`src/fr_ai/topics/fr_nuclear.py`](src/fr_ai/topics/fr_nuclear.py), [methods](methods/fr-nuclear.md)
+- Federal workforce in the Federal Register (tag `Federal workforce`): [`config/fr-workforce.yaml`](config/fr-workforce.yaml), [`src/fr_ai/topics/fr_workforce.py`](src/fr_ai/topics/fr_workforce.py), [methods](methods/fr-workforce.md)
 
 ## Running locally
 

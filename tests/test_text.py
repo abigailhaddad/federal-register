@@ -40,8 +40,7 @@ def test_each_topic_has_its_own_tag_name_and_methods_link():
     tags = [load(s)["tag"] for s in slugs()]
     names = [load(s)["name"] for s in slugs()]
     assert len(set(tags)) == len(tags) and len(set(names)) == len(names)
-    for s in slugs():   # tags follow "Issue: Source"; the readable name is what subjects and headings show
-        assert load(s)["tag"].endswith(": Federal Register"), s
+    for s in slugs():   # the tag is the issue (shared with the Congress email); the name is what subjects show
         assert load(s)["name"].endswith(" in the Federal Register") and load(s)["name"] != load(s)["tag"], s
     for s in slugs():
         assert load(s)["text"]["methods_url"] == f"https://data-stories.abigailhaddad.com/{s}/#how"

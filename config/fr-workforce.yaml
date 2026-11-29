@@ -6,7 +6,7 @@
 # The labels (topics) are the ones in congress-ai-weekly's config/congress-workforce.yaml, with "Labor relations
 # (FLRA)" in place of "Appropriations language".
 name: Federal workforce in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
-tag: "Federal workforce: Federal Register"   # the Buttondown tag, exactly; also posts/ front matter topic:
+tag: Federal workforce   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
 patterns: fr_ai.topics.fr_workforce
 lists_dir: lists/fr-workforce
 exploration_log: exploration/fr-workforce.csv

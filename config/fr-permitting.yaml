@@ -4,7 +4,7 @@
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_permitting.py.
 name: Permitting reform in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
-tag: "Permitting reform: Federal Register"   # the Buttondown tag, exactly; also posts/ front matter topic:
+tag: Permitting reform   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
 patterns: fr_ai.topics.fr_permitting
 lists_dir: lists/fr-permitting
 exploration_log: exploration/fr-permitting.csv

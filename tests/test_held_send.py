@@ -9,6 +9,7 @@ from fr_ai import run
 META = {k: 0 for k in ("week_start", "documents", "regex_passed", "screen_kept", "included", "included_by_code",
                        "explore_sampled", "control_sampled", "explored_in_scope", "passing")}
 META |= {"full_list_only": [], "quiet": False, "cost": {}}
+EDITIONS = []
 
 
 def setup(monkeypatch, tmp_path):
@@ -18,7 +19,7 @@ def setup(monkeypatch, tmp_path):
         "meta": dict(META), "decisions": [], "full_list": "list", "subject": "S", "body": "B", "log": []})
     sent = []
     fake = types.ModuleType("topic_mail")
-    fake.send = lambda topic, subject, body, edition, mode, preview_to: sent.append(mode) or {"action": "draft"}
+    fake.send = lambda topic, subject, body, edition, mode, preview_to: (sent.append(mode), EDITIONS.append(edition)) and {"action": "draft"}
     monkeypatch.setitem(sys.modules, "topic_mail", fake)
     return sent
 
@@ -37,3 +38,14 @@ def test_dry_run_and_draft_without_model_stay_green(monkeypatch, tmp_path):
     assert run.main(["--week", "2026-11-16", "--mode", "dry-run", "--no-llm", "--out", str(tmp_path / "out")]) == 0
     assert run.main(["--week", "2026-11-16", "--mode", "draft", "--no-llm", "--out", str(tmp_path / "out")]) == 0
     assert sent == ["draft"]
+
+
+def test_edition_key_starts_with_the_slug(monkeypatch, tmp_path):
+    """The tag is shared with the Congress email on the same issue; topic-mail's once-only key is (tag, edition),
+    so the edition must name this source."""
+    setup(monkeypatch, tmp_path)
+    EDITIONS.clear()
+    run.main(["--week", "2026-11-16", "--mode", "draft", "--no-llm", "--out", str(tmp_path / "out")])
+    run.main(["--week", "2026-11-16", "--mode", "draft", "--example", "--no-llm", "--out", str(tmp_path / "out")])
+    assert EDITIONS == ["fr-ai-2026-11-16", "fr-ai-2026-11-16-example"]
+    assert run.edition_key(dt.date(2026, 11, 16)) == f"{run.SLUG}-2026-11-16"
