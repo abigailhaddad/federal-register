@@ -226,7 +226,7 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     instead of a sent date). Nothing is emailed."""
     text = email_md.read_text(encoding="utf-8")
     subject, _, body = text.partition("\n\n")
-    subject = subject.removeprefix("[Example] ").strip()
+    subject = subject.removeprefix(render.TEXT["example_prefix"]).strip()
     if not subject.startswith(render.NAME) or not body.strip():
         raise SystemExit(f"{email_md} doesn't look like an {SLUG} email")
     if f"week of {render.week_label(start)}" not in subject:
@@ -304,7 +304,7 @@ def main(argv=None) -> int:
     if mode == "dry-run":
         return 0
     from topic_mail import send
-    subject = ("[Example] " if a.example else "") + e["subject"]
+    subject = (render.TEXT["example_prefix"] if a.example else "") + e["subject"]
     edition = edition_key(start, a.example)
     r = send(TOPIC, subject[:250], e["body"], edition=edition, mode=mode, preview_to=a.preview_to or None)
     print(json.dumps({"topic": TOPIC, **{x: r.get(x) for x in ("action", "id", "status", "tag_id")}}))
