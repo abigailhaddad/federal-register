@@ -1,0 +1,816 @@
+[
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23385",
+   "type": "Rule",
+   "title": "Modernizing the Commission's National Environmental Policy Act Rules",
+   "abstract": "In this document (Order), the Federal Communications Commission (\"Commission\" or \"FCC\") takes action to cut through outdated and unnecessary burdens that have slowed deployment of critical communications networks. These reforms restore balance to the Commission's National Environmental Policy Act (NEPA) implementation by providing clear and predictable rules to ensure NEPA serves as a tool for informed decision-making rather than a barrier to investment, innovation, and connectivity.",
+   "action": "Final rule.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL COMMUNICATIONS COMMISSION",
+     "name": "Federal Communications Commission",
+     "id": 161,
+     "url": "https://www.federalregister.gov/agencies/federal-communications-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/161",
+     "parent_id": null,
+     "slug": "federal-communications-commission"
+    }
+   ],
+   "agency_names": [
+    "Federal Communications Commission"
+   ],
+   "publication_date": "2026-11-17",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23385/modernizing-the-commissions-national-environmental-policy-act-rules",
+   "docket_ids": [
+    "WT Docket No. 25-217",
+    "FCC 26-64",
+    "FR ID 374712"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Modernizing the Commission's National Environmental Policy Act Rules",
+   "topics": [
+    "Administrative practice and procedure",
+    "Aviation safety",
+    "Cable television",
+    "Common carriers",
+    "Communications",
+    "Communications common carriers",
+    "Communications equipment",
+    "Environmental impact statements",
+    "Historic preservation",
+    "Radio",
+    "Reporting and recordkeeping requirements",
+    "Satellites",
+    "Telecommunications",
+    "Telephone",
+    "Television",
+    "Vessels"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "5",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "17",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "22",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "27",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "30",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "63",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "73",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "74",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "78",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "80",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "90",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "97",
+     "title": 47
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "101",
+     "title": 47
+    }
+   ],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23515",
+   "type": "Notice",
+   "title": "Notice of Revised National Environmental Policy Act Implementing Procedures",
+   "abstract": "The U.S. Department of Homeland Security (DHS or Department) is updating DHS Directive 023, Implementation of the National Environmental Policy Act, which establishes procedures for complying with the National Environmental Policy Act (NEPA). This update is necessary in light of the recent rescission of the Council on Environmental Quality's NEPA implementing regulations, which DHS's procedures were designed to supplement. In addition, the update incorporates provisions from the Fixing America's Surface Transportation Act, the Infrastructure Investment and Jobs Act; and the Fiscal Responsibility Act of 2023 related to the environmental review process. The updated Directive promotes collaboration and efficiencies in the implementation of NEPA and modernizes the processes and procedures for environmental review. This update enables DHS to conduct coordinated, consistent, predictable, and timely environmental reviews, thus reducing unnecessary burdens and delays. The draft Directive is being made available for public review and comment. These comments will inform development of the final Directive. Upon finalization, the Directive will rescind DHS Directive 023-01, Rev 01 and DHS Instruction 023-01-001-01, Rev 01 which were issued in 2014.",
+   "action": "Notice of availability; request for comments.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+     "name": "Homeland Security Department",
+     "id": 227,
+     "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+     "parent_id": null,
+     "slug": "homeland-security-department"
+    }
+   ],
+   "agency_names": [
+    "Homeland Security Department"
+   ],
+   "publication_date": "2026-11-18",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23515/notice-of-revised-national-environmental-policy-act-implementing-procedures",
+   "docket_ids": [
+    "Docket No. DHS-2026-1090"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Revised National Environmental Policy Act Implementing Procedures",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22617",
+   "type": "Proposed Rule",
+   "title": "Deepwater Port Application Processing and Licensing",
+   "abstract": "This document proposes procedures for the processing of applications for the licensing of deepwater ports. The proposed rule reflects the transfer of deepwater port license application processing management under the Deepwater Port Act from the United States Coast Guard (USCG) to MARAD. Pursuant to the National Defense Authorization Act for Fiscal Year 2026 (2026 NDAA), MARAD is the Federal lead agency for purposes of the National Environmental Policy Act of 1969 (NEPA) for all deepwater port license applications. USCG responsibility for authorities pertaining to design, construction, equipment, operation of deepwater ports, and navigational safety are not affected by the 2026 NDAA statutory changes, or this proposed rule and will continue to be administered by USCG.",
+   "action": "Notice of proposed rulemaking and request for comments.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Maritime Administration",
+     "name": "Maritime Administration",
+     "id": 282,
+     "url": "https://www.federalregister.gov/agencies/maritime-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/282",
+     "parent_id": 492,
+     "slug": "maritime-administration"
+    }
+   ],
+   "agency_names": [
+    "Transportation Department",
+    "Maritime Administration"
+   ],
+   "publication_date": "2026-11-05",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/05/2026-22617/deepwater-port-application-processing-and-licensing",
+   "docket_ids": [
+    "Docket Number MARAD-2026-0728"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Deepwater Port Application Processing and Licensing",
+   "topics": [
+    "Administrative practice and procedure",
+    "Environmental protection",
+    "Harbors",
+    "Petroleum"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "248",
+     "title": 46
+    }
+   ],
+   "regulation_id_numbers": [
+    "2133-AC01"
+   ],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22898",
+   "type": "Notice",
+   "title": "Notice of Intent To Prepare a Programmatic Environmental Impact Statement (PEIS), Open Public Scoping Period, and Hold Public Scoping Meetings on the Proposed SpaceX Starship-Super Heavy Launch and Landing Operations at the Boca Chica Launch Site at Starbase, Texas and Expansion of Starship Landing and Expenditure Locations",
+   "abstract": "In accordance with the National Environmental Policy Act of 1969, as amended (NEPA) and FAA Order 1050.1G, FAA National Environmental Policy Act Implementing Procedures, the FAA is providing an update regarding its notice intent to prepare a PEIS analyzing Space Exploration Technologies Corp.'s (SpaceX) proposal to increase Starship-Super Heavy operations at the Boca Chica Launch Site at Starbase, TX and expand Starship landing and expenditure locations. Subsequent license modifications or renewals under 14 CFR part 400 are within the scope of the PEIS, and the issuance of temporary airspace closures associated with the Proposed Action are included in FAA's Federal Action. FAA is requesting comments concerning the alternatives or impacts and on relevant information, studies, or analyses with respect to the proposed agency action. A Draft PEIS will be released for public review and comment at a later date.",
+   "action": "Update regarding the notice of intent to prepare a PEIS, extending the public scoping period, and holding public scoping meetings.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Federal Aviation Administration",
+     "name": "Federal Aviation Administration",
+     "id": 159,
+     "url": "https://www.federalregister.gov/agencies/federal-aviation-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/159",
+     "parent_id": 492,
+     "slug": "federal-aviation-administration"
+    }
+   ],
+   "agency_names": [
+    "Transportation Department",
+    "Federal Aviation Administration"
+   ],
+   "publication_date": "2026-11-10",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/10/2026-22898/notice-of-intent-to-prepare-a-programmatic-environmental-impact-statement-peis-open-public-scoping",
+   "docket_ids": [
+    "FAA-2026-12808"
+   ],
+   "toc_subject": "Environmental Impact Statements; Availability, etc.",
+   "toc_doc": "SpaceX StarshipSuper Heavy Launch and Landing Operations at the Boca Chica Launch Site at Starbase, TX and Expansion of Starship Landing and Expenditure Locations; Public Scoping Meetings",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23349",
+   "type": "Presidential Document",
+   "title": "Presidential Determination Concerning Wildfire Suppression Activities in the United States",
+   "abstract": null,
+   "action": null,
+   "agencies": [
+    {
+     "raw_name": "EXECUTIVE OFFICE OF THE PRESIDENT",
+     "name": "Executive Office of the President",
+     "id": 538,
+     "url": "https://www.federalregister.gov/agencies/executive-office-of-the-president",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/538",
+     "parent_id": null,
+     "slug": "executive-office-of-the-president"
+    }
+   ],
+   "agency_names": [
+    "Executive Office of the President"
+   ],
+   "publication_date": "2026-11-16",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/16/2026-23349/presidential-determination-concerning-wildfire-suppression-activities-in-the-united-states",
+   "docket_ids": [],
+   "toc_subject": null,
+   "toc_doc": "Wildfire Suppression Activities, U.S.; Presidential Determination (Presidential Determination No. 202703 of November 10, 2026)",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": "[Federal Register Volume 91, Number 219 (Monday, November 16, 2026)]\n[Presidential Documents]\n[Pages 73645-73646]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23349]\n\n\n\u0000\n\u0000\n\u0000                        Presidential Documents \n\u0000\n\u0000\n\n\u0000\u0000Federal Register / Vol. 91 , No. 219 / Monday, November 16, 2026 / \nPresidential Documents\u0000\u0000\n\n\n[[Page 73645]]\n\n\n                Presidential Determination No. 2027-03 of November 10, \n                2026\n\n                \nPresidential Determination Concerning Wildfire \n                Suppression Activities in the United States\n\n                Memorandum for the Secretary of the Interior[,] the \n                Secretary of Agriculture[, and] the Administrator of \n                the Environmental Protection Agency\n\n                By the authority vested in me as President by the \n                Constitution and the laws of the United States of \n                America, including section 313 of the Federal Water \n                Pollution Control Act, as amended (33 U.S.C. 1323), I \n                determine that it is in the paramount interest of the \n                United States to exempt firefighting activities, \n                including the aerial use, deployment, and discharge of \n                fire retardants, conducted by the United States Forest \n                Service, the Department of the Interior, and any other \n                executive departments and agencies (agencies) and their \n                contractors (aspects of which are the subject of \n                litigation in Forest Service Employees for \n                Environmental Ethics v. U.S. Forest Service, No. CV-22-\n                168-M-DLC (D. Mont.)) from Federal, State, interstate, \n                and local requirements, administrative authority, and \n                process and sanctions respecting the control and \n                abatement of water pollution.\n\n                Therefore, pursuant to subsection (a) of section 313 of \n                the Federal Water Pollution Control Act, as amended (33 \n                U.S.C. 1323(a)), I hereby exempt firefighting \n                activities conducted by the United States Forest \n                Service, the Department of the Interior, and any other \n                agencies and their contractors, including the aerial \n                use, deployment, and discharge of fire retardants, from \n                Federal, State, interstate, and local requirements, \n                administrative authority, and process and sanctions \n                respecting the control and abatement of water \n                pollution; except that no exemption is hereby granted \n                from the requirements of 33 U.S.C. 1316 and 1317.\n\n                The exemption granted by this memorandum shall be for \n                the 1-year period beginning November 10, 2026, and \n                ending November 10, 2027.\n\n                Nothing herein is intended to: (a) imply that in the \n                absence of such a Presidential exemption, the Clean \n                Water Act or any other provision of law would require \n                the United States Forest Service or other agencies to \n                obtain permits pertaining to the control and abatement \n                of water pollution for the exempted operations; or (b) \n                limit the applicability or enforcement of any other \n                requirement of law applicable to the United States \n                Forest Service, the Department of the Interior, or any \n                other agencies and their contractors regarding such \n                agencies' firefighting activities.\n\n[[Page 73646]]\n\n                The Secretary of Agriculture is authorized and directed \n                to publish this determination in the Federal Register.\n                \n                \n                    (Presidential Sig.)\n\n                THE WHITE HOUSE,\n\n                    Washington, November 10, 2026\n\n[FR Doc. 2026-23349\nFiled 11-13-26; 11:15 am]\nBilling code 3410-18-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23368",
+   "type": "Notice",
+   "title": "Notice of Intent To Prepare an Environmental Impact Statement for the Proposed Western Gateway Pipeline Project in Cochise, Graham, Maricopa, and Pinal Counties in Arizona; Chaves, Curry, Doña Ana, Eddy, Grant, Hidalgo, Luna, Otero, and Roosevelt Counties in New Mexico; and Hutchinson, Carson, Potter, Oldham, Deaf Smith, Parmer, Hudspeth, and El Paso Counties in Texas",
+   "abstract": "In compliance with the National Environmental Policy Act (NEPA) of 1969, as amended, the Mineral Leasing Act (MLA) of 1920, as amended, and the Federal Land Policy and Management Act (FLPMA) of 1976, as amended, the Bureau of Land Management (BLM) Arizona State Director intends to prepare an Environmental Impact Statement (EIS) to consider the effects of the construction, operation, maintenance, and eventual decommissioning of a new 20-inch-diameter liquid petroleum product pipeline from Borger, Texas, to El Paso, Texas, and a 24-inch diameter pipeline from El Paso, Texas, to Buckeye, Arizona, and by this notice is announcing the beginning of the scoping process to solicit public comments and identify issues, and is providing the criteria for public review.",
+   "action": "Notice of intent.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE INTERIOR",
+     "name": "Interior Department",
+     "id": 253,
+     "url": "https://www.federalregister.gov/agencies/interior-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+     "parent_id": null,
+     "slug": "interior-department"
+    },
+    {
+     "raw_name": "Bureau of Land Management",
+     "name": "Land Management Bureau",
+     "id": 275,
+     "url": "https://www.federalregister.gov/agencies/land-management-bureau",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/275",
+     "parent_id": 253,
+     "slug": "land-management-bureau"
+    }
+   ],
+   "agency_names": [
+    "Interior Department",
+    "Land Management Bureau"
+   ],
+   "publication_date": "2026-11-17",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23368/notice-of-intent-to-prepare-an-environmental-impact-statement-for-the-proposed-western-gateway",
+   "docket_ids": [
+    "A2407-014-004-065516",
+    "O2509-014-004-125222.1",
+    "LLAZ920000"
+   ],
+   "toc_subject": "Environmental Impact Statements; Availability, etc.",
+   "toc_doc": "Proposed Western Gateway Pipeline Project in Arizona, New Mexico, and Texas",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22860",
+   "type": "Proposed Rule",
+   "title": "Revision of Regulations for Planning, Programming, Budgeting",
+   "abstract": "The BLM proposes to amend existing regulations that establish the procedures to prepare, revise, or amend land use plans pursuant to the Federal Land Policy and Management Act, as amended (FLPMA). We solicit comment on all aspects of this proposed rule.",
+   "action": "Notice of proposed rulemaking.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE INTERIOR",
+     "name": "Interior Department",
+     "id": 253,
+     "url": "https://www.federalregister.gov/agencies/interior-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+     "parent_id": null,
+     "slug": "interior-department"
+    },
+    {
+     "raw_name": "Bureau of Land Management",
+     "name": "Land Management Bureau",
+     "id": 275,
+     "url": "https://www.federalregister.gov/agencies/land-management-bureau",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/275",
+     "parent_id": 253,
+     "slug": "land-management-bureau"
+    }
+   ],
+   "agency_names": [
+    "Interior Department",
+    "Land Management Bureau"
+   ],
+   "publication_date": "2026-11-10",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/10/2026-22860/revision-of-regulations-for-planning-programming-budgeting",
+   "docket_ids": [
+    "A2407-014-004-065516, #O2509-014-004-125222.1"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Regulations for Planning, Programming, Budgeting",
+   "topics": [
+    "Administrative practice and procedure",
+    "Coal",
+    "Environmental impact statements",
+    "Environmental protection",
+    "Intergovernmental relations",
+    "Public lands"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1600",
+     "title": 43
+    }
+   ],
+   "regulation_id_numbers": [
+    "1004-AF53"
+   ],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-21874",
+   "type": "Notice",
+   "title": "Erie Boulevard Hydropower, L.P.; Notice of Intent To Prepare an Environmental Assessment",
+   "abstract": null,
+   "action": null,
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF ENERGY",
+     "name": "Energy Department",
+     "id": 136,
+     "url": "https://www.federalregister.gov/agencies/energy-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+     "parent_id": null,
+     "slug": "energy-department"
+    },
+    {
+     "raw_name": "Federal Energy Regulatory Commission",
+     "name": "Federal Energy Regulatory Commission",
+     "id": 167,
+     "url": "https://www.federalregister.gov/agencies/federal-energy-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/167",
+     "parent_id": 136,
+     "slug": "federal-energy-regulatory-commission"
+    }
+   ],
+   "agency_names": [
+    "Energy Department",
+    "Federal Energy Regulatory Commission"
+   ],
+   "publication_date": "2026-10-27",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21874/erie-boulevard-hydropower-lp-notice-of-intent-to-prepare-an-environmental-assessment",
+   "docket_ids": [
+    "Project No. 2569-169"
+   ],
+   "toc_subject": "Environmental Assessments; Availability, etc.",
+   "toc_doc": "Erie Boulevard Hydropower, LP",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22202",
+   "type": "Notice",
+   "title": "Environmental Impact Statements; Notice of Availability",
+   "abstract": null,
+   "action": null,
+   "agencies": [
+    {
+     "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+     "name": "Environmental Protection Agency",
+     "id": 145,
+     "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+     "parent_id": null,
+     "slug": "environmental-protection-agency"
+    }
+   ],
+   "agency_names": [
+    "Environmental Protection Agency"
+   ],
+   "publication_date": "2026-10-30",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22202/environmental-impact-statements-notice-of-availability",
+   "docket_ids": [
+    "FRL OPRM-FAD-246"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Environmental Impact Statements; Availability, etc.",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22331",
+   "type": "Notice",
+   "title": "Notice of Final Federal Agency Actions on Transportation Project in Nebraska",
+   "abstract": "This notice announces actions taken by the FHWA, on behalf of the Nebraska Department of Transportation and Iowa Department of Transportation, that are final. The action(s) relate to the Decatur Bridge Project, located in Burt County, Nebraska and Monona County, Iowa. Those actions grant licenses, permits, and approvals for the project. The project involves improving the existing Nebraska Highway 51 (N-51)/Iowa Highway 175 (IA-175) crossing of the Missouri River near Decatur, Nebraska. The FHWA's National Environmental Policy Act (NEPA) Finding of No Significant Impact (FONSI) provides details on the Selected Alternative for the proposed improvements.",
+   "action": "Notice of limitation on claims for judicial review.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Federal Highway Administration",
+     "name": "Federal Highway Administration",
+     "id": 170,
+     "url": "https://www.federalregister.gov/agencies/federal-highway-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/170",
+     "parent_id": 492,
+     "slug": "federal-highway-administration"
+    }
+   ],
+   "agency_names": [
+    "Transportation Department",
+    "Federal Highway Administration"
+   ],
+   "publication_date": "2026-11-02",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22331/notice-of-final-federal-agency-actions-on-transportation-project-in-nebraska",
+   "docket_ids": [],
+   "toc_subject": "Final Federal Agency Action",
+   "toc_doc": "Transportation Project in Nebraska",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23630",
+   "type": "Notice",
+   "title": "NuFuels, Inc.; Crownpoint Uranium Recovery Project; Draft Environmental Assessment and Draft Programmatic Agreement",
+   "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is issuing for public comment a draft environmental assessment (EA) and finding of no significant impact (FONSI) and draft programmatic agreement (PA) regarding the proposed renewal of Source and Byproduct Materials License Number SUA-1580, which authorizes NuFuels, Inc., to operate the proposed Crownpoint Uranium Project (CUP) in situ recovery (ISR) facility. NuFuels requests a renewed license that, if granted, would authorize it to construct and operate the CUP for 20 years beyond the date of the renewed license. The CUP operations are proposed on four project areas in the Church Rock and Crownpoint areas of McKinley County, New Mexico (Church Rock Section 8, Church Rock Section 17, Unit 1, and Crownpoint).",
+   "action": "Notice; request for comment.",
+   "agencies": [
+    {
+     "raw_name": "NUCLEAR REGULATORY COMMISSION",
+     "name": "Nuclear Regulatory Commission",
+     "id": 383,
+     "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+     "parent_id": null,
+     "slug": "nuclear-regulatory-commission"
+    }
+   ],
+   "agency_names": [
+    "Nuclear Regulatory Commission"
+   ],
+   "publication_date": "2026-11-20",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23630/nufuels-inc-crownpoint-uranium-recovery-project-draft-environmental-assessment-and-draft",
+   "docket_ids": [
+    "Docket No. 040-08968",
+    "NRC-2026-1882"
+   ],
+   "toc_subject": "Environmental Assessments; Availability, etc.",
+   "toc_doc": "NuFuels, Inc.; Crownpoint Uranium Recovery Project",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-21870",
+   "type": "Notice",
+   "title": "Florida Gas Transmission Company, LLC; Notice of Scoping Period Requesting Comments on Environmental Issues for the Proposed Phase IX Project",
+   "abstract": null,
+   "action": null,
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF ENERGY",
+     "name": "Energy Department",
+     "id": 136,
+     "url": "https://www.federalregister.gov/agencies/energy-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+     "parent_id": null,
+     "slug": "energy-department"
+    },
+    {
+     "raw_name": "Federal Energy Regulatory Commission",
+     "name": "Federal Energy Regulatory Commission",
+     "id": 167,
+     "url": "https://www.federalregister.gov/agencies/federal-energy-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/167",
+     "parent_id": 136,
+     "slug": "federal-energy-regulatory-commission"
+    }
+   ],
+   "agency_names": [
+    "Energy Department",
+    "Federal Energy Regulatory Commission"
+   ],
+   "publication_date": "2026-10-27",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/27/2026-21870/florida-gas-transmission-company-llc-notice-of-scoping-period-requesting-comments-on-environmental",
+   "docket_ids": [
+    "Docket No. CP26-578-000"
+   ],
+   "toc_subject": "Scoping Period on Environmental Issues",
+   "toc_doc": "Florida Gas Transmission Co., LLC,  Proposed Phase IX Project",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23572",
+   "type": "Rule",
+   "title": "Air Plan Revisions; California; San Joaquin Valley Unified Air Pollution Control District; New Source Review; Stationary Source Permits",
+   "abstract": "The Environmental Protection Agency (EPA) is finalizing a limited approval and limited disapproval of three permitting rules as a revision to the San Joaquin Valley Unified Air Pollution Control District (SJVUAPCD or \"District\") portion of the California State Implementation Plan (SIP). These are revisions to the District's New Source Review (NSR) air permitting program rules for new and modified sources of air pollution under Clean Air Act (CAA or \"Act\") section 110(a)(2)(C) and part D of title I.",
+   "action": "Final rule.",
+   "agencies": [
+    {
+     "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+     "name": "Environmental Protection Agency",
+     "id": 145,
+     "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+     "parent_id": null,
+     "slug": "environmental-protection-agency"
+    }
+   ],
+   "agency_names": [
+    "Environmental Protection Agency"
+   ],
+   "publication_date": "2026-11-19",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23572/air-plan-revisions-california-san-joaquin-valley-unified-air-pollution-control-district-new-source",
+   "docket_ids": [
+    "EPA-R09-OAR-2024-0627",
+    "FRL-12536-03-R9"
+   ],
+   "toc_subject": "Air Quality State Implementation Plans; Approvals and Promulgations",
+   "toc_doc": "California; San Joaquin Valley Unified Air Pollution Control District; New Source Review; Stationary Source Permits",
+   "topics": [
+    "Administrative practice and procedure",
+    "Air pollution control",
+    "Environmental protection",
+    "Incorporation by reference",
+    "Intergovernmental relations",
+    "Nitrogen dioxide",
+    "Ozone",
+    "Particulate matter",
+    "Reporting and recordkeeping requirements",
+    "Volatile organic compounds"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "52",
+     "title": 40
+    }
+   ],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-22296",
+   "type": "Rule",
+   "title": "Administrative Site Leases",
+   "abstract": "The United States Department of Agriculture (Department), Forest Service (Forest Service or Agency), this final rule will exempt administrative site leases from the regulations for special uses. The purpose of this deregulatory action is to better align Forest Service leasing activities with how leases are commonly legally defined to improve the feasibility of partnering with private developers and local municipalities for leasing and redeveloping administrative sites.",
+   "action": "Final rule.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF AGRICULTURE",
+     "name": "Agriculture Department",
+     "id": 12,
+     "url": "https://www.federalregister.gov/agencies/agriculture-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+     "parent_id": null,
+     "slug": "agriculture-department"
+    },
+    {
+     "raw_name": "Forest Service",
+     "name": "Forest Service",
+     "id": 209,
+     "url": "https://www.federalregister.gov/agencies/forest-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/209",
+     "parent_id": 12,
+     "slug": "forest-service"
+    }
+   ],
+   "agency_names": [
+    "Agriculture Department",
+    "Forest Service"
+   ],
+   "publication_date": "2026-11-02",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22296/administrative-site-leases",
+   "docket_ids": [],
+   "toc_subject": null,
+   "toc_doc": "Administrative Site Leases",
+   "topics": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "251",
+     "title": 36
+    }
+   ],
+   "regulation_id_numbers": [
+    "0596-AD68"
+   ],
+   "correction_of": null,
+   "full_text": "[Federal Register Volume 91, Number 210 (Monday, November 2, 2026)]\n[Rules and Regulations]\n[Pages 68887-68890]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-22296]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF AGRICULTURE\n\nForest Service\n\n36 CFR Part 251\n\nRIN 0596-AD68\n\n\nAdministrative Site Leases\n\nAGENCY: Forest Service, Agriculture (USDA).\n\nACTION: Final rule.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The United States Department of Agriculture (Department), \nForest Service (Forest Service or Agency), this final rule will exempt \nadministrative site leases from the regulations for special uses. The \npurpose of this deregulatory action is to better align Forest Service \nleasing activities with how leases are commonly legally defined to \nimprove the feasibility of partnering with private developers and local \nmunicipalities for leasing and redeveloping administrative sites.\n\nDATES: The final rule is effective December 2, 2026.\n\nFOR FURTHER INFORMATION CONTACT: Matthew Fountain, Sales and Leasing \nProgram Manager, 202-205-1464 or [email protected]. \nIndividuals who are deaf, hard of hearing, or have a speech disability \nmay call 711 to reach the Telecommunications Relay Service, then \nprovide the phone number of the person named as a point of contact for \nfurther information.\n\nSUPPLEMENTARY INFORMATION:\n\nBackground and Need\n\n    Administrative sites are land or property controlled by the Forest \nService used or acquired for administrative purposes. The 2018 Farm \nBill provides that the Secretary of Agriculture may lease an \nadministrative site that is under the Secretary's jurisdiction under \nPublic Law 115-334 Sec. 8623. The Forest Service Facility Realignment \nand Enhancement Act of 2005 (FSFREA), Public Law 109-54, also provides \nthat the Forest Service may dispose of administrative sites by sale, \nlease, exchange, and other methods. The Administrative Site Leasing \nProgram, which includes leasing administrative sites under both the \nFarm Bill and FSFREA authorities, was initially considered a special \nuse authorization. This prevents the Agency from issuing leases that \nfunction as they are commonly legally defined, and the terms of the \nexisting special use framework can discourage partnerships and \ninvestment. For example, special use authorization regulatory \nrequirements, constrain the use of the leasehold interest as collateral \nfor loans, limits assignment and transfer of the lease, and provides \nfor unilateral termination of the authorization by the Forest Service. \nThese requirements limit financing options and negatively impact the \nmarketability of leasing projects.\n    Exempting administrative site leasing from special use regulation \nrequirements will remove regulatory constraints incompatible with \nstandard real estate leasing practices and reflect the unique statutory \nbasis and long-term real property nature of these leases. Without this \nregulatory change, agency partners will continue to face challenges in \nobtaining the financing needed to pursue affordable housing and other \nprojects under these authorities.\n    This final rule is intended to provide a consistent regulatory \ntreatment of administrative site leases under both FSFREA and the 2018 \nFarm Bill by removing those leases from the special-use framework. \nExisting special use authorizations for administrative site leasing may \nremain in effect under their original terms or, at the authorized \nofficer's discretion, be replaced, upon mutual agreement with the \nlessee, by a lease issued under the applicable statutory authority \nafter satisfaction of all applicable requirements.\n    This final rule removes administrative site leasing authorized \nunder section 8623 of the 2018 Farm Bill and FSFREA from the scope of \n36 CFR part 251, subpart B. This change is expected to increase \nflexibility in how leasing projects are administered by separating \nincompatible processes that are unnecessary, irrelevant, or do not add \nvalue, while retaining processes necessary for legal sufficiency and \npublic accountability. Additional programmatic guidance on \nadministrative site leases can be found in Forest Service Manual 2750.\n\nSummary of Comments and Responses\n\n    On May 6, 2026, the Forest Service published a proposed rule in the \nFederal Register (91 FR 24494) to exempt administrative site leases \nfrom the special use requirements in 36 CFR 251 to ensure compatible \nbusiness practices are possible under the Administrative Site Leasing \nprogram. The agency received 25 comments; 8 were supportive of the \nproposed change and 17 were not. Comments were received from local \ngovernments, housing and public finance organizations, the general \npublic and one Tribe. Several commenters supported the rule, \nemphasizing the need for affordable workforce housing in high-cost \ncommunities and explaining that current special-use requirements make \nfinancing difficult or impracticable for many projects. Those who \nopposed the proposed change, including the Osage Nation's Historic \nPreservation Office, generally expressed concern that the rule could \nfacilitate privatization or disposal of National Forest System lands. \nThe Department does not agree that the rule has that effect. The rule \ndoes not authorize land sales, change existing land-disposal authority, \nor exempt administrative-site leasing projects from National Historic \nPreservation Act (NHPA), Archaeological Resources Protection Act \n(ARPA), National Environmental Policy Act (NEPA), public notice, local-\ngovernment consultation, or other applicable statutory requirements.\n    After reviewing all comments, the Department is adopting the \nproposed rule without change. The Department does not believe the \nconcerns raised by commenters warrant changes to the rule text because \nthe rule addresses only the regulatory treatment of administrative-site \nleases and does not alter statutory requirements or other legal \nrequirements independent of subpart B that apply to future \nadministrative-site leasing decisions.\n    A summary of substantive comments and responses is provided below.\n    Comment: Some commenters, especially those in housing finance, \npublic finance, and local governments, support the rule because it \ncould help address the need for affordable workforce housing, \nespecially in high-cost communities. The current special\n\n[[Page 68888]]\n\nuse regulatory requirements often make financing difficult or \nimpracticable. One commenter said their firm had reviewed multiple \nhousing projects over five years, but lenders refused financing each \ntime because the lease could not serve as loan collateral, the lease \ncould not be assigned in case of default, and the Forest Service could \nend the lease unilaterally under the current regulatory framework.\n    Response: These are the type of financing and transferability \nconcerns the Department intends to address through this de-regulatory \naction. The Department recognizes that the current regulatory framework \nlimits the Forest Service's flexibility to structure administrative-\nsite leases in a manner consistent with the underlying leasing \nauthorities and to address community needs, including affordable \nhousing.\n    Comment: Some commenters who did not support the rule, including \nthe Osage Nation's Historic Preservation Office, expressed concern that \nthe rule could facilitate privatization or disposal of National Forest \nSystem lands, including sales to private developers. Some of these \ncommenters also said that allowing leased ``public'' lands and \nbuildings to be used as collateral for loans would expose them to \nrepossession and transfer without Federal oversight. Some commenters \nsaid that exempting administrative site leases from subpart B would \nenable Federal property to be conveyed to private entities, undermining \npublic ownership protections.\n    Response: The rule does not authorize land sales or change any \nexisting land-disposal authority. It addresses the regulatory treatment \nof administrative site leases by exempting them from subpart B and is \nintended to improve the Forest Service's ability to partner to \nredevelop administrative sites. Use of a leasehold interest as \ncollateral would not convey or encumber title to the underlying \nNational Forest System land. Any collateral, assignment, transfer, \ndefault, or lender step-in provisions would be governed by and subject \nto the lease terms and the applicable statutory authority, including \nany terms, conditions, bonding, reservations, or approvals necessary to \nprotect the public interest and Federal ownership.\n    Comment: A subset of commenters objected to this rule because they \nbelieve exempting administrative site leases from the special use \nframework in 36 CFR part 251 would result in reduced project \nmonitoring, environmental compliance, and public involvement. The \nletter from the Osage Nation also cited concerns about compliance with \nthe NHPA, the ARPA, and the Native American Graves Protection and \nRepatriation Act (NAGPRA).\n    Response: The rule does not exempt administrative site leasing \nprojects from NHPA, ARPA, NAGPRA or other applicable statutory \nrequirements. Section 8623 of the 2018 Farm Bill provides that National \nEnvironmental Policy Act (NEPA) applies to leases issued under that \nauthority and includes requirements for consultation with local \ngovernment officials and public notice before an administrative site is \nmade available for lease. Exempting administrative site leases from \nsubpart B means that procedures and terms required solely by subpart B, \nincluding its proposal-processing and lease-administration provisions, \nwill no longer apply to these leases. The Department has determined \nthat those requirements need not apply categorically to administrative \nsite leases. Administrative site leases will remain subject to the \napplicable statutory authority, other applicable law. As necessary, the \nForest Service will provide implementing guidance for the proposal \nprocessing and other administrative procedures and will incorporate \nappropriate monitoring, bonding, default, resource-protection, and \nother requirements into the terms of individual leases.\n    Comment: In their letter, the Osage Nation also cited concerns \nspecific to Tribes and the Federal government's trust responsibility to \nconsult with Tribes. The comment stated that the proposed change would \nmake leased administrative sites no longer subject to the Tribal \nconsultation mandated by the NHPA or the multitude of laws that protect \ncultural heritage at the national level, and that a special use permit \nensures Tribal consultation takes place so that lands and properties \nunder Federal ownership that contain significant cultural resources and \nhistorical importance do not lose those protections.\n    Response: The Department is committed to respecting Tribal \nsovereignty and upholding Federal Trust responsibilities with Tribes. \nAs stated previously, exempting administrative site leases from subpart \nB will not change ownership of Federal lands or facilities. It also \nwill not change the need to ensure compliance with all applicable laws, \nincluding NHPA and NAGPRA. Where an administrative-site lease is an \nundertaking that affects historic properties, the Forest Service will \ncomply with NHPA Section 106 and its implementing regulations, \nincluding applicable consultation with Tribes that attach religious and \ncultural significance to affected historic properties. Where NAGPRA \napplies to planned activities, discoveries, or excavations on Federal \nor Tribal lands, the applicable NAGPRA requirements will continue to \napply.\n\nRegulatory Certifications\n\nRegulatory Planning and Review\n\n    Executive Order (E.O.) 12866 provides that the Office of \nInformation and Regulatory Affairs (OIRA) in the Office of Management \nand Budget will determine whether a regulatory action is significant as \ndefined by E.O. 12866 and will review significant regulatory actions. \nOIRA has determined that this final rule is not significant as defined \nby E.O. 12866. E.O. 13563 reaffirms the principles of E.O. 12866 while \ncalling for improvements in the Nation's regulatory system to promote \npredictability, to reduce uncertainty, and to use the best, most \ninnovative, and least burdensome tools for achieving regulatory ends. \nThe Department has developed the final rule consistent with E.O. 13563.\n\nCongressional Review Act\n\n    Pursuant to subtitle E of the Small Business Regulatory Enforcement \nFairness Act of 1996 (known as the Congressional Review Act) (5 U.S.C. \n801 et seq.), OIRA has designated this final rule as not a major rule \nas defined by 5 U.S.C. 804(2).\n\nNational Environmental Policy Act\n\n    The final rule is purely administrative in nature, exempting \nadministrative site leasing from 36 CFR part 251, subpart B. \nDepartmental regulations at 7 CFR 1b.4(c)(20) exclude from \ndocumentation in an environmental assessment or environmental impact \nstatement ``rules, regulations, or policies to establish service wide \nadministrative procedures, program processes, or instructions.'' The \nDepartment's assessment is that this final rule falls within this \ncategory of actions and that no extraordinary circumstances exist that \nwould require preparation of an environmental assessment or \nenvironmental impact statement.\n\nRegulatory Flexibility Act\n\n    The Department has considered this final rule under the Regulatory \nFlexibility Act (5 U.S.C. 602 et. seq.). This final rule would not have \nany direct effect on small entities as defined by the Regulatory \nFlexibility Act. This final rule would not impose any additional \nrecordkeeping requirements on small entities, would not affect their \ncompetitive position in relation to large entities, and would not \naffect their cash\n\n[[Page 68889]]\n\nflow, liquidity, or ability to remain in the market. Therefore, the \nDepartment has determined that this final rule would not have a \nsignificant economic impact on a substantial number of small entities \npursuant to the Regulatory Flexibility Act.\n\nFederalism\n\n    The Department has considered this final rule under the \nrequirements of E.O. 13132, Federalism. The Department has determined \nthat the final rule conforms to the federalism principles set out in \nthis E.O., would not impose any compliance costs on the States; and \nwould not have substantial direct effects on the States, on the \nrelationship between the Federal government and the States, or on the \ndistribution of power and responsibilities among the various levels of \ngovernment. Therefore, the Department has concluded that this final \nrule would not have federalism implications.\n\nConsultation and Coordination With Indian Tribal Governments\n\n    E.O. 13175, Consultation and Coordination with Indian Tribal \nGovernments, requires Federal agencies to consult and coordinate with \nTribes on a government-to-government basis on policies that have Tribal \nimplications, including regulations, legislative comments or proposed \nlegislation, and other policy statements or actions that have \nsubstantial direct effects on one or more Indian Tribes, on the \nrelationship between the Federal Government and Indian Tribes, or on \nthe distribution of power and responsibilities between the Federal \nGovernment and Indian Tribes. This final rule is purely administrative \nin nature. The Department has reviewed this final rule in accordance \nwith the requirements of E.O. 13175 and has determined that this final \nrule would not have substantial direct effects on Indian Tribes, on the \nrelationship between the Federal Government and Indian Tribes, or on \nthe distribution of power and responsibilities between the Federal \nGovernment and Indian Tribes. Therefore, consultation and coordination \nwith Indian Tribal governments is not required for this final rule.\n\nFamily Policymaking Assessment\n\n    Section 654 of the Treasury and General Government Appropriations \nAct, 1999 (Pub. L. 105-277), requires Federal agencies to issue a \nFamily Policymaking Assessment for a rule that may affect family well-\nbeing. The final rule would have no impact on the autonomy or integrity \nof the family as an institution. Accordingly, the Department has \nconcluded that it is not necessary to prepare a Family Policymaking \nAssessment for the final rule.\n\nTakings Implications\n\n    The Department has analyzed the final rule in accordance with the \nprinciples and criteria in E.O. 12630, Governmental Actions and \nInterference with Constitutionally Protected Property Rights. The \nDepartment has determined that the final rule would not pose the risk \nof a taking of private property.\n\nEnergy Effects\n\n    The Department has reviewed the final rule under E.O. 13211, \nActions Concerning Regulations That Significantly Affect Energy Supply, \nDistribution, or Use. The Department has determined that the final rule \nwould not constitute a significant energy action as defined in E.O. \n13211.\n\nCivil Justice Reform\n\n    The Department has analyzed the final rule in accordance with the \nprinciples and criteria in E.O. 12988, Civil Justice Reform. Upon \npublication of the final rule, (1) all State and local laws and \nregulations that conflict with the final rule or that impede its full \nimplementation would be preempted; (2) no retroactive effect would be \ngiven to this final rule; and (3) it would not require administrative \nproceedings before parties may file suit in court challenging its \nprovisions.\n\nUnfunded Mandates\n\n    Pursuant to Title II of the Unfunded Mandates Reform Act of 1995 (2 \nU.S.C. 1531-1538), the Department has assessed the effects of the final \nrule on State, local, and Tribal governments and the private sector. \nThe final rule would not compel the expenditure of $100 million or \nmore, adjusted annually for inflation, in any one year by State, local, \nand Tribal governments in the aggregate or by the private sector. \nTherefore, a statement under section 202 of the Act is not required.\n\nPaperwork Reduction Act\n\n    The final rule does not contain any recordkeeping or reporting \nrequirements or other information collection requirements as defined in \n5 CFR part 1320 that are not already required by law or not already \napproved for use. However, if implementation of this rule results in \nsubstantive or material changes to current Forest Service forms or \ncollections previously approved under the special uses Information \nCollection Request (ICR), a revised ICR will be submitted to OMB for \nreview and approval before the revised information collection is \nimplemented.\n\nList of Subjects in 36 CFR Part 251\n\n    Land uses.\n\n    Therefore, for the reasons set forth in the preamble, the Forest \nService amends chapter II of title 36 of the Code of Federal \nRegulations as follows:\n\nPART 251--LAND USES\n\nSubpart B--Special Uses\n\n0\n1. The authority citation for part 251, subpart B, continues to read as \nfollows:\n\n    Authority: 16 U.S.C. 460l-6a, 460l-6d, 472, 497b, 497c, 551, \n580d, 1134, 3210; 30 U.S.C. 185; 43 U.S.C. 1740, 1761-1772.\n\n0\n2. Amend Sec.  251.50 by revising paragraph (a) to read as follows:\n\n\nSec.  251.50  Scope.\n\n    (a) All uses of National Forest System lands, improvements, and \nresources, except those authorized by the regulations governing sharing \nuse of roads (Sec.  212.9 of this chapter); grazing and livestock use \n(part 222 of this chapter); the sale and disposal of timber and special \nforest products, such as greens, mushrooms, and medicinal plants (part \n223 of this chapter); minerals (part 228 of this chapter); and \nadministrative site leases (Pub. L. 115-334, sec. 8623, and Pub. L. \n109-54) are designated ``special uses.'' Before conducting a special \nuse, individuals or entities must submit a proposal to the authorized \nofficer and must obtain a special use authorization from the authorized \nofficer, unless that requirement is waived by paragraphs (c) through \n(e)(3) of this section.\n* * * * *\n\n0\n3. Amend Sec.  251.51 by revising the definitions of ``Lease'' and \n``Special use authorization'' to read as follows:\n\n\nSec.  251.51  Definitions.\n\n* * * * *\n    Lease--A type of special use authorization (usually granted for \nuses other than linear rights-of-way) that is used when substantial \ncapital investment is required and when conveyance of a conditional and \ntransferable interest in National Forest System lands is necessary or \ndesirable to serve or facilitate authorized long-term uses, and that \nmay be revocable and compensable according to its terms. This \ndefinition does not apply to administrative site leases covered under \nPublic Law 115-334, sec. 8623, and Public Law 109-54.\n* * * * *\n    Special use authorization--A written permit, term permit, lease, or \neasement\n\n[[Page 68890]]\n\nthat authorizes use or occupancy of National Forest System lands and \nspecifies the terms and conditions under which the use or occupancy may \noccur. This definition does not apply to administrative site leases \ncovered under Public Law 115-334, sec. 8623, and Public Law 109-54.\n* * * * *\n\nMichael K. Boren,\nUnder Secretary, Natural Resources and Environment.\n[FR Doc. 2026-22296 Filed 10-30-26; 8:45 am]\nBILLING CODE 3411-15-P"
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23711",
+   "type": "Proposed Rule",
+   "title": "Endangered and Threatened Wildlife and Plants; Threatened Species Status With Section 4(d) Rule for White Sands Pupfish and Critical Habitat Determination",
+   "abstract": "We, the U.S. Fish and Wildlife Service (Service), propose to list the White Sands pupfish (Cyprinodon tularosa), a fish species from southcentral New Mexico, as a threatened species with protective regulations under section 4(d) of the Endangered Species Act of 1973, as amended (Act). This determination also serves as our 12-month finding on a petition to list the White Sands pupfish. After a review of the best scientific and commercial data available, we find that listing the species is warranted. If we finalize this rule as proposed, it would add this species to the List of Endangered and Threatened Wildlife and extend the Act's protections to the species. All areas meeting the definition of critical habitat for the White Sands pupfish occur on Department of War (DoW) owned facilities and are exempt from designation as critical habitat in accordance with section 4(a)(3)(B) of the Act. Therefore, we are not proposing any areas as critical habitat for the White Sands pupfish.",
+   "action": "Proposed rule.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE INTERIOR",
+     "name": "Interior Department",
+     "id": 253,
+     "url": "https://www.federalregister.gov/agencies/interior-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/253",
+     "parent_id": null,
+     "slug": "interior-department"
+    },
+    {
+     "raw_name": "Fish and Wildlife Service",
+     "name": "Fish and Wildlife Service",
+     "id": 197,
+     "url": "https://www.federalregister.gov/agencies/fish-and-wildlife-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/197",
+     "parent_id": 253,
+     "slug": "fish-and-wildlife-service"
+    }
+   ],
+   "agency_names": [
+    "Interior Department",
+    "Fish and Wildlife Service"
+   ],
+   "publication_date": "2026-11-20",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23711/endangered-and-threatened-wildlife-and-plants-threatened-species-status-with-section-4d-rule-for",
+   "docket_ids": [
+    "Docket No. FWS-R2-ES-2026-1651",
+    "FXES1111090FEDR-267-FF09E21000"
+   ],
+   "toc_subject": "Endangered and Threatened Species",
+   "toc_doc": "Status with Section 4(d) Rule for White Sands Pupfish and Critical Habitat Determination",
+   "topics": [
+    "Endangered and threatened species",
+    "Exports",
+    "Imports",
+    "Plants",
+    "Reporting and recordkeeping requirements",
+    "Transportation",
+    "Wildlife"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "17",
+     "title": 50
+    }
+   ],
+   "regulation_id_numbers": [
+    "1018-BH87"
+   ],
+   "correction_of": null,
+   "full_text": "[Federal Register Volume 91, Number 223 (Friday, November 20, 2026)]\n[Proposed Rules]\n[Pages 75257-75282]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23711]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF THE INTERIOR\n\nFish and Wildlife Service\n\n50 CFR Part 17\n\n[Docket No. FWS-R2-ES-2026-1651; FXES1111090FEDR-267-FF09E21000]\nRIN 1018-BH87\n\n\nEndangered and Threatened Wildlife and Plants; Threatened Species \nStatus With Section 4(d) Rule for White Sands Pupfish and Critical \nHabitat Determination\n\nAGENCY: Fish and Wildlife Service, Interior.\n\nACTION: Proposed rule.\n\n-----------------------------------------------------------------------\n\nSUMMARY: We, the U.S. Fish and Wildlife Service (Service), propose to \nlist the White Sands pupfish (Cyprinodon tularosa), a fish species from \nsouthcentral New Mexico, as a threatened species with protective \nregulations under section 4(d) of the Endangered Species Act of 1973, \nas amended (Act). This determination also serves as our 12-month \nfinding on a petition to list the White Sands pupfish. After a review \nof the best scientific and commercial data available, we find that \nlisting the species is warranted. If we finalize this rule as proposed, \nit would add this species to the List of Endangered and Threatened \nWildlife and extend the Act's protections to the species. All areas \nmeeting the definition of critical habitat for the White Sands pupfish \noccur on Department of War (DoW) owned facilities and are exempt from \ndesignation as critical habitat in accordance with section 4(a)(3)(B) \nof the Act. Therefore, we are not proposing any areas as critical \nhabitat for the White Sands pupfish.\n\nDATES: Comments will be accepted on or before January 19, 2027. \nComments submitted electronically using the Federal eRulemaking Portal \n(see ADDRESSES, below) must be received by 11:59 p.m. eastern time on \nthe closing date. We must receive requests for a public hearing, in \nwriting, at the address shown in FOR FURTHER INFORMATION CONTACT by \nJanuary 4, 2027.\n    To ensure your comment is received and considered, you must submit \nit using one of the methods identified in the ADDRESSES section of this \ndocument. Comments submitted through any method not authorized in this \ndocument, or sent to an address not listed here, will not be \nconsidered.\n\nADDRESSES: \n    Comment submission: All submissions must include the docket number \nFWS-R2-ES-2026-1651 for this document. You must submit comments using \none of the following methods:\n    (1) Electronic submission: Federal eRulemaking Portal at: https://www.regulations.gov. In the Search box, enter FWS-R2-ES-2026-1651, \nwhich is the docket number for this action. Then\n\n[[Page 75258]]\n\nclick the Search button. On the resulting page, you may submit a \ncomment by clicking on ``Comment.'' Please ensure that you have found \nthe correct document before submitting your comments.\n    (2) \n[...]\nluate the \npotential incremental impacts of rulemaking on those entities directly \nregulated by the rulemaking itself; in other words, the RFA does not \nrequire agencies to evaluate the potential impacts to indirectly \nregulated entities. Some of the actions regulated by the proposed 4(d) \nrule are likely to involve Federal action agencies. 4(d) rules do not \nalter any obligations for Federal agencies under section 7 of the Act. \nTherefore, under section 7, only Federal action agencies are directly \nsubject to the specific regulatory requirements. Consequently, it is \nour position that only Federal action agencies would be directly \nregulated during section 7 consultations (regardless of what is \nprohibited in 4(d) rules). The RFA does not require evaluation of the \npotential impacts to entities not directly regulated. Moreover, Federal \nagencies are not small entities.\n    Please see our November 12, 2026, ``Consideration of Economic \nImpacts for the 4(d) Rule for the White Sands Pupfish'' on https://www.regulations.gov for our consideration of economic impacts and RFA \nanalysis. We certify that, if adopted as proposed, this proposed rule \nwould not have a significant economic impact on a substantial number of \nsmall entities. We request information (see Information Requested) to \nensure we fully understand the potential impacts of this proposed rule.\n\nNational Environmental Policy Act (42 U.S.C. 4321 et seq.)\n\n    Regulations adopted pursuant to section 4(a) of the Act are exempt \nfrom the National Environmental Policy Act (NEPA; 42 U.S.C. 4321 et \nseq.) and do not require an environmental analysis under NEPA. We \npublished a notice outlining our reasons for this determination in the \nFederal Register on October 25, 1983 (48 FR 49244). This includes \nlisting, delisting, and reclassification rules, as well as critical \nhabitat designations and species-specific protective regulations \npromulgated concurrently with a decision to list or reclassify a \nspecies as threatened. The courts have upheld this position (e.g., \nDouglas County v. Babbitt, 48 F.3d 1495 (9th Cir. 1995) (critical \nhabitat); Center for Biological Diversity v. U.S. Fish and Wildlife \nService, 2005 WL 2000928 (N.D. Cal. August 19, 2005) (concurrent 4(d) \nrule)).\n\nGovernment-to-Government Relationship With Tribes\n\n    In accordance with the President's memorandum of April 29, 1994 \n(``Government-to-Government Relations with Native American Tribal \nGovernments''; 59 FR 22951, May 4, 1994), E.O. 13175 (``Consultation \nand Coordination with Indian Tribal Governments''), the President's \nmemorandum of November 30, 2022 (``Uniform Standards for Tribal \nConsultation''; 87 FR 74479, December 5, 2022), and the Department of \nthe Interior's manual at 512 DM 2, we readily acknowledge our \nresponsibility to communicate meaningfully with federally recognized \nTribes and Alaska Native Corporations on a government-to-government \nbasis. In accordance with Secretary's Order 3206 of June 5, 1997 \n(``American Indian Tribal Rights,\n\n[[Page 75281]]\n\nF"
+  },
+  "note": "full_text cut to its start and the NEPA paragraph"
+ }
+]

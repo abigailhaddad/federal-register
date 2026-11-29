@@ -7,6 +7,10 @@
 #
 # Secrets: BUTTONDOWN_API_KEY (draft/send), ANTHROPIC_API_KEY, PREVIEW_TO (test-copy address, kept out of logs).
 # A scheduled run SENDS only when the repository variable SEND_ENABLED is "true"; otherwise it saves a draft.
+#
+# Other Federal Register topics (config/<slug>.yaml) can be run by hand with the `topic` input. The schedule runs
+# fr-ai ONLY: TOPIC below is 'fr-ai' for every scheduled run, whatever the input list says. A new topic sends on a
+# schedule only after someone adds its own schedule (and its Buttondown tag exists; topic-mail refuses a missing tag).
 name: AI news in the Federal Register (weekly)
 
 on:
@@ -14,6 +18,11 @@ on:
     - cron: "0 14 * * 1"   # Mondays 14:00 UTC, for the previous Monday-Sunday
   workflow_dispatch:
     inputs:
+      topic:
+        description: "Topic (config/<slug>.yaml). Scheduled runs are always fr-ai."
+        type: choice
+        options: [fr-ai, fr-permitting, fr-nuclear, fr-workforce]
+        default: fr-ai
       week:
         description: "Monday the week starts (blank = last full week)"
         required: false
@@ -46,6 +55,8 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PYTHONUNBUFFERED: "1"
+      # Scheduled runs: fr-ai, always. Dispatches: the chosen topic.
+      TOPIC: ${{ github.event_name == 'schedule' && 'fr-ai' || inputs.topic || 'fr-ai' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,8 +70,8 @@ jobs:
           if [ -n "${{ inputs.publish_example_from_run }}" ]; then
             if [ -z "${{ inputs.week }}" ]; then echo "::error::publish_example_from_run needs week"; exit 1; fi
             RUN="${{ inputs.publish_example_from_run }}"
-            GH_TOKEN="$GITHUB_TOKEN" gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "fr-ai-$RUN" -D approved
-            fr-ai --week "${{ inputs.week }}" --publish-example "approved/out/${{ inputs.week }}_fr-ai.md"
+            GH_TOKEN="$GITHUB_TOKEN" gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "$TOPIC-$RUN" -D approved
+            fr-ai --topic "$TOPIC" --week "${{ inputs.week }}" --publish-example "approved/out/${{ inputs.week }}_$TOPIC.md"
             exit 0
           fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
@@ -73,24 +84,25 @@ jobs:
             ARGS=(--mode "${{ inputs.mode }}" --out out)
           fi
           if [ -n "${{ inputs.week }}" ]; then ARGS+=(--week "${{ inputs.week }}"); fi
-          fr-ai "${ARGS[@]}" 2> >(tee -a out-stderr.log >&2)
+          fr-ai --topic "$TOPIC" "${ARGS[@]}" 2> >(tee -a out-stderr.log >&2)
       - name: Keep the email and log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fr-ai-${{ github.run_id }}
+          name: ${{ env.TOPIC }}-${{ github.run_id }}
           path: |
             out/
             out-stderr.log
           retention-days: 90
       - name: Save sent editions and the exploration log
-        if: success()
+        # Only from main: from another branch, the rebase-and-push below would put that branch's commits on main.
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for p in posts exploration lists; do if [ -e "$p" ]; then git add "$p"; fi; done   # one missing folder must not block the other
           if git diff --cached --quiet; then echo "No new posts."; exit 0; fi
-          git commit -m "fr-ai: $(git diff --cached --name-only | tr '\n' ' ')"
+          git commit -m "$TOPIC: $(git diff --cached --name-only | tr '\n' ' ')"
           for attempt in 1 2 3 4 5; do
             git push origin HEAD:main && exit 0
             git fetch origin main && git rebase origin/main || { git rebase --abort; exit 1; }
@@ -111,6 +123,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="AI news in the Federal Register weekly run failed"
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.topic }}" != "" ] && [ "${{ inputs.topic }}" != "fr-ai" ]; then title="${{ inputs.topic }} weekly run failed"; fi
           body="Run ${{ needs.week.result }}: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           num=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number -q '.[0].number')
           if [ -n "$num" ]; then gh issue comment "$num" -R "$GITHUB_REPOSITORY" --body "$body"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

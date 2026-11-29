@@ -1,0 +1,136 @@
+# Prompts and settings for the weekly 'Federal workforce in the Federal Register' email (fr-workforce).
+# Not sent yet: no Buttondown tag, and the scheduled workflow runs fr-ai only. Run it with `fr-ai --topic fr-workforce`.
+# src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
+# {scope} and {negatives} in the system prompts are filled in from the keys of those names.
+# The regex screen is in src/fr_ai/topics/fr_workforce.py.
+# The labels (topics) are the ones in congress-ai-weekly's config/congress-workforce.yaml, with "Labor relations
+# (FLRA)" in place of "Appropriations language".
+tag: Federal workforce in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
+patterns: fr_ai.topics.fr_workforce
+lists_dir: lists/fr-workforce
+exploration_log: exploration/fr-workforce.csv
+# Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
+text:
+  subject: "{topic}: week of {week}"
+  methods_url: https://data-stories.abigailhaddad.com/fr-workforce/#how
+  sections:                       # document type -> heading, in the order the email lists them
+    Rule: Rules
+    Proposed Rule: Proposed rules
+    Presidential Document: Presidential documents
+    Notice: Notices
+  top_section: Top item          # heading over the opening item
+  other_section: Other documents
+  type_word:
+    Rule: rule
+    Proposed Rule: proposed rule
+    Presidential Document: presidential document
+    Notice: notice
+  type_word_default: document     # a type not listed above is shown lower-cased; with no type at all, this
+  lead_verb:
+    Rule: issued a rule
+    Proposed Rule: proposed a rule
+    Notice: published a notice
+    Presidential Document: published a presidential document
+  lead_verb_default: published a document
+  lead: "{agency} {verb}: {link}. {why}"
+  lead_comments_due: " Comments are due {date}."
+  lead_takes_effect: " It takes effect {date}."
+  published: published {date}
+  effective: effective {date}
+  comments_due: comments due {date}
+  comments_closed: comments closed {date}
+  footer_claude: Written with Claude.
+  footer: "[How this is made]({methods}) · [Code]({repo})"
+  full_title: "# Full list, week of {week}"
+  full_failed: "not in the email: Claude's answer failed the checks ({problems})"
+  full_passing: "not in the email: passing mention"
+  full_in_email: "in the email ({centrality})"
+  full_declined: declined by Claude
+  full_dropped: "dropped by the screen model: {reason}"
+  full_unclassified: not classified
+  full_note: " Note: {note}."
+  full_why: " Why: {why}"
+  full_quote: ' Quote: "{quote}"'
+  full_routine: "not in the email: routine notice (title has '{match}')"
+  full_repeat: "not in the email: published again; first published {date} ({number})"
+models:
+  screen: claude-haiku-5-5
+  pick: claude-sonnet-5-5
+prices_per_million_tokens:
+  claude-haiku-5-5:
+    input: 0.1
+    output: 0.5
+  claude-sonnet-5-5:
+    input: 2.0
+    output: 10.0
+weekly_cap_usd: 2.0
+topics:
+- Hiring authorities
+- Schedule Policy/Career and Schedule F
+- Veterans' preference
+- Probation, removals and appeals
+- Layoffs, RIFs and hiring freezes
+- Merit system, OPM and MSPB authority
+- Senior Executive Service
+- Pay and locality pay
+- Telework and return to office
+- Hiring process and assessments
+- Security clearances
+- Benefits and leave
+- Federal workforce, other
+- Labor relations (FLRA)
+scope: |
+  The list is "Federal workforce in the Federal Register": documents that change, propose to change or carry out
+  the rules for the federal civilian workforce.
+  In scope, with the label to use:
+  Hiring authorities: new or changed authority to appoint people (direct hire, excepted service, noncompetitive or
+  term appointments, Pathways, Schedules A to D);
+  Schedule Policy/Career and Schedule F: placing positions in those schedules, and policy-influencing position rules;
+  Veterans' preference: in hiring, retention or layoffs;
+  Probation, removals and appeals: probationary periods, removals and adverse actions, performance-based actions,
+  appeal rights and MSPB procedures;
+  Layoffs, RIFs and hiring freezes: reductions in force, furloughs, freezes, deferred resignation, administrative
+  leave for workforce cuts;
+  Merit system, OPM and MSPB authority: the competitive service, the civil service rules, merit system principles,
+  prohibited personnel practices, Office of Special Counsel procedures, and OPM's human capital rules;
+  Senior Executive Service: SES and senior-level rules (not membership lists of performance review boards);
+  Pay and locality pay: pay rates, locality pay, special rates, time-in-grade, the prevailing rate system;
+  Telework and return to office;
+  Hiring process and assessments: how applicants are assessed and selected, qualification standards;
+  Security clearances: clearances, background investigations and suitability;
+  Benefits and leave: leave, retirement, health and life insurance, long-term care, the Thrift Savings Plan;
+  Labor relations (FLRA): Federal Labor Relations Authority rules and decisions of general effect, the Federal Service
+  Impasses Panel, collective bargaining and official time for federal employees;
+  Federal workforce, other: another change to federal civilian employment rules, and Chief Human Capital Officers
+  Council meetings.
+  Presidential documents on the civil service count. Out of scope: military personnel rules, contractor staffing,
+  state and private-sector employment, and routine renewals of retirement and benefit forms.
+negatives: |
+  Examples that are NOT in scope (include=false): an IRS rule on automatic enrollment in private retirement plans; a
+  Railroad Retirement Board tax-rate notice; a Labor Department rule on pharmacy benefit manager fees in private
+  health plans; a Sentencing Commission amendment about probation for offenders.
+screen_system: |
+  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
+pick_system: |
+  You choose and explain items for a weekly email about Federal Register documents. {scope}
+
+  {negatives}
+
+  Relevance matters more than coverage: when a document is only adjacent to the labels above, set include=false. Set centrality 'main' when the document's own subject is in scope, 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). For topic, use the label that fits best. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+screen_fields:
+  relevant: True unless the document plainly has nothing to do with the scope
+  reason: A few words on why
+pick_fields:
+  centrality: 'main: the document''s own subject is in scope (a rule on probationary periods, a civil service rule change,
+    an FLRA procedural rule). substantial: a distinct, significant part of the document is in scope, beyond a mention.
+    passing: the document is about something else and the in-scope link is one provision or a mention.'
+  says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
+    notice or a title-only listing).
+  why: 'One plain sentence of at most 20 words saying what the document does, leading with the action: ''Ends the rule
+    that employees spend a year in a grade before promotion''; ''Lets agencies place employees on paid leave while their
+    jobs are eliminated''. Say what it does, not why it matters. Don''t repeat the title, and don''t name the issuing agency
+    (the email already does). Use only names and numbers that appear in the document. No advice, no hype, no he/she.'
+  quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
+    character; do not paraphrase or join separate passages.
+  consequence: '3: binding rule, executive order or major new requirement or program; 2: proposal, guidance, open comment
+    request or notable action; 1: routine (meeting, information collection, single notice or listing)'

@@ -1,0 +1,129 @@
+# Prompts and settings for the weekly 'Permitting reform in the Federal Register' email (fr-permitting).
+# Not sent yet: no Buttondown tag, and the scheduled workflow runs fr-ai only. Run it with `fr-ai --topic fr-permitting`.
+# src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
+# {scope} and {negatives} in the system prompts are filled in from the keys of those names.
+# The regex screen is in src/fr_ai/topics/fr_permitting.py.
+tag: Permitting reform in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
+patterns: fr_ai.topics.fr_permitting
+lists_dir: lists/fr-permitting
+exploration_log: exploration/fr-permitting.csv
+# Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
+text:
+  subject: "{topic}: week of {week}"
+  methods_url: https://data-stories.abigailhaddad.com/fr-permitting/#how
+  sections:                       # document type -> heading, in the order the email lists them
+    Rule: Rules
+    Proposed Rule: Proposed rules
+    Presidential Document: Presidential documents
+    Notice: Notices
+  top_section: Top item          # heading over the opening item
+  other_section: Other documents
+  type_word:
+    Rule: rule
+    Proposed Rule: proposed rule
+    Presidential Document: presidential document
+    Notice: notice
+  type_word_default: document     # a type not listed above is shown lower-cased; with no type at all, this
+  lead_verb:
+    Rule: issued a rule
+    Proposed Rule: proposed a rule
+    Notice: published a notice
+    Presidential Document: published a presidential document
+  lead_verb_default: published a document
+  lead: "{agency} {verb}: {link}. {why}"
+  lead_comments_due: " Comments are due {date}."
+  lead_takes_effect: " It takes effect {date}."
+  published: published {date}
+  effective: effective {date}
+  comments_due: comments due {date}
+  comments_closed: comments closed {date}
+  footer_claude: Written with Claude.
+  footer: "[How this is made]({methods}) · [Code]({repo})"
+  full_title: "# Full list, week of {week}"
+  full_failed: "not in the email: Claude's answer failed the checks ({problems})"
+  full_passing: "not in the email: passing mention"
+  full_in_email: "in the email ({centrality})"
+  full_declined: declined by Claude
+  full_dropped: "dropped by the screen model: {reason}"
+  full_unclassified: not classified
+  full_note: " Note: {note}."
+  full_why: " Why: {why}"
+  full_quote: ' Quote: "{quote}"'
+  full_routine: "not in the email: routine notice (title has '{match}')"
+  full_repeat: "not in the email: published again; first published {date} ({number})"
+models:
+  screen: claude-haiku-5-5
+  pick: claude-sonnet-5-5
+prices_per_million_tokens:
+  claude-haiku-5-5:
+    input: 0.1
+    output: 0.5
+  claude-sonnet-5-5:
+    input: 2.0
+    output: 10.0
+weekly_cap_usd: 2.0
+topics:
+- Agency NEPA procedures
+- Categorical exclusions
+- CEQ and the Permitting Council
+- NEPA assignment to states
+- Objection and review rules
+- Programmatic environmental impact statements
+- Major project environmental impact statements
+- Permit-program reform
+- Permitting, other
+scope: |
+  The list is "Permitting reform in the Federal Register": documents that change how federal environmental review
+  and permitting work, or that start, decide or end a big review.
+  In scope:
+  (1) agency NEPA implementing procedures and their revisions, proposed or final, including comment-period changes;
+  (2) categorical exclusions an agency creates, adopts from another agency, or writes into its rules, and
+  categorical exclusions enacted by statute that an agency adopts by rule;
+  (3) actions by the Council on Environmental Quality, the Federal Permitting Improvement Steering Council and
+  FAST-41 (covered projects, permitting timetables, guidance);
+  (4) memoranda of understanding that assign NEPA duties to a state (the Surface Transportation Project Delivery
+  Program) and applications for them;
+  (5) agency rules on objection processes, pre-decisional administrative review and other review procedures, and
+  agency-wide policy statements on environmental review (for example how an agency will review a class of
+  applications);
+  (6) notices of intent, records of decision and terminations for programmatic environmental impact statements;
+  (7) notices of intent, records of decision and terminations for environmental impact statements on major
+  projects: interstate pipelines and LNG terminals, large transmission lines, reactors and enrichment plants, large
+  mines, ports and major highways; and permit-program reforms such as changes to how Clean Water Act section 404
+  permits or deepwater port licenses are processed.
+  Out of scope: environmental assessments and findings of no significant impact for single projects, scoping notices,
+  schedules and site visits for single projects, single permits or licenses, and rules about something else that
+  only say, in a boilerplate paragraph, that they are categorically excluded under NEPA.
+negatives: |
+  Examples that are NOT in scope (include=false): a Coast Guard safety-zone rule whose only NEPA text is the
+  paragraph saying it is categorically excluded; an EPA air-plan approval that mentions new source review
+  permitting; a notice of intent to prepare an environmental impact statement for a park's temporary road closure;
+  a Bureau of Land Management notice of a single right-of-way application; FHWA's notice limiting claims on one
+  highway project.
+screen_system: |
+  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
+pick_system: |
+  You choose and explain items for a weekly email about Federal Register documents. {scope}
+
+  {negatives}
+
+  Relevance matters more than coverage: when a document is only adjacent to the seven areas, set include=false. Set centrality 'main' when the document's own subject is in one of the seven areas, 'substantial' when a distinct, significant part of it is (for example a licensing rule with a new section on environmental review), and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A boilerplate paragraph saying the document is categorically excluded under NEPA never counts. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+screen_fields:
+  relevant: True unless the document plainly has nothing to do with the scope
+  reason: A few words on why
+pick_fields:
+  centrality: 'main: the document''s own subject is in scope (revised NEPA implementing procedures, a new categorical
+    exclusion, a notice of intent for a programmatic environmental impact statement). substantial: a distinct, significant
+    part of the document is in scope, beyond a mention. passing: the document is about something else and the in-scope
+    link is one provision, a mention, or the categorical-exclusion boilerplate.'
+  says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
+    notice or a title-only listing).
+  why: 'One plain sentence of at most 20 words saying what the document does, leading with the action: ''Replaces the
+    department''s NEPA procedures and adds categorical exclusions for routine facility work''; ''Starts a programmatic
+    review of drone operations at national airspace test sites''. Say what it does, not why it matters. Don''t repeat
+    the title, and don''t name the issuing agency (the email already does). Use only names and numbers that appear in the
+    document. No advice, no hype, no he/she.'
+  quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
+    character; do not paraphrase or join separate passages.
+  consequence: '3: binding rule, executive order or major new requirement or program; 2: proposal, guidance, open comment
+    request or notable action; 1: routine (meeting, information collection, single license or listing)'

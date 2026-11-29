@@ -1,0 +1,443 @@
+[
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22093",
+   "type": "Rule",
+   "title": "Personnel Management in Agencies: Strategic Human Capital Management",
+   "abstract": "The Office of Personnel Management (OPM) is issuing a final rule to modernize the framework governing personnel management and strategic human capital management in Federal agencies. This rule amends the regulatory framework for personnel management in Federal agencies to streamline human capital planning and reporting requirements, strengthen the authority of agency Chief Human Capital Officers (CHCOs), update employee survey requirements, and align the regulatory framework with Executive branch priorities for a high- performing Federal workforce. OPM carefully considered all public comments received on the proposed rule and has made targeted revisions in response.",
+   "action": "Final rule.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF PERSONNEL MANAGEMENT",
+     "name": "Personnel Management Office",
+     "id": 406,
+     "url": "https://www.federalregister.gov/agencies/personnel-management-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/406",
+     "parent_id": null,
+     "slug": "personnel-management-office"
+    }
+   ],
+   "agency_names": [
+    "Personnel Management Office"
+   ],
+   "publication_date": "2026-10-29",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/29/2026-22093/personnel-management-in-agencies-strategic-human-capital-management",
+   "docket_ids": [
+    "Docket ID: OPM-2026-0368"
+   ],
+   "toc_subject": "Personnel Management in Agencies",
+   "toc_doc": "Strategic Human Capital Management",
+   "topics": [
+    "Authority delegations (Government agencies)",
+    "Government employees"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "250",
+     "title": 5
+    }
+   ],
+   "regulation_id_numbers": [
+    "3206-AO77"
+   ],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23732",
+   "type": "Rule",
+   "title": "Updates and Amendments to the Civil Service Rules",
+   "abstract": "The Office of Personnel Management (OPM) is confirming the effective date of the direct final rule updating and amending obsolete and outdated provisions of the Civil Service Rules. OPM received no significant adverse comments and therefore confirms that the direct final rule became effective as scheduled.",
+   "action": "Direct final rule; confirmation of effective date.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF PERSONNEL MANAGEMENT",
+     "name": "Personnel Management Office",
+     "id": 406,
+     "url": "https://www.federalregister.gov/agencies/personnel-management-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/406",
+     "parent_id": null,
+     "slug": "personnel-management-office"
+    }
+   ],
+   "agency_names": [
+    "Personnel Management Office"
+   ],
+   "publication_date": "2026-11-20",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23732/updates-and-amendments-to-the-civil-service-rules",
+   "docket_ids": [
+    "Docket ID: OPM-2026-0562"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Updates and Amendments to the Civil Service Rules",
+   "topics": [
+    "Administrative practice and procedure",
+    "Government employees",
+    "Investigations"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2",
+     "title": 5
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "3",
+     "title": 5
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "5",
+     "title": 5
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "6",
+     "title": 5
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "9",
+     "title": 5
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "10",
+     "title": 5
+    }
+   ],
+   "regulation_id_numbers": [
+    "3206-AP19"
+   ],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23046",
+   "type": "Notice",
+   "title": "Chief Human Capital Officers Council Meeting",
+   "abstract": null,
+   "action": "Notice of meeting.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF PERSONNEL MANAGEMENT",
+     "name": "Personnel Management Office",
+     "id": 406,
+     "url": "https://www.federalregister.gov/agencies/personnel-management-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/406",
+     "parent_id": null,
+     "slug": "personnel-management-office"
+    }
+   ],
+   "agency_names": [
+    "Personnel Management Office"
+   ],
+   "publication_date": "2026-11-12",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23046/chief-human-capital-officers-council-meeting",
+   "docket_ids": [],
+   "toc_subject": "Hearings, Meetings, Proceedings, etc.",
+   "toc_doc": "Chief Human Capital Officers Council",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23149",
+   "type": "Notice",
+   "title": "Extension of Suspension of Applications for Federal Long Term Care Insurance Program (FLTCIP) Coverage",
+   "abstract": "The U.S. Office of Personnel Management (OPM) is announcing an extension of the suspension of applications for FLTCIP coverage that came into effect on December 19, 2024.",
+   "action": "Notice of extension of suspension of applications for FLTCIP coverage.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF PERSONNEL MANAGEMENT",
+     "name": "Personnel Management Office",
+     "id": 406,
+     "url": "https://www.federalregister.gov/agencies/personnel-management-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/406",
+     "parent_id": null,
+     "slug": "personnel-management-office"
+    }
+   ],
+   "agency_names": [
+    "Personnel Management Office"
+   ],
+   "publication_date": "2026-11-13",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/13/2026-23149/extension-of-suspension-of-applications-for-federal-long-term-care-insurance-program-fltcip-coverage",
+   "docket_ids": [],
+   "toc_subject": null,
+   "toc_doc": "Extension of Suspension of Applications for Federal Long Term Care Insurance Program Coverage",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22813",
+   "type": "Notice",
+   "title": "Membership of the Senior Executive Service and Senior Professional Standing Performance Review Boards",
+   "abstract": "Pursuant to the requirements of 5 U.S.C. 4314(c)(4), the Department of Justice announces the membership of its 2026 Senior Executive Service (SES) and Senior Professional (SP) Standing Performance Review Boards (PRBs). The purpose of a PRB is to provide fair and impartial review of SES and SP performance appraisals, executive development plans, and award recommendations/pay adjustments. The PRBs will make recommendations regarding the final performance ratings to be assigned, SES/SP awards and/or pay adjustments to be awarded.",
+   "action": "Notice of Department of Justice's standing members of the Senior Executive Service and Senior Professional Performance Review Boards.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF JUSTICE",
+     "name": "Justice Department",
+     "id": 268,
+     "url": "https://www.federalregister.gov/agencies/justice-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/268",
+     "parent_id": null,
+     "slug": "justice-department"
+    }
+   ],
+   "agency_names": [
+    "Justice Department"
+   ],
+   "publication_date": "2026-11-09",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/09/2026-22813/membership-of-the-senior-executive-service-and-senior-professional-standing-performance-review",
+   "docket_ids": [],
+   "toc_subject": null,
+   "toc_doc": "Performance Review Board Members",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22837",
+   "type": "Notice",
+   "title": "Privacy Act of 1974; System of Records",
+   "abstract": "In accordance with the Privacy Act of 1974, the Office of Personnel Management (OPM) proposes to modify and republish in full a system of records previously titled \"OPM/Central-21, Federal Employee Viewpoint Survey\" which will be renamed \"OPM/Central-21, Annual Employee Survey.\" The modification is necessary to reflect the replacement of OPM's centrally administered Federal Employee Viewpoint Survey (FEVS) with the Annual Employee Survey (AES). Under the revised model, executive agencies administer the AES to their own employees and provide OPM and the Office of Management and Budget (OMB) only de- identified data for governmentwide analysis and reporting. OPM/Central- 21 will cover identifiable records OPM maintains when administering the AES to OPM employees and retained records from prior FEVS administrations. It will not cover identifiable AES records maintained by other agencies.",
+   "action": "Notice of a modified system of records.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF PERSONNEL MANAGEMENT",
+     "name": "Personnel Management Office",
+     "id": 406,
+     "url": "https://www.federalregister.gov/agencies/personnel-management-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/406",
+     "parent_id": null,
+     "slug": "personnel-management-office"
+    }
+   ],
+   "agency_names": [
+    "Personnel Management Office"
+   ],
+   "publication_date": "2026-11-09",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/09/2026-22837/privacy-act-of-1974-system-of-records",
+   "docket_ids": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22224",
+   "type": "Notice",
+   "title": "Agency Information Collection Request: 3206-0170, Application for Refund of Retirement Deductions, SF 3106 and Current/Former Spouse(s) Notification of Application for Refund of Retirement Deductions Under FERS, SF 3106A",
+   "abstract": "Retirement Services offers the general public and other Federal agencies the opportunity to comment on the reinstatement of an expired information collection request (ICR), Application for Refund of Retirement Deductions, Federal Employees Retirement System, SF 3106 and Current/Former Spouse's Notification of Application for Refund of Retirement Deductions under FERS, SF 3106A.",
+   "action": "60-Day Notice and request for comments.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF PERSONNEL MANAGEMENT",
+     "name": "Personnel Management Office",
+     "id": 406,
+     "url": "https://www.federalregister.gov/agencies/personnel-management-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/406",
+     "parent_id": null,
+     "slug": "personnel-management-office"
+    }
+   ],
+   "agency_names": [
+    "Personnel Management Office"
+   ],
+   "publication_date": "2026-10-30",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22224/agency-information-collection-request-3206-0170-application-for-refund-of-retirement-deductions-sf",
+   "docket_ids": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Application for Refund of Retirement Deductions, Current/Former Spouse(s) Notification of Application for Refund of Retirement Deductions under FERS",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23530",
+   "type": "Rule",
+   "title": "Automatic Enrollment Requirements Under Section 414A",
+   "abstract": "This document sets forth final regulations that provide guidance with respect to the automatic enrollment requirements that apply to certain retirement plans. The regulations reflect statutory changes made by the SECURE 2.0 Act of 2022 requiring that certain cash or deferred arrangements and salary reduction agreements be eligible automatic contribution arrangements that satisfy additional specified requirements. The regulations affect participants in, beneficiaries of, employers maintaining, and administrators of certain retirement plans that include cash or deferred arrangements or annuity contracts purchased under salary reduction agreements and other retirement plans that include eligible automatic contribution arrangements.",
+   "action": "Final regulations.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE TREASURY",
+     "name": "Treasury Department",
+     "id": 497,
+     "url": "https://www.federalregister.gov/agencies/treasury-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+     "parent_id": null,
+     "slug": "treasury-department"
+    },
+    {
+     "raw_name": "Internal Revenue Service",
+     "name": "Internal Revenue Service",
+     "id": 254,
+     "url": "https://www.federalregister.gov/agencies/internal-revenue-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/254",
+     "parent_id": 497,
+     "slug": "internal-revenue-service"
+    }
+   ],
+   "agency_names": [
+    "Treasury Department",
+    "Internal Revenue Service"
+   ],
+   "publication_date": "2026-11-18",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23530/automatic-enrollment-requirements-under-section-414a",
+   "docket_ids": [
+    "TD 10061"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Automatic Enrollment Requirements under Section 414A",
+   "topics": [
+    "Income taxes",
+    "Reporting and recordkeeping requirements"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 26
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "602",
+     "title": 26
+    }
+   ],
+   "regulation_id_numbers": [
+    "1545-BR08"
+   ],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23352",
+   "type": "Notice",
+   "title": "2027 Railroad Experience Rating Proclamations, Monthly Compensation Base and Other Determinations",
+   "abstract": "As required by the Railroad Unemployment Insurance Act (Act), the Railroad Retirement Board (RRB) hereby publishes its notice for calendar year 2027 of account balances, factors used in calculating experience-based employer contribution rates, computation of amounts related to the monthly compensation base, and the maximum daily benefit rate for days of unemployment or sickness.",
+   "action": "Notice.",
+   "agencies": [
+    {
+     "raw_name": "RAILROAD RETIREMENT BOARD",
+     "name": "Railroad Retirement Board",
+     "id": 444,
+     "url": "https://www.federalregister.gov/agencies/railroad-retirement-board",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/444",
+     "parent_id": null,
+     "slug": "railroad-retirement-board"
+    }
+   ],
+   "agency_names": [
+    "Railroad Retirement Board"
+   ],
+   "publication_date": "2026-11-17",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23352/2027-railroad-experience-rating-proclamations-monthly-compensation-base-and-other-determinations",
+   "docket_ids": [],
+   "toc_subject": null,
+   "toc_doc": "2027 Railroad Experience Rating Proclamations, Monthly Compensation Base and Other Determinations",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-22610",
+   "type": "Notice",
+   "title": "Expedited Office of Management and Budget Review and Public Comment: Unaccompanied Alien Children Sponsor Application Packet",
+   "abstract": "The Office of Refugee Resettlement (ORR), Administration for Children and Families (ACF), Department of Health and Human Services, requests expedited review, from the Office of Management and Budget (OMB), of an information collection from ORR and invites public comments on the proposed collection. This information collection ensures that ORR obtains and documents critical information needed to assess sponsor suitability, identify potential safety risks, and support the safe and timely release of unaccompanied alien children to suitable sponsors.",
+   "action": "Request for Public Comments.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Administration for Children and Families",
+     "name": "Children and Families Administration",
+     "id": 49,
+     "url": "https://www.federalregister.gov/agencies/children-and-families-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/49",
+     "parent_id": 221,
+     "slug": "children-and-families-administration"
+    }
+   ],
+   "agency_names": [
+    "Health and Human Services Department",
+    "Children and Families Administration"
+   ],
+   "publication_date": "2026-11-05",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/05/2026-22610/expedited-office-of-management-and-budget-review-and-public-comment-unaccompanied-alien-children",
+   "docket_ids": [
+    "Office of Management and Budget #: 0970-0278"
+   ],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Unaccompanied Alien Children Sponsor Application Packet",
+   "topics": [],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "correction_of": null,
+   "full_text": null
+  }
+ }
+]
