@@ -200,7 +200,10 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             "control_sampled": sum(1 for c in sampled if c["tier"] == "control"),
             "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
-            "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored)}
+            "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored),
+            # main-tier documents Claude never judged because the dollar cap was reached: a scheduled send is held
+            "cap_unreviewed": [r["document_number"] for r in decisions if r["tier"] == "main" and
+                               ((r.get("screen") or {}).get("status") == "cap" or (r.get("pick") or {}).get("status") == "cap")]}
     if any(c.get("routine") for c in cands) or any(c.get("repeat_of") for c in cands):   # topics with these rules
         meta["full_list_only_routine"] = sum(1 for c in cands if c.get("routine"))
         meta["full_list_only_repeat"] = sum(1 for c in cands if c.get("repeat_of"))
@@ -290,16 +293,23 @@ def main(argv=None) -> int:
         print(json.dumps({"proposals": [t for t, _ in props]}))
         if a.open_issues:
             print(json.dumps({"issues_opened": explore.open_issues(props)}))
+    cap_held = a.mode == "send" and bool(e["meta"]["cap_unreviewed"])
+    if cap_held:
+        print(f"the dollar cap was reached before Claude judged: {', '.join(e['meta']['cap_unreviewed'])}", file=sys.stderr)
     if e["meta"]["quiet"]:
+        if cap_held:
+            print("HELD: nothing to send, but documents went unjudged; failing the run", file=sys.stderr)
+            return 3
         return 0
     stem.with_suffix(".md").write_text(e["subject"] + "\n\n" + e["body"])
     if e["meta"]["full_list_only"]:
         print(f"kept off the email (Claude's answer failed the checks; see the full list): "
               f"{', '.join(e['meta']['full_list_only'])}", file=sys.stderr)
     mode = a.mode
-    held = mode == "send" and not use_llm   # a held send saves a draft and then fails the run, so someone notices
+    # a held send saves a draft and then fails the run, so someone notices
+    held = mode == "send" and (not use_llm or cap_held)
     if held:
-        print("NOT SENDING without the model: saving a draft instead", file=sys.stderr)
+        print("NOT SENDING without the model's judgment on every document: saving a draft instead", file=sys.stderr)
         mode = "draft"
     if mode == "dry-run":
         return 0
@@ -313,7 +323,7 @@ def main(argv=None) -> int:
             p = posts.write_post(Path("."), TOPIC, SLUG, str(start), e["subject"], e["body"])
             print(json.dumps({"post": str(p)}))
     if held:
-        print("HELD: the scheduled send was saved as a draft because the model did not run; failing the run",
+        print("HELD: the scheduled send was saved as a draft because the model did not judge every document; failing the run",
               file=sys.stderr)
         return 3   # a held send: topic-mail's send-mode action and every pipeline use 3 (argparse exits 2)
     return 0

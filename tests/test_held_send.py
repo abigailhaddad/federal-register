@@ -8,15 +8,15 @@ from fr_ai import run
 
 META = {k: 0 for k in ("week_start", "documents", "regex_passed", "screen_kept", "included", "included_by_code",
                        "explore_sampled", "control_sampled", "explored_in_scope", "passing")}
-META |= {"full_list_only": [], "quiet": False, "cost": {}}
+META |= {"full_list_only": [], "quiet": False, "cost": {}, "cap_unreviewed": []}
 EDITIONS = []
 
 
-def setup(monkeypatch, tmp_path):
+def setup(monkeypatch, tmp_path, **meta):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(run, "eastern_today", lambda: dt.date(2026, 11, 28))
     monkeypatch.setattr(run, "build", lambda start, use_llm, cap: {
-        "meta": dict(META), "decisions": [], "full_list": "list", "subject": "S", "body": "B", "log": []})
+        "meta": dict(META) | meta, "decisions": [], "full_list": "list", "subject": "S", "body": "B", "log": []})
     sent = []
     fake = types.ModuleType("topic_mail")
     fake.send = lambda topic, subject, body, edition, mode, preview_to: (sent.append(mode), EDITIONS.append(edition)) and {"action": "draft"}
@@ -49,3 +49,32 @@ def test_edition_key_starts_with_the_slug(monkeypatch, tmp_path):
     run.main(["--week", "2026-11-16", "--mode", "draft", "--example", "--no-llm", "--out", str(tmp_path / "out")])
     assert EDITIONS == ["fr-ai-2026-11-16", "fr-ai-2026-11-16-example"]
     assert run.edition_key(dt.date(2026, 11, 16)) == f"{run.SLUG}-2026-11-16"
+
+
+def _with_model(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    for f in ("write_log", "read_log", "proposals"):
+        monkeypatch.setattr(run.explore, f, lambda *a, **k: [])
+    monkeypatch.setattr(run, "LISTS", run.Path("lists"))
+
+
+def test_cap_on_main_documents_holds_the_send(monkeypatch, tmp_path, capsys):
+    sent = setup(monkeypatch, tmp_path, cap_unreviewed=["2026-1"])
+    _with_model(monkeypatch)
+    rc = run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")])
+    assert rc == 3 and sent == ["draft"] and "HELD" in capsys.readouterr().err
+    assert not (tmp_path / "posts").exists()
+
+
+def test_cap_hold_on_a_quiet_week_still_fails(monkeypatch, tmp_path):
+    sent = setup(monkeypatch, tmp_path, cap_unreviewed=["2026-1"], quiet=True)
+    _with_model(monkeypatch)
+    assert run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")]) == 3
+    assert sent == []
+
+
+def test_cap_on_main_documents_does_not_block_a_draft(monkeypatch, tmp_path):
+    sent = setup(monkeypatch, tmp_path, cap_unreviewed=["2026-1"])
+    _with_model(monkeypatch)
+    assert run.main(["--week", "2026-11-16", "--mode", "draft", "--out", str(tmp_path / "out")]) == 0
+    assert sent == ["draft"]

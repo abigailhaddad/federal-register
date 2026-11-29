@@ -51,3 +51,10 @@ def test_cap_falls_on_exploration_first(monkeypatch):
     e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS])
     main = [r for r in e["decisions"] if r["tier"] == "main"][0]
     assert main["pick"]["source"] == "claude"   # the main candidate was classified before the cap hit
+    assert e["meta"]["cap_unreviewed"] == []    # a cap that falls only on exploration doesn't hold the send
+
+
+def test_cap_on_a_main_document_is_recorded(monkeypatch):
+    monkeypatch.setattr(llm, "parse", lambda *a, **k: (_ for _ in ()).throw(llm.CapReached("cap")))
+    e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS])
+    assert e["meta"]["cap_unreviewed"] == ["2026-1"]
