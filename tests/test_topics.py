@@ -94,26 +94,20 @@ def notice(n, date, title="SMR, LLC; Palisades SMR, LLC; Pioneer Units 1 and 2; 
                     "docket_ids": list(dockets)}}
 
 
-def test_repeats_by_docket_and_title():
-    """NRC ran the same application notice on Nov 10 and Nov 17, 2026 (2026-22884, 2026-23355)."""
-    asked = []
-
-    def earlier(doc, start):
-        asked.append(doc["document_number"])
-        return {"document_number": "2026-22884", "publication_date": "2026-11-10"} if doc["document_number"] == "2026-23355" else None
-
+def test_repeats_only_within_the_week():
+    """NRC ran the same application notice on Nov 10 and Nov 17, 2026 (2026-22884, 2026-23355). Each email stands
+    alone (Abigail, 2026-11-29), so the Nov 17 one is listed again; only a repeat within the same week shows once."""
     cands = [notice("2026-23355", "2026-11-17"),
              notice("2026-23400", "2026-11-19"),                                   # same notice twice in one week
              notice("2026-23401", "2026-11-19", title="Other Plant; License Amendment Application"),
              notice("C1-2026-21030", "2026-11-12", typ="Rule"),                   # a correction: never a repeat
              {"doc": {"document_number": "2026-23236", "title": "Sunshine Act Meetings", "type": "Notice",
                       "docket_ids": ["NRC-2026-0001"], "publication_date": "2026-11-17"}, "routine": "Sunshine Act"}]
-    run.mark_repeats(cands, dt.date(2026, 11, 16), earlier=earlier)
+    run.mark_repeats(cands)
     rep = {c["doc"]["document_number"]: c.get("repeat_of") for c in cands}
-    assert rep["2026-23355"] == {"document_number": "2026-22884", "publication_date": "2026-11-10"}
+    assert rep["2026-23355"] is None                                               # an earlier week never counts
     assert rep["2026-23400"] == {"document_number": "2026-23355", "publication_date": "2026-11-17"}
     assert rep["2026-23401"] is None and rep["C1-2026-21030"] is None and rep["2026-23236"] is None
-    assert asked == ["2026-23355", "2026-23401"]   # routine documents and corrections are never looked up
 
 
 def test_full_list_says_why_a_document_is_left_out():

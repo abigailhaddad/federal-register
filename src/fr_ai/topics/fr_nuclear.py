@@ -6,9 +6,9 @@ fusion energy. The screen does not read the full text.
 
 Routine documents pass but go to the full list only, without a model call (FULL_LIST_ONLY): NRC's biweekly notices
 of license amendments, information collections, Sunshine Act and other meeting notices, performance review boards,
-Privacy Act notices, and anything about nuclear weapons. NRC re-publishes some application notices every week for
-several weeks; a document with the same docket, type and title as one published in the REPEAT_LOOKBACK_DAYS before
-it (or earlier the same week) goes to the full list too (run.mark_repeats). Patterns are case-insensitive.
+Privacy Act notices, and anything about nuclear weapons. A notice with the same docket, type and title
+as one earlier the same week goes to the full list too (run.mark_repeats); one re-published in a later week is
+listed again, since each email stands alone. Patterns are case-insensitive.
 """
 
 FIELDS = ["title", "abstract", "action"]
@@ -45,8 +45,8 @@ FULL_LIST_ONLY = [
     r"Submission for OMB Review", r"nuclear weapons?", r"\bSentinel\b", r"\bICBM\b", r"Stockpile",
 ]
 
-# Days back to look for an earlier document with the same docket, type and title (a re-published notice).
-REPEAT_LOOKBACK_DAYS = 42
+# Show a notice re-published within the same week once (same docket, type and title). Earlier weeks never count.
+SAME_WEEK_REPEATS = True
 
 
 EXPLORE: dict[str, str] = {

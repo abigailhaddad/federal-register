@@ -31,7 +31,7 @@ patterns = topic_patterns()
 LISTS = Path(_cfg().get("lists_dir", "lists"))   # each sent edition's full list; fr-ai: lists/
 # Optional in a topic's patterns module: look this many days back for an earlier document with the same docket,
 # type and title (a notice re-published every week); a repeat goes to the full list only.
-REPEAT_DAYS = getattr(patterns, "REPEAT_LOOKBACK_DAYS", 0)
+SAME_WEEK_REPEATS = getattr(patterns, "SAME_WEEK_REPEATS", False)
 # Optional: same_collection(doc) -> key. Two documents of the same week with the same key are listed once (the first
 # published); the other goes to the full list. Earlier weeks never count: each email stands alone.
 SAME_KEY = getattr(patterns, "same_collection", None)
@@ -58,30 +58,10 @@ def candidates(docs: list[dict]) -> list[dict]:
     return out
 
 
-def earlier_same(doc: dict, start: dt.date) -> dict | None:
-    """An earlier document (within REPEAT_DAYS before the week) with the same docket, type and title, from
-    FederalRegister.gov: {'document_number', 'publication_date'} or None."""
-    from fr_mirror import api
-    title = " ".join((doc.get("title") or "").split()).lower()
-    for docket in sorted(doc.get("docket_ids") or [], key=lambda x: not x.startswith(("NRC-", "Docket"))):
-        r = api.get(f"{api.BASE}/documents.json", params={
-            "conditions[docket_id]": docket, "per_page": 100,
-            "conditions[publication_date][gte]": (start - dt.timedelta(days=REPEAT_DAYS)).isoformat(),
-            "conditions[publication_date][lte]": (start - dt.timedelta(days=1)).isoformat(),
-            "fields[]": ["document_number", "title", "type", "publication_date"]})
-        if r.status_code != 200:
-            raise api.FetchError(f"documents in docket {docket}: HTTP {r.status_code}")
-        same = [x for x in (r.json().get("results") or []) if x.get("type") == doc.get("type")
-                and " ".join((x.get("title") or "").split()).lower() == title]
-        if same:
-            first = min(same, key=lambda x: x["publication_date"])
-            return {"document_number": first["document_number"], "publication_date": first["publication_date"]}
-    return None
-
-
-def mark_repeats(cands: list[dict], start: dt.date, earlier=earlier_same) -> None:
-    """c['repeat_of'] for a notice that repeats one with the same docket and title: an earlier one this week, or one
-    in the REPEAT_DAYS before it. Only notices with a docket number are checked, and never corrections."""
+def mark_repeats(cands: list[dict]) -> None:
+    """c['repeat_of'] for a notice that repeats an earlier one THIS WEEK with the same docket, type and title. Earlier
+    weeks never count: each email stands alone (Abigail, 2026-11-29), so a notice re-published in a later week is
+    listed again. Only notices with a docket number are checked, and never corrections."""
     seen = {}
     for c in sorted(cands, key=lambda c: (c["doc"].get("publication_date") or "", c["doc"]["document_number"])):
         d = c["doc"]
@@ -93,9 +73,6 @@ def mark_repeats(cands: list[dict], start: dt.date, earlier=earlier_same) -> Non
             c["repeat_of"] = seen[key]
             continue
         seen[key] = {"document_number": d["document_number"], "publication_date": d.get("publication_date")}
-        e = earlier(d, start)
-        if e:
-            c["repeat_of"] = e
 
 
 def mark_same_week(cands: list[dict], key=None) -> None:
@@ -184,8 +161,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         m = routine(c["doc"])
         if m:
             c["routine"] = m
-    if REPEAT_DAYS:
-        mark_repeats(cands, start)
+    if SAME_WEEK_REPEATS:
+        mark_repeats(cands)
     if SAME_KEY:
         mark_same_week(cands)
     in_main = {c["doc"]["document_number"] for c in cands}
