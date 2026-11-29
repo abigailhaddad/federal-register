@@ -26,7 +26,7 @@ from . import classify, data, explore, facts, llm, render
 from .config import SLUG, load as _cfg, topic_patterns
 from .screen import routine, screen, screen_text
 
-TOPIC = render.TOPIC
+TOPIC = render.TAG   # the Buttondown tag: topic-mail sends to it, posts/ front matter records it
 patterns = topic_patterns()
 LISTS = Path(_cfg().get("lists_dir", "lists"))   # each sent edition's full list; fr-ai: lists/
 # Optional in a topic's patterns module: look this many days back for an earlier document with the same docket,
@@ -222,7 +222,7 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     text = email_md.read_text(encoding="utf-8")
     subject, _, body = text.partition("\n\n")
     subject = subject.removeprefix("[Example] ").strip()
-    if not subject.startswith(TOPIC) or not body.strip():
+    if not subject.startswith(render.NAME) or not body.strip():
         raise SystemExit(f"{email_md} doesn't look like an {SLUG} email")
     if f"week of {render.week_label(start)}" not in subject:
         raise SystemExit(f"{email_md} is for another week ({subject})")

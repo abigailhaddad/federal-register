@@ -214,6 +214,7 @@ def test_publish_example_writes_post_with_note_and_no_email(tmp_path, monkeypatc
     text = p.read_text()
     assert p == tmp_path / "posts" / "fr-ai" / "2026-11-16.md"
     assert 'subject: "AI news in the Federal Register: week of Nov 16"' in text and "[Example]" not in text
+    assert '\ntopic: "AI: Federal Register"\n' in text   # front matter topic: is the Buttondown tag, not the name
     assert "\nexample: true\n" in text.split("---\n", 2)[1] + "\n"
     body = text.split("---\n", 2)[2]
     assert body.startswith("Commerce's Bureau of Industry and Security issued a rule") and "Example" not in body
@@ -266,3 +267,20 @@ def test_thin_documents_go_to_one_line_and_keep_their_quote_for_the_full_list(mo
 def test_hyphenated_name_checks_its_name_part():
     assert classify.name_in_source("H200-class", "exports of NVIDIA H200 chips")
     assert not classify.name_in_source("B300-class", "exports of NVIDIA H200 chips")
+
+
+def test_every_post_topic_is_its_slugs_tag():
+    """The hub refuses a post whose topic: isn't its topic's tag (data-stories build)."""
+    import json
+    from pathlib import Path
+
+    from fr_ai.config import load, slugs
+    posts = Path(__file__).resolve().parents[1] / "posts"
+    seen = 0
+    for p in sorted(posts.glob("*/*.md")):
+        assert p.parent.name in slugs(), p
+        front = p.read_text(encoding="utf-8").split("---\n", 2)[1]
+        topic = next(line.split(": ", 1)[1] for line in front.splitlines() if line.startswith("topic: "))
+        assert json.loads(topic) == load(p.parent.name)["tag"], p
+        seen += 1
+    assert seen

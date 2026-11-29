@@ -1,9 +1,10 @@
 # Prompts and settings for the weekly 'Permitting reform in the Federal Register' email (fr-permitting).
-# Not sent yet: no Buttondown tag, and the scheduled workflow runs fr-ai only. Run it with `fr-ai --topic fr-permitting`.
+# Not on the weekly schedule yet (the scheduled workflow runs fr-ai only). Run it by hand with `fr-ai --topic fr-permitting`.
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_permitting.py.
-tag: Permitting reform in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
+name: Permitting reform in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
+tag: "Permitting reform: Federal Register"   # the Buttondown tag, exactly; also posts/ front matter topic:
 patterns: fr_ai.topics.fr_permitting
 lists_dir: lists/fr-permitting
 exploration_log: exploration/fr-permitting.csv

@@ -25,7 +25,8 @@ def test_links_data_and_site():
 
 def test_every_topic_is_listed_with_its_config_and_methods():
     for s in slugs():
+        assert f"`{load(s)['tag']}`" in TEXT
         if s == "fr-ai":
             continue
-        assert load(s)["tag"] in TEXT
+        assert load(s)["name"] in TEXT
         assert f"(config/{s}.yaml)" in TEXT and f"(methods/{s}.md)" in TEXT

@@ -1,4 +1,4 @@
-"""Every fixed word of each topic's email lives in its config/<slug>.yaml (text:, tag:); none of it is typed into the
+"""Every fixed word of each topic's email lives in its config/<slug>.yaml (text:, name:, tag:); none of it is typed into the
 code too."""
 import re
 from pathlib import Path
@@ -21,7 +21,7 @@ def strings(v):
 
 @pytest.mark.parametrize("slug", slugs())
 def test_no_text_typed_into_code(slug):
-    for s in [load(slug)["tag"], *strings(load(slug)["text"])]:
+    for s in [load(slug)["name"], load(slug)["tag"], *strings(load(slug)["text"])]:
         head = s.strip()[:40]
         if len(head) < 12:          # short words ("rule", "Notices") also name document types in the logic
             continue
@@ -36,8 +36,12 @@ def test_every_text_key_is_used(slug):
         assert re.search(rf"""TEXT\[["']{k}["']\]|T\[["']{k}["']\]|\[["']{k}["' ]""", code) or f'"{k}' in code, k
 
 
-def test_each_topic_has_its_own_tag_and_methods_link():
+def test_each_topic_has_its_own_tag_name_and_methods_link():
     tags = [load(s)["tag"] for s in slugs()]
-    assert len(set(tags)) == len(tags)
+    names = [load(s)["name"] for s in slugs()]
+    assert len(set(tags)) == len(tags) and len(set(names)) == len(names)
+    for s in slugs():   # tags follow "Issue: Source"; the readable name is what subjects and headings show
+        assert load(s)["tag"].endswith(": Federal Register"), s
+        assert load(s)["name"].endswith(" in the Federal Register") and load(s)["name"] != load(s)["tag"], s
     for s in slugs():
         assert load(s)["text"]["methods_url"] == f"https://data-stories.abigailhaddad.com/{s}/#how"

@@ -61,7 +61,7 @@ def test_topic_config_is_complete(slug):
         assert hasattr(p, name), name
     assert set(c["text"]) >= set(config.load("fr-ai")["text"]) | {"full_routine", "full_repeat"}
     assert c["lists_dir"] == f"lists/{slug}" and c["exploration_log"] == f"exploration/{slug}.csv"
-    assert c["topics"] and c["tag"] != config.load("fr-ai")["tag"]
+    assert c["topics"] and c["tag"] != config.load("fr-ai")["tag"] and c["name"] != config.load("fr-ai")["name"]
     # the full list's words for each screen group live in the yaml, not the patterns module
     assert set(c["group_words"]) == set(p.GROUPS) and not hasattr(p, "GROUP_WORDS")
 

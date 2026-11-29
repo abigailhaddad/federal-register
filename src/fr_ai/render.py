@@ -20,7 +20,8 @@ import re
 from . import facts
 from .config import load as _cfg
 
-TOPIC = _cfg()["tag"]   # config/fr-ai.yaml
+NAME = _cfg()["name"]   # the readable name the subject line starts with, config/<slug>.yaml
+TAG = _cfg()["tag"]     # the Buttondown tag (and posts/ front matter topic:); never shown to readers
 TEXT = _cfg()["text"]   # every fixed word of the email, config/fr-ai.yaml
 
 HUB = TEXT["methods_url"]
@@ -163,4 +164,4 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
 
 
 def subject(start: dt.date) -> str:
-    return TEXT["subject"].format(topic=TOPIC, week=week_label(start))
+    return TEXT["subject"].format(topic=NAME, week=week_label(start))

@@ -1,9 +1,10 @@
 # Prompts and settings for the weekly 'Nuclear energy in the Federal Register' email (fr-nuclear).
-# Not sent yet: no Buttondown tag, and the scheduled workflow runs fr-ai only. Run it with `fr-ai --topic fr-nuclear`.
+# Not on the weekly schedule yet (the scheduled workflow runs fr-ai only). Run it by hand with `fr-ai --topic fr-nuclear`.
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_nuclear.py.
-tag: Nuclear energy in the Federal Register   # the Buttondown tag, exactly; also the subject line's start
+name: Nuclear energy in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
+tag: "Nuclear energy: Federal Register"   # the Buttondown tag, exactly; also posts/ front matter topic:
 patterns: fr_ai.topics.fr_nuclear
 lists_dir: lists/fr-nuclear
 exploration_log: exploration/fr-nuclear.csv
