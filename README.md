@@ -26,6 +26,7 @@ The same code runs other Federal Register topics, each from its own `config/<slu
 - Permitting reform in the Federal Register (tag `Permitting reform`): [`config/fr-permitting.yaml`](config/fr-permitting.yaml), [`src/fr_ai/topics/fr_permitting.py`](src/fr_ai/topics/fr_permitting.py), [methods](methods/fr-permitting.md)
 - Nuclear energy in the Federal Register (tag `Nuclear energy`): [`config/fr-nuclear.yaml`](config/fr-nuclear.yaml), [`src/fr_ai/topics/fr_nuclear.py`](src/fr_ai/topics/fr_nuclear.py), [methods](methods/fr-nuclear.md)
 - Federal workforce in the Federal Register (tag `Federal workforce`): [`config/fr-workforce.yaml`](config/fr-workforce.yaml), [`src/fr_ai/topics/fr_workforce.py`](src/fr_ai/topics/fr_workforce.py), [methods](methods/fr-workforce.md)
+- Privacy Act in the Federal Register (tag `Privacy Act`): [`config/fr-privacy.yaml`](config/fr-privacy.yaml), [`src/fr_ai/topics/fr_privacy.py`](src/fr_ai/topics/fr_privacy.py), [methods](methods/fr-privacy.md)
 
 ## Running locally
 

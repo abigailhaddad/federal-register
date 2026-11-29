@@ -1,0 +1,2263 @@
+[
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20438",
+   "publication_date": "2026-10-06",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; Systems of Records",
+   "abstract": "Pursuant to the Privacy Act of 1974 and the Office of Management and Budget (OMB) Circular A-108, the U.S. Nuclear Regulatory Commission (NRC) is republishing 13 Privacy Act systems of records notices (SORNs) following a comprehensive review. Eight notices include only minor administrative updates, one is unchanged, and four systems-- NRC 27, NRC 36, NRC 39, and NRC 40--contain substantive revisions requiring a 30-day public comment period. The updates modernize system descriptions, clarify authorities and system locations, and update categories of records and safeguards.",
+   "action": "Notice of modified systems of records; request for comment.",
+   "dates": "Submit comments on revisions and changes by November 5, 2026. Comments received after this date will be considered if it is practical to do so, but the Commission is able to ensure consideration only for comments received before this date.",
+   "agencies": [
+    {
+     "raw_name": "NUCLEAR REGULATORY COMMISSION",
+     "name": "Nuclear Regulatory Commission",
+     "id": 383,
+     "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+     "parent_id": null,
+     "slug": "nuclear-regulatory-commission"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "NRC-2026-2311"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "NRC",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-10-06",
+       "updated_at": "2026-11-06T00:01:14.603-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/NRC-2026-2311-0001",
+       "allow_late_comments": false,
+       "id": "NRC-2026-2311-0001",
+       "comment_end_date": "2026-11-06",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "NRC-2026-2311",
+     "title": "Privacy Act of 1974; Systems of Records"
+    }
+   ],
+   "comments_close_on": "2026-11-05",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 63587",
+   "volume": 91,
+   "start_page": 63587,
+   "end_page": 63604,
+   "page_length": 18,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20438/privacy-act-of-1974-systems-of-records",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20438.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/06/2026-20438.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/06/2026-20438.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/06/2026-20438.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20438?publication_date=2026-10-06",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20438.pdf?1791204315",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Nuclear Regulatory Commission"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20433",
+   "publication_date": "2026-10-06",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; System of Records",
+   "abstract": "The Federal Deposit Insurance Corporation (FDIC) is rescinding two systems of records from its existing inventory of systems of records subject to the Privacy Act of 1974. The FDIC systems of records titled FDIC-001, Honors Attorney Applicant Records, and FDIC-011, Corporate Applicant Recruiting, Evaluating, and Electronic Referral Records, were established to support the recruiting and evaluating of applicants for FDIC employment. FDIC-001 and FDIC-011 are being rescinded because they have been identified as duplicative of a government-wide system of records notice published by the U.S. Office of Personnel Management.",
+   "action": "Rescindment of systems of records notice.",
+   "dates": "This action is effective on October 6, 2026.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL DEPOSIT INSURANCE CORPORATION",
+     "name": "Federal Deposit Insurance Corporation",
+     "id": 164,
+     "url": "https://www.federalregister.gov/agencies/federal-deposit-insurance-corporation",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/164",
+     "parent_id": null,
+     "slug": "federal-deposit-insurance-corporation"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-10-06",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 63561",
+   "volume": 91,
+   "start_page": 63561,
+   "end_page": 63561,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20433/privacy-act-of-1974-system-of-records",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20433.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/06/2026-20433.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/06/2026-20433.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/06/2026-20433.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20433?publication_date=2026-10-06",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20433.pdf?1791204314",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Federal Deposit Insurance Corporation"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21352",
+   "publication_date": "2026-10-19",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act System of Records",
+   "abstract": "The Federal Communications Commission (FCC, Commission, or Agency) proposes to modify an existing system of records, FCC/CGB-3, National Deaf-Blind Equipment Distribution Program (NDBEDP), subject to the Privacy Act of 1974, as amended. This action is necessary to meet the requirements of the Privacy Act to publish in the Federal Register notice of the existence and character of records maintained by the agency. The Commission uses the information, including personally identifiable information (PII), that is submitted by the certified equipment distribution program in each state, as required by the NDBEDP, to maintain each state's certification to participate in the NDBEDP to support the distribution of specialized customer premises equipment (CPE) and the provision of associated services. State equipment distribution programs, other public programs, and private entities may apply to the Commission for certification for the state to participate in the NDBEDP and receive reimbursement for its activities. This modification updates the Purposes of the System, Categories of Individuals Covered by the System, and Categories of Records Covered by the System, adds two new routine uses, and updates and revises language in one existing routine use.",
+   "action": "Notice of a modified system of records.",
+   "dates": "This modified system of records will become effective on October 19, 2026. Written comments on the routine uses are due by November 18, 2026. The new or revised routine uses in this action will become effective on November 18, 2026 unless comments are received that require a contrary determination.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL COMMUNICATIONS COMMISSION",
+     "name": "Federal Communications Commission",
+     "id": 161,
+     "url": "https://www.federalregister.gov/agencies/federal-communications-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/161",
+     "parent_id": null,
+     "slug": "federal-communications-commission"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "FR ID: 372592"
+   ],
+   "dockets": [],
+   "comments_close_on": "2026-11-18",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-10-19",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66141",
+   "volume": 91,
+   "start_page": 66141,
+   "end_page": 66144,
+   "page_length": 4,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/19/2026-21352/privacy-act-system-of-records",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-19/pdf/2026-21352.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/19/2026-21352.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/19/2026-21352.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/19/2026-21352.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21352?publication_date=2026-10-19",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21352.pdf?1792154724",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Federal Communications Commission"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21702",
+   "publication_date": "2026-10-23",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; System of Records",
+   "abstract": "Pursuant to the Privacy Act of 1974, notice is hereby given that the VA is modifying the system of records titled, \"Readjustment Counseling Service (RCS) Vet Center Program-VA\" (64VA10). This system is used to maintain client confidentiality and to collect and maintain demographic and clinical information required by Vet Center counselors to provide quality readjustment counseling to eligible veterans, service members including National Guard and Reserve components, and their families.",
+   "action": "Notice of a modified system of records.",
+   "dates": "Comments on this amended system of records must be received no later than November 23, 2026. If no public comment is received during the period allowed for comment or unless otherwise published in the Federal Register by the VA, the modified system of records will become effective a minimum of 30 days after date of publication in the Federal Register. If VA receives public comments, VA shall review the comments to determine whether any changes to the notice are necessary.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF VETERANS AFFAIRS",
+     "name": "Veterans Affairs Department",
+     "id": 520,
+     "url": "https://www.federalregister.gov/agencies/veterans-affairs-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/520",
+     "parent_id": null,
+     "slug": "veterans-affairs-department"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. VA-2026-VACO-0001"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "VA",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-10-23",
+       "updated_at": "2026-11-24T00:01:59.809-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/VA-2026-VACO-0001-0475",
+       "allow_late_comments": false,
+       "id": "VA-2026-VACO-0001-0475",
+       "comment_end_date": "2026-11-24",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "VA-2026-VACO-0001",
+     "title": "Notices"
+    }
+   ],
+   "comments_close_on": "2026-11-23",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66946",
+   "volume": 91,
+   "start_page": 66946,
+   "end_page": 66950,
+   "page_length": 5,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21702/privacy-act-of-1974-system-of-records",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-23/pdf/2026-21702.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/23/2026-21702.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/23/2026-21702.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/23/2026-21702.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21702?publication_date=2026-10-23",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21702.pdf?1792673116",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Veterans Affairs Department"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22173",
+   "publication_date": "2026-10-30",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; System of Records",
+   "abstract": "In accordance with the Privacy Act of 1974, we are issuing public notice of our intent to establish a new system of records entitled, Client Data System (60-0392). We will use the information in this system of records to track data fields that are used across multiple agency systems to help ensure consistent and up-to-date information is maintained to effectively and efficiently communicate with customers and administer Social Security programs, as detailed in the PURPOSE section. This notice publishes details of the new system as set forth under the caption, SUPPLEMENTARY INFORMATION.",
+   "action": "Notice of a new system of records.",
+   "dates": "The system of records notice (SORN) is applicable upon its publication in today's Federal Register, with the exception of the new routine uses, which are effective November 30, 2026.",
+   "agencies": [
+    {
+     "raw_name": "Social Security Administration",
+     "name": "Social Security Administration",
+     "id": 470,
+     "url": "https://www.federalregister.gov/agencies/social-security-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/470",
+     "parent_id": null,
+     "slug": "social-security-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. SSA-2025-0030"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "SSA",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-10-30",
+       "updated_at": "2026-11-01T01:55:50.224-04:00",
+       "comment_url": "https://www.regulations.gov/commenton/SSA-2025-0030-0001",
+       "allow_late_comments": false,
+       "id": "SSA-2025-0030-0001",
+       "comment_end_date": "2026-12-01",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "SSA-2025-0030",
+     "title": "Privacy Act of 1974; System of Records"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": "http://www.regulations.gov/commenton/SSA-2025-0030-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/SSA-2025-0030-0001",
+   "effective_on": "2026-11-30",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 68581",
+   "volume": 91,
+   "start_page": 68581,
+   "end_page": 68584,
+   "page_length": 4,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22173/privacy-act-of-1974-system-of-records",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/pdf/2026-22173.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/30/2026-22173.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/30/2026-22173.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/30/2026-22173.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22173?publication_date=2026-10-30",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22173.pdf?1793277914",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Social Security Administration"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20952",
+   "publication_date": "2026-10-14",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; Matching Program",
+   "abstract": "In accordance with the Privacy Act of 1974, as amended, and Office of Management and Budget (OMB) guidance on computer matching, the DoD is providing notice of the establishment of a new matching program. Pursuant to the Payment Integrity Information Act of 2019 (PIIA), DoD, including its component Defense Finance and Accounting Service (DFAS), is establishing a new matching program consisting of the computerized comparison of its system of records for the Military Retirement--Combat Related Special Compensation program with the Do Not Pay (DNP) Working System, which is administered by Treasury's Bureau of the Fiscal Service. This matching program will enable the DoD program to compare records maintained in its system of records with records maintained in the DNP Working System for the purposes of identifying and preventing improper payments.",
+   "action": "Notice of a new matching program.",
+   "dates": "Comments will be accepted on or before November 13, 2026. This proposed action will be effective the day following the end of the comment period unless comments have been received from interested members of the public that require modification and republication of the notice. This new matching program will be effective through September 10, 2029.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF DEFENSE",
+     "name": "Defense Department",
+     "id": 103,
+     "url": "https://www.federalregister.gov/agencies/defense-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/103",
+     "parent_id": null,
+     "slug": "defense-department"
+    },
+    {
+     "raw_name": "Office of the Secretary"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket ID: DOD-2026-OS-2217"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "DOD",
+     "documents": [
+      {
+       "comment_count": 1,
+       "comment_start_date": "2026-10-14",
+       "updated_at": "2026-11-14T00:04:46.128-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/DOD-2026-OS-2217-0001",
+       "allow_late_comments": false,
+       "id": "DOD-2026-OS-2217-0001",
+       "comment_end_date": "2026-11-14",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "DOD-2026-OS-2217",
+     "title": "Privacy Act of 1974; Matching Program Military Retirement – Combat Related Special Compensation program"
+    }
+   ],
+   "comments_close_on": "2026-11-13",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 65185",
+   "volume": 91,
+   "start_page": 65185,
+   "end_page": 65186,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Matching Program",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/14/2026-20952/privacy-act-of-1974-matching-program",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-14/pdf/2026-20952.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/14/2026-20952.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/14/2026-20952.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/14/2026-20952.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20952?publication_date=2026-10-14",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20952.pdf?1791895517",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Defense Department",
+    "Office of the Secretary"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21491",
+   "publication_date": "2026-10-21",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; Matching Program",
+   "abstract": "In accordance with subsection (e)(12) of the Privacy Act of 1974, as amended, the Department of Health and Human Services (HHS), Centers for Medicare & Medicaid Services (CMS), is providing notice of a computer matching program between CMS and the Department of Veterans Affairs (VA), Veterans Health Administration (VHA). The purpose of the matching program is to identify beneficiaries enrolled in both Medicare and VHA health care and to identify medical claims for which both agencies made payment for the same health care services. Under this agreement, the VHA will provide CMS with a finder file on a recurring basis, of all Veteran beneficiaries enrolled in VHA health care that CMS will use to identify dually enrolled beneficiaries. CMS and VHA will use the results of the matching program to recover duplicate payments, improve payment accuracy, and identify potential fraud, waste, and abuse.",
+   "action": "Notice of a new matching program.",
+   "dates": "The deadline for comments on this notice is November 20, 2026. The matching program will commence not sooner than 30 days after publication of this notice, provided no comments are received that warrant a change to this notice. The matching program will remain in effect for 18 months from its effective date, unless one of the parties to the agreement advises the other by written request to terminate or modify the agreement. The agreement is subject to renewal by the HHS Data Integrity Board for 12 additional months if the matching program will be conducted without any change and each party to the agreement certifies that the program has been conducted in compliance with the agreement:",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Centers for Medicare & Medicaid Services",
+     "name": "Centers for Medicare & Medicaid Services",
+     "id": 45,
+     "url": "https://www.federalregister.gov/agencies/centers-for-medicare-medicaid-services",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/45",
+     "parent_id": 221,
+     "slug": "centers-for-medicare-medicaid-services"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "CMS",
+     "documents": [
+      {
+       "comment_count": 6,
+       "comment_start_date": "2026-10-21",
+       "updated_at": "2026-11-25T09:57:03.302-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/CMS-2026-4160-0001",
+       "allow_late_comments": false,
+       "id": "CMS-2026-4160-0001",
+       "comment_end_date": "2026-11-21",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "CMS-2026-4160",
+     "title": "Privacy Act of 1974 Matching Program"
+    }
+   ],
+   "comments_close_on": "2026-11-20",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66560",
+   "volume": 91,
+   "start_page": 66560,
+   "end_page": 66561,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Matching Program",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/21/2026-21491/privacy-act-of-1974-matching-program",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-21/pdf/2026-21491.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/21/2026-21491.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/21/2026-21491.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/21/2026-21491.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21491?publication_date=2026-10-21",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21491.pdf?1792500309",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Centers for Medicare & Medicaid Services"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21946",
+   "publication_date": "2026-10-28",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; Matching Program",
+   "abstract": "In accordance with the provisions of the Privacy Act, as amended, this notice announces the re-establishment of a matching program with the Department of War (DOW), Defense Manpower Data Center (DMDC). Under this matching program, DOW will disclose military retirement payment and survivor benefit payment data to SSA. SSA will use the military retirement payment and survivor benefit payment data to verify information provided by applicants, recipients, deemors (i.e., someone other than the eligible individual or eligible spouse whose income and resources are considered when determining an individual's eligibility for Supplemental Security Income (SSI) and the amount of their payment), and beneficiaries of SSI payments and Special Veterans Benefits (SVB).",
+   "action": "Notice of re-establishment of a matching program.",
+   "dates": "The deadline to submit comments on the proposed matching program is November 27, 2026.",
+   "agencies": [
+    {
+     "raw_name": "Social Security Administration",
+     "name": "Social Security Administration",
+     "id": 470,
+     "url": "https://www.federalregister.gov/agencies/social-security-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/470",
+     "parent_id": null,
+     "slug": "social-security-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. SSA-2026-0364"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "SSA",
+     "documents": [
+      {
+       "comment_count": 4,
+       "comment_start_date": "2026-10-28",
+       "updated_at": "2026-11-28T00:03:12.290-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/SSA-2026-0364-0001",
+       "allow_late_comments": false,
+       "id": "SSA-2026-0364-0001",
+       "comment_end_date": "2026-11-28",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "SSA-2026-0364",
+     "title": "Privacy Act of 1974; Matching Program"
+    }
+   ],
+   "comments_close_on": "2026-11-27",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 67892",
+   "volume": 91,
+   "start_page": 67892,
+   "end_page": 67893,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Matching Program",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21946/privacy-act-of-1974-matching-program",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-28/pdf/2026-21946.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/28/2026-21946.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/28/2026-21946.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/28/2026-21946.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21946?publication_date=2026-10-28",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21946.pdf?1793105114",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Social Security Administration"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20469",
+   "publication_date": "2026-10-06",
+   "type": "Rule",
+   "subtype": null,
+   "title": "Privacy Act Exemptions",
+   "abstract": "In accordance with the Privacy Act of 1974, as amended (Privacy Act), the Department of the Treasury (Treasury) is issuing a final rule, exempting a new system of records entitled \"Department of the Treasury, Treasury .032--Federal Program Waste, Fraud, and Abuse Tip Intake and Referral Records\" from certain provisions of the Privacy Act. This system of records is established to support the receipt, maintenance, review, triage, and referral of tips, complaints, allegations, leads, supporting information, and related correspondence concerning suspected waste, fraud, abuse, improper payments, misuse of Federal funds, or other misconduct affecting Federal programs. The exemption is intended to protect investigatory material compiled for law enforcement purposes.",
+   "action": "Final rule.",
+   "dates": "This rule is effective on November 5, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE TREASURY",
+     "name": "Treasury Department",
+     "id": 497,
+     "url": "https://www.federalregister.gov/agencies/treasury-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+     "parent_id": null,
+     "slug": "treasury-department"
+    },
+    {
+     "raw_name": "Office of the Secretary"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 31
+    }
+   ],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "TREAS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-10-06",
+       "updated_at": "2026-10-06T10:01:09.431-04:00",
+       "comment_url": "https://www.regulations.gov/commenton/TREAS_FRDOC_0001-0495",
+       "allow_late_comments": false,
+       "id": "TREAS_FRDOC_0001-0495",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "TREAS_FRDOC_0001",
+     "title": "Financial Crimes Enforcement Network; Anti-Money Laundering Programs; Special Due Diligence Programs for Certain Foreign Accounts  RULES"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-11-05",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 63495",
+   "volume": 91,
+   "start_page": 63495,
+   "end_page": 63497,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Courts",
+    "Freedom of information",
+    "Government employees",
+    "Privacy"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act Exemptions",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/06/2026-20469/privacy-act-exemptions",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-06/pdf/2026-20469.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/06/2026-20469.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/06/2026-20469.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/06/2026-20469.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20469?publication_date=2026-10-06",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20469.pdf?1791204319",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Treasury Department",
+    "Office of the Secretary"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-20532",
+   "publication_date": "2026-10-07",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "title": "Privacy Act of 1974; Implementation",
+   "abstract": "In the Notice section of today's Federal Register, the Office of the Pardon Attorney (PARDON), a component within the United States Department of Justice (DOJ or Department), has published a notice of a new system of records, Firearms Rights Restoration Electronic Records Database (FRRERD), JUSTICE/OPA-002. In this notice of proposed rulemaking, PARDON proposes to exempt this system of records from certain provisions of the Privacy Act in order to safeguard confidential information compiled at various stages of the criminal law enforcement process; and compiled for the purpose of ensuring the integrity of the adjudicatory process involving eligibility and suitability determinations concerning the restoration of an applicant's federal firearms rights pursuant to 18 U.S.C. 925(c) and 28 CFR 107.1 et seq. For the reasons provided below, the Department proposes to amend its Privacy Act regulations by establishing an exemption for records in this system from certain provisions of the Privacy Act. Public comment is invited.",
+   "action": "Notice of proposed rulemaking.",
+   "dates": "Comments must be received by November 6, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF JUSTICE",
+     "name": "Justice Department",
+     "id": 268,
+     "url": "https://www.federalregister.gov/agencies/justice-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/268",
+     "parent_id": null,
+     "slug": "justice-department"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "16",
+     "title": 28
+    }
+   ],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "CPCLO Order No. 009-2026"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "DOJ",
+     "documents": [
+      {
+       "comment_count": 9,
+       "comment_start_date": "2026-10-07",
+       "updated_at": "2026-11-07T00:05:01.686-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/DOJ_FRDOC_0001-0334",
+       "allow_late_comments": false,
+       "id": "DOJ_FRDOC_0001-0334",
+       "comment_end_date": "2026-11-07",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "DOJ_FRDOC_0001",
+     "title": "Temporary Holding Docket"
+    }
+   ],
+   "comments_close_on": "2026-11-06",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 64125",
+   "volume": 91,
+   "start_page": 64125,
+   "end_page": 64128,
+   "page_length": 4,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Administrative practice and procedure",
+    "Courts",
+    "Freedom of information"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Implementation",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/07/2026-20532/privacy-act-of-1974-implementation",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-07/pdf/2026-20532.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/07/2026-20532.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/07/2026-20532.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/07/2026-20532.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20532?publication_date=2026-10-07",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20532.pdf?1791290713",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Justice Department"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23762",
+   "publication_date": "2026-11-23",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "title": "Regulations Implementing the Privacy Act",
+   "abstract": "The Occupational Safety and Health Review Commission (OSHRC) is proposing revisions to its regulations implementing the Privacy Act of 1974. The proposed amendments to the Privacy Act regulations provide additional information on how to submit a Privacy Act request and revise the requirements for verifying a requester's identity.",
+   "action": "Notice of proposed rulemaking.",
+   "dates": "Comments must be received by OSHRC on or before December 23, 2026.",
+   "agencies": [
+    {
+     "raw_name": "OCCUPATIONAL SAFETY AND HEALTH REVIEW COMMISSION",
+     "name": "Occupational Safety and Health Review Commission",
+     "id": 387,
+     "url": "https://www.federalregister.gov/agencies/occupational-safety-and-health-review-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/387",
+     "parent_id": null,
+     "slug": "occupational-safety-and-health-review-commission"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2400",
+     "title": 29
+    }
+   ],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2026-12-23",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 75462",
+   "volume": 91,
+   "start_page": 75462,
+   "end_page": 75463,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Privacy"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Regulations Implementing the Privacy Act",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/23/2026-23762/regulations-implementing-the-privacy-act",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-23/pdf/2026-23762.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/23/2026-23762.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/23/2026-23762.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/23/2026-23762.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23762?publication_date=2026-11-23",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23762.pdf?1795182312",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Occupational Safety and Health Review Commission"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-22165",
+   "publication_date": "2026-10-30",
+   "type": "Rule",
+   "subtype": null,
+   "title": "Electronic Payments for FOIA Requests",
+   "abstract": "The Department of Homeland Security (DHS or Department) is updating its regulations related to the payment of fees arising from Freedom of Information Act (FOIA) and Privacy Act of 1974 requests to add the option for requesters to submit electronic payments via the Department's FOIA processing system, which can be made using pay.gov, or as otherwise directed by DHS and its components.",
+   "action": "Final rule.",
+   "dates": "This final rule is effective November 30, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+     "name": "Homeland Security Department",
+     "id": 227,
+     "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+     "parent_id": null,
+     "slug": "homeland-security-department"
+    },
+    {
+     "raw_name": "Office of the Secretary"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "5",
+     "title": 6
+    }
+   ],
+   "regulation_id_numbers": [
+    "1601-AB21"
+   ],
+   "docket_ids": [
+    "Docket No. DHS-2021-0020"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "DHS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-10-30",
+       "updated_at": "2026-10-30T09:57:32.805-04:00",
+       "comment_url": "https://www.regulations.gov/commenton/DHS-2021-0020-0010",
+       "allow_late_comments": false,
+       "id": "DHS-2021-0020-0010",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "DHS-2021-0020",
+     "title": "Privacy Act of 1974"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-11-30",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 68447",
+   "volume": 91,
+   "start_page": 68447,
+   "end_page": 68448,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Classified information",
+    "Courts",
+    "Freedom of information",
+    "Government employees",
+    "Privacy"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Electronic Payments for FOIA Requests",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22165/electronic-payments-for-foia-requests",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/pdf/2026-22165.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/30/2026-22165.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/30/2026-22165.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/30/2026-22165.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22165?publication_date=2026-10-30",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22165.pdf?1793277913",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Homeland Security Department",
+    "Office of the Secretary"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "C1-2026-20951",
+   "publication_date": "2026-11-16",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; Matching Program",
+   "abstract": null,
+   "action": null,
+   "dates": null,
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF DEFENSE",
+     "name": "Defense Department",
+     "id": 103,
+     "url": "https://www.federalregister.gov/agencies/defense-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/103",
+     "parent_id": null,
+     "slug": "defense-department"
+    },
+    {
+     "raw_name": "Office of the Secretary"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket ID: DOD-2026-OS-2215"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "DOD",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-16",
+       "updated_at": "2026-11-16T09:03:05.404-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/DOD-2026-OS-2215-0002",
+       "allow_late_comments": false,
+       "id": "DOD-2026-OS-2215-0002",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "DOD-2026-OS-2215",
+     "title": "Privacy Act of 1974; Matching Program Military Health Benefits – TRICARE West Region Program (West)"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 73573",
+   "volume": 91,
+   "start_page": 73573,
+   "end_page": 73573,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": "https://www.federalregister.gov/api/v1/documents/2026-20951",
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Matching Program",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/16/C1-2026-20951/privacy-act-of-1974-matching-program",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-16/pdf/C1-2026-20951.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/16/C1-2026-20951.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/16/C1-2026-20951.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/16/C1-2026-20951.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/C1-2026-20951?publication_date=2026-11-16",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/C1-2026-20951.pdf?1794577515",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Defense Department",
+    "Office of the Secretary"
+   ]
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23620",
+   "publication_date": "2026-11-20",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Privacy Act of 1974; System of Records",
+   "abstract": "GO.gov, which is developed by the General Service Administration (GSA), is a fully modernized, cloud-based travel and expense management platform tailored to meet the evolving needs of federal civilian agencies and their travelers. FMCS employees and contractors use Go.gov to plan, authorize, arrange, process and mange official FMCS travel; to maintain records on individual who are current FMCS employees on travel and individuals being provided travel by the Government; to obtain travel authorizations; to prepare and submit local travel vouchers; to generate travel expense reports; and to enable travel agents who are under contract to the Federal government to issue and account for travel provided by individuals.",
+   "action": "Notice of a new system of records.",
+   "dates": "This system of records will be effective without further notice on December 21, 2026 unless otherwise revised pursuant to comments received. New routine uses will be effective on December 21, 2026. Comments must be received on or before December 21, 2026.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL MEDIATION AND CONCILIATION SERVICE",
+     "name": "Federal Mediation and Conciliation Service",
+     "id": 179,
+     "url": "https://www.federalregister.gov/agencies/federal-mediation-and-conciliation-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/179",
+     "parent_id": null,
+     "slug": "federal-mediation-and-conciliation-service"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "FMCS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-20",
+       "updated_at": "2026-11-20T09:03:50.180-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/FMCS_FRDOC_0001-0002",
+       "allow_late_comments": false,
+       "id": "FMCS_FRDOC_0001-0002",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "FMCS_FRDOC_0001",
+     "title": "Recently Posted FMCS Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-12-21",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 75327",
+   "volume": 91,
+   "start_page": 75327,
+   "end_page": 75329,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Privacy Act; Systems of Records",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/20/2026-23620/privacy-act-of-1974-system-of-records",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-20/pdf/2026-23620.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/20/2026-23620.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/20/2026-23620.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/20/2026-23620.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23620?publication_date=2026-11-20",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23620.pdf?1795095909",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Federal Mediation and Conciliation Service"
+   ]
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-22129",
+   "publication_date": "2026-10-30",
+   "type": "Notice",
+   "subtype": null,
+   "title": "30-Day Notice of Proposed Information Collection: Restrictions on Assistance to Noncitizens and Authorization To Release Information/Privacy Act",
+   "abstract": "HUD is seeking approval from the Office of Management and Budget (OMB) for the information collection described below. In accordance with the Paperwork Reduction Act, HUD is requesting comments from all interested parties on the proposed collection of information. The purpose of this notice is to allow for 30 days of public comment.",
+   "action": "Notice.",
+   "dates": "Comments due November 30, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT",
+     "name": "Housing and Urban Development Department",
+     "id": 228,
+     "url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/228",
+     "parent_id": null,
+     "slug": "housing-and-urban-development-department"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. FR-7107-N-27",
+    "OMB Control No.: 2577-0295"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "HUD",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-10-30",
+       "updated_at": "2026-10-30T09:57:11.482-04:00",
+       "comment_url": "https://www.regulations.gov/commenton/HUD-2007-0013-0017",
+       "allow_late_comments": false,
+       "id": "HUD-2007-0013-0017",
+       "comment_end_date": "2026-12-01",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "HUD-2007-0013",
+     "title": "FR-7107-N-27 30-Day Notice of Proposed Information Collection: Restrictions on Assistance to Noncitizens and Authorization To Release Information/Privacy Act"
+    }
+   ],
+   "comments_close_on": "2026-11-30",
+   "comment_url": "http://www.regulations.gov/commenton/HUD-2007-0013-0017",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/HUD-2007-0013-0017",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 68538",
+   "volume": 91,
+   "start_page": 68538,
+   "end_page": 68540,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Restrictions on Assistance to Noncitizens and Authorization to Release Information/Privacy Act",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/30/2026-22129/30-day-notice-of-proposed-information-collection-restrictions-on-assistance-to-noncitizens-and",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-30/pdf/2026-22129.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/30/2026-22129.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/30/2026-22129.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/30/2026-22129.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22129?publication_date=2026-10-30",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22129.pdf?1793277909",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Housing and Urban Development Department"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23429",
+   "publication_date": "2026-11-19",
+   "type": "Rule",
+   "subtype": null,
+   "title": "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
+   "abstract": "The Department of Health and Human Services (HHS or \"Department\") is issuing this final rule to modify the Standards for Privacy of Individually Identifiable Health Information (\"Privacy Rule\") under the Health Insurance Portability and Accountability Act of 1996 (HIPAA) and the Health Information Technology for Economic and Clinical Health (HITECH) Act. These modifications address standards that may impede the nationwide transition to value-based health care by limiting or discouraging individual access or care coordination and case management or posing other unnecessary burdens. The modifications in this final rule promote the essential sharing of individuals' protected health information (PHI) for care coordination and individual engagement while continuing to protect its privacy and security.",
+   "action": "Final rule.",
+   "dates": "Effective dates: The final rule is effective on January 19, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Office of the Secretary"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "160",
+     "title": 45
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "164",
+     "title": 45
+    }
+   ],
+   "regulation_id_numbers": [
+    "0945-AA00"
+   ],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "HHS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-19",
+       "updated_at": "2026-11-19T09:00:44.129-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/HHS_FRDOC_0001-1056",
+       "allow_late_comments": false,
+       "id": "HHS_FRDOC_0001-1056",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "HHS_FRDOC_0001",
+     "title": "Recently Posted HHS Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2027-01-19",
+   "signing_date": null,
+   "significant": true,
+   "citation": "91 FR 74848",
+   "volume": 91,
+   "start_page": 74848,
+   "end_page": 74968,
+   "page_length": 121,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Administrative practice and procedure",
+    "Computer technology",
+    "Employee benefit plans",
+    "Health",
+    "Health care",
+    "Health facilities",
+    "Health insurance",
+    "Health professions",
+    "Health records",
+    "Hospitals",
+    "Investigations",
+    "Medicaid",
+    "Medical research",
+    "Medicare",
+    "Penalties",
+    "Privacy",
+    "Public health",
+    "Reporting and recordkeeping requirements"
+   ],
+   "toc_subject": "HIPAA Privacy Rule",
+   "toc_doc": "Changes to Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23429.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/19/2026-23429.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/19/2026-23429.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/19/2026-23429.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23429?publication_date=2026-11-19",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23429.pdf?1794863711",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Office of the Secretary"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-22328",
+   "publication_date": "2026-11-02",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Request for Information; Reopening of Comment Period",
+   "abstract": "The Office of Management and Budget (OMB) published in the Federal Register a request for information (RFI) regarding new and unused (idle) domestic, U.S.-based, and near shore production capabilities for Finished Dose Forms, Active Pharmaceutical Ingredients, and Key Starting Materials associated with the Administration for Strategic Preparedness and Response (ASPR) 86 List of essential medicines. The RFI provided for a 30-day response period which closed on October 26, 2026. OMB has determined that reopening the comment period until November 27, 2026, is appropriate. This action will allow interested parties additional time to prepare information and responses.",
+   "action": "Request for information; reopening of response period.",
+   "dates": "The response period for the notice published on September 25, 2026 (91 FR 60983), regarding the RFI on Domestic and Near Shore Manufacturing of Essential Medicines on the ASPR 86 List, is reopened. Responses must be received on or before November 27, 2026.",
+   "agencies": [
+    {
+     "raw_name": "OFFICE OF MANAGEMENT AND BUDGET",
+     "name": "Management and Budget Office",
+     "id": 280,
+     "url": "https://www.federalregister.gov/agencies/management-and-budget-office",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/280",
+     "parent_id": null,
+     "slug": "management-and-budget-office"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "OMB",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-02",
+       "updated_at": "2026-11-02T09:02:09.654-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/OMB_FRDOC_0001-0416",
+       "allow_late_comments": false,
+       "id": "OMB_FRDOC_0001-0416",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "OMB_FRDOC_0001",
+     "title": "Recently Posted OMB Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 68988",
+   "volume": 91,
+   "start_page": 68988,
+   "end_page": 68988,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Request for Information",
+   "toc_doc": "Domestic and Near Shore Manufacturing of Essential Medicines on the Administration for Strategic Preparedness and Response 86 List; Reopening of Comment Period",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/02/2026-22328/request-for-information-reopening-of-comment-period",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-02/pdf/2026-22328.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/02/2026-22328.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/02/2026-22328.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/02/2026-22328.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22328?publication_date=2026-11-02",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22328.pdf?1793364316",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Management and Budget Office"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-21515",
+   "publication_date": "2026-10-21",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Petition for Waiver of Compliance and Notice of Public Hearing",
+   "abstract": "On July 3, 2025, FRA published notice that Canadian Pacific Kansas City Limited (CPKC) petitioned FRA for relief from certain regulations concerning air brake testing. In this notice, FRA is announcing a public hearing to allow interested persons the opportunity to provide comments on the petition. FRA is also reopening the comment period to allow time for interested parties to submit comments on the petition or in response to views or information provided at the public hearing.",
+   "action": "Announcement of public hearing and extension of comment period.",
+   "dates": "(1) A public hearing will be held on November 18, 2026, from 1 p.m. (CDT) to 5 p.m. (CDT) in St. Paul, Minnesota, and through one or more internet links.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Federal Railroad Administration",
+     "name": "Federal Railroad Administration",
+     "id": 185,
+     "url": "https://www.federalregister.gov/agencies/federal-railroad-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/185",
+     "parent_id": 492,
+     "slug": "federal-railroad-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket Number FRA-2025-0055"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "FRA",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-10-21",
+       "updated_at": "2026-10-21T09:56:34.499-04:00",
+       "comment_url": "https://www.regulations.gov/commenton/FRA-2025-0055-0006",
+       "allow_late_comments": false,
+       "id": "FRA-2025-0055-0006",
+       "comment_end_date": "2026-12-19",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "FRA-2025-0055",
+     "title": "Canadian Pacific Kansas City (CPKC)"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": "http://www.regulations.gov/commenton/FRA-2025-0055-0006",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/FRA-2025-0055-0006",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66620",
+   "volume": 91,
+   "start_page": 66620,
+   "end_page": 66621,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Petition for Waiver of Compliance; Public Hearing",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/21/2026-21515/petition-for-waiver-of-compliance-and-notice-of-public-hearing",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-21/pdf/2026-21515.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/21/2026-21515.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/21/2026-21515.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/21/2026-21515.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21515?publication_date=2026-10-21",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21515.pdf?1792500312",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Transportation Department",
+    "Federal Railroad Administration"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-22743",
+   "publication_date": "2026-11-09",
+   "type": "Rule",
+   "subtype": null,
+   "title": "Medicare and Medicaid Programs; CY 2027 Payment Policies Under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; and Medicare Prescription Drug Inflation Rebate Program",
+   "abstract": "This final rule addresses: changes to the physician fee schedule (PFS); other changes to Medicare Part B payment policies to ensure that payment systems are updated to reflect changes in medical practice, relative value of services, and changes in the statute; codification of establishment of new policies for: the Medicare Prescription Drug Inflation Rebate Program under the Inflation Reduction Act of 2022; limiting Medicare coverage of certain individuals; the Ambulatory Specialty Model; updates to drugs and biological products paid under Part B; Medicare Shared Savings Program requirements; updates to the Quality Payment Program; updates to policies for Rural Health Clinics and Federally Qualified Health Centers; update to the Ambulance Fee Schedule regulations; codification of the Inflation Reduction Act and Consolidated Appropriations Act, 2026 provisions; updates to Clinical Laboratory Fee Schedule regulations; updates to the Medicare Promoting Interoperability Program.",
+   "action": "Final rule.",
+   "dates": "These regulations are effective on January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Centers for Medicare & Medicaid Services",
+     "name": "Centers for Medicare & Medicaid Services",
+     "id": 45,
+     "url": "https://www.federalregister.gov/agencies/centers-for-medicare-medicaid-services",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/45",
+     "parent_id": 221,
+     "slug": "centers-for-medicare-medicaid-services"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "400",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "405",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "406",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "407",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "410",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "414",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "415",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "417",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "422",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "423",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "424",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "425",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "427",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "428",
+     "title": 42
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "512",
+     "title": 42
+    }
+   ],
+   "regulation_id_numbers": [
+    "0938-AV82"
+   ],
+   "docket_ids": [
+    "CMS-1848-F"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "CMS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-09",
+       "updated_at": "2026-11-10T09:59:37.092-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/CMS-2026-2377-43121",
+       "allow_late_comments": false,
+       "id": "CMS-2026-2377-43121",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "CMS-2026-2377",
+     "title": "CY 2027 Payment Policies under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies (CMS-1848-P)"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2027-01-01",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 70992",
+   "volume": 91,
+   "start_page": 70992,
+   "end_page": 72020,
+   "page_length": 1029,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Administrative practice and procedure",
+    "Biologics",
+    "Diseases",
+    "Drugs",
+    "Emergency medical services",
+    "Grant programs-health",
+    "Health care",
+    "Health facilities",
+    "Health insurance",
+    "Health maintenance organizations (HMO)",
+    "Health professions",
+    "Intergovernmental relations",
+    "Laboratories",
+    "Loan programs-health",
+    "Medicaid",
+    "Medical devices",
+    "Medicare",
+    "Penalties",
+    "Prescription drugs",
+    "Privacy",
+    "Reporting and recordkeeping requirements",
+    "Rural areas",
+    "X-rays"
+   ],
+   "toc_subject": "Medicare and Medicaid Programs",
+   "toc_doc": "Calendar Year 2027 Payment Policies under the Physician Fee Schedule and Other Changes to Part B Payment and Coverage Policies; Medicare Shared Savings Program Requirements; etc.",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/09/2026-22743/medicare-and-medicaid-programs-cy-2027-payment-policies-under-the-physician-fee-schedule-and-other",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/pdf/2026-22743.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/09/2026-22743.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/09/2026-22743.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/09/2026-22743.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-22743?publication_date=2026-11-09",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-22743.pdf?1793829612",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Centers for Medicare & Medicaid Services"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23736",
+   "publication_date": "2026-11-23",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: DHS Civil Rights and Civil Liberties Complaint and Privacy Waiver Form, 1601-0035",
+   "abstract": "The Department of Homeland Security will submit the following Information Collection Request (ICR) to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995.",
+   "action": "60-Day notice and request for comments; reinstatement without change of a currently approved collection, 1601-0035.",
+   "dates": "Comments are encouraged and will be accepted until January 19, 2027. This process is conducted in accordance with 5 CFR 1320.1.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+     "name": "Homeland Security Department",
+     "id": 227,
+     "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+     "parent_id": null,
+     "slug": "homeland-security-department"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket Number DHS-DHS-2026-0298"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "DHS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-23",
+       "updated_at": "2026-11-23T08:59:30.105-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/DHS-2026-0298-0007",
+       "allow_late_comments": false,
+       "id": "DHS-2026-0298-0007",
+       "comment_end_date": "2027-01-20",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "DHS-2026-0298",
+     "title": "DHS Civil Rights and Civil Liberties Complaint and Privacy Waiver Form"
+    }
+   ],
+   "comments_close_on": "2027-01-19",
+   "comment_url": "http://www.regulations.gov/commenton/DHS-2026-0298-0007",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/DHS-2026-0298-0007",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 75521",
+   "volume": 91,
+   "start_page": 75521,
+   "end_page": 75522,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Civil Rights and Civil Liberties Complaint and Privacy Waiver Form",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/23/2026-23736/agency-information-collection-activities-dhs-civil-rights-and-civil-liberties-complaint-and-privacy",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-23/pdf/2026-23736.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/23/2026-23736.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/23/2026-23736.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/23/2026-23736.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23736?publication_date=2026-11-23",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23736.pdf?1795182308",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Homeland Security Department"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-20560",
+   "publication_date": "2026-10-07",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Statement of Organization and Functions",
+   "abstract": "The Federal Mediation and Conciliation Service (FMCS) is issuing this notice to revise the Statement of Organization and Functions for the Agency. Issuance of this Statement of Organization rescinds all prior Statements of Organization.",
+   "action": "Notice of Statement of Organization and Functions.",
+   "dates": "This Statement of Organization and Functions is effective October 1, 2026.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL MEDIATION AND CONCILIATION SERVICE",
+     "name": "Federal Mediation and Conciliation Service",
+     "id": 179,
+     "url": "https://www.federalregister.gov/agencies/federal-mediation-and-conciliation-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/179",
+     "parent_id": null,
+     "slug": "federal-mediation-and-conciliation-service"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-10-01",
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 64151",
+   "volume": 91,
+   "start_page": 64151,
+   "end_page": 64152,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Statement of Organization and Functions",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/07/2026-20560/statement-of-organization-and-functions",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-07/pdf/2026-20560.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/07/2026-20560.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/07/2026-20560.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/07/2026-20560.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-20560?publication_date=2026-10-07",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-20560.pdf?1791290717",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Federal Mediation and Conciliation Service"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23397",
+   "publication_date": "2026-11-17",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "title": "Modernizing to Electronic Payments",
+   "abstract": "FAA proposes to modernize its payment systems to require electronic payments and eliminate the option to pay by paper payment methods such as cash, money orders, and paper checks. This proposal complies with Executive Order 14247 titled \"Modernizing Payments To and From America's Bank Account,\" which seeks to increase the efficiency of the Federal Government by phasing out paper receipts and mandating electronic payments to and from agencies.",
+   "action": "Notice of proposed rulemaking (NPRM).",
+   "dates": "Send comments on or before January 4, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Federal Aviation Administration",
+     "name": "Federal Aviation Administration",
+     "id": 159,
+     "url": "https://www.federalregister.gov/agencies/federal-aviation-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/159",
+     "parent_id": 492,
+     "slug": "federal-aviation-administration"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "13",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "47",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "49",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "61",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "63",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "65",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "187",
+     "title": 14
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "406",
+     "title": 14
+    }
+   ],
+   "regulation_id_numbers": [
+    "2120-AM16"
+   ],
+   "docket_ids": [
+    "Docket No. FAA-2026-3538",
+    "Notice No. 27-01"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [
+      {
+       "title": "Redline Regulatory Text",
+       "document_id": "FAA-2026-3538-0003"
+      },
+      {
+       "title": "Draft Advisory Circular Forms",
+       "document_id": "FAA-2026-3538-0002"
+      }
+     ],
+     "agency_name": "FAA",
+     "documents": [
+      {
+       "comment_count": 7,
+       "comment_start_date": "2026-11-17",
+       "updated_at": "2026-11-27T00:56:04.163-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/FAA-2026-3538-0001",
+       "allow_late_comments": false,
+       "id": "FAA-2026-3538-0001",
+       "comment_end_date": "2027-01-05",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 2,
+     "id": "FAA-2026-3538",
+     "title": "Modernizing to Electronic Payments"
+    }
+   ],
+   "comments_close_on": "2027-01-04",
+   "comment_url": "http://www.regulations.gov/commenton/FAA-2026-3538-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/FAA-2026-3538-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 73705",
+   "volume": 91,
+   "start_page": 73705,
+   "end_page": 73714,
+   "page_length": 10,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Administrative practice and procedure",
+    "Air traffic controllers",
+    "Air transportation",
+    "Aircraft",
+    "Airmen",
+    "Airports",
+    "Alcohol abuse",
+    "Aviation safety",
+    "Confidential business information",
+    "Drug abuse",
+    "Hazardous materials transportation",
+    "Investigations",
+    "Law enforcement",
+    "Navigation (air)",
+    "Penalties",
+    "Recreation and recreation areas",
+    "Reporting and recordkeeping requirements",
+    "Security measures",
+    "Space transportation and exploration",
+    "Teachers"
+   ],
+   "toc_subject": null,
+   "toc_doc": "Modernizing to Electronic Payments",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23397/modernizing-to-electronic-payments",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-17/pdf/2026-23397.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/17/2026-23397.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/17/2026-23397.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/17/2026-23397.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23397?publication_date=2026-11-17",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23397.pdf?1794836723",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Transportation Department",
+    "Federal Aviation Administration"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-21765",
+   "publication_date": "2026-10-26",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: ICE FOIA Request Form, I-902",
+   "abstract": "The Department of Homeland Security will submit the following Information Collection Request (ICR) to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995.",
+   "action": "60-Day notice and request for comments, new collection, 1653- NEW.",
+   "dates": "Comments are encouraged and will be accepted until December 28, 2026. This process is conducted in accordance with 5 CFR 1320.1.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HOMELAND SECURITY",
+     "name": "Homeland Security Department",
+     "id": 227,
+     "url": "https://www.federalregister.gov/agencies/homeland-security-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/227",
+     "parent_id": null,
+     "slug": "homeland-security-department"
+    },
+    {
+     "raw_name": "U.S. Immigration and Customs Enforcement",
+     "name": "U.S. Immigration and Customs Enforcement",
+     "id": 503,
+     "url": "https://www.federalregister.gov/agencies/u-s-immigration-and-customs-enforcement",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/503",
+     "parent_id": 227,
+     "slug": "u-s-immigration-and-customs-enforcement"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket Number ICEB-2026-0166"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "ICEB",
+     "documents": [
+      {
+       "comment_count": 5,
+       "comment_start_date": "2026-10-25",
+       "updated_at": "2026-11-28T00:56:34.330-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/ICEB-2026-0166-0001",
+       "allow_late_comments": false,
+       "id": "ICEB-2026-0166-0001",
+       "comment_end_date": "2026-12-29",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "ICEB-2026-0166",
+     "title": "Agency Information Collection Activities: ICE FOIA Request Form, I-902"
+    }
+   ],
+   "comments_close_on": "2026-12-28",
+   "comment_url": "http://www.regulations.gov/commenton/ICEB-2026-0166-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/ICEB-2026-0166-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 67326",
+   "volume": 91,
+   "start_page": 67326,
+   "end_page": 67327,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Freedom of Information Act Request Form",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/26/2026-21765/agency-information-collection-activities-ice-foia-request-form-i-902",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21765.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/26/2026-21765.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/26/2026-21765.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21765.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21765?publication_date=2026-10-26",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21765.pdf?1792759514",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Homeland Security Department",
+    "U.S. Immigration and Customs Enforcement"
+   ]
+  }
+ },
+ {
+  "expect": "out",
+  "doc": {
+   "document_number": "2026-23003",
+   "publication_date": "2026-11-12",
+   "type": "Rule",
+   "subtype": null,
+   "title": "Housing and Community Development Act of 1980: Verification of Eligible Status",
+   "abstract": "This final rule revises HUD's Section 214 regulations to require the verification of U.S. citizenship or the eligible immigration status of all applicants and recipients of assistance under a covered program regardless of age. The rule will also make prorated assistance a temporary condition pending verification of eligible status of all family members, where permitted by statute, as opposed to under HUD's current regulations where prorated assistance could continue indefinitely. These amendments bring HUD's regulations into greater alignment with the wording and purpose of Section 214 and align with the current Administration's priorities and regulatory reform efforts.",
+   "action": "Final rule.",
+   "dates": "Effective date: December 14, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT",
+     "name": "Housing and Urban Development Department",
+     "id": 228,
+     "url": "https://www.federalregister.gov/agencies/housing-and-urban-development-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/228",
+     "parent_id": null,
+     "slug": "housing-and-urban-development-department"
+    }
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "5",
+     "title": 24
+    }
+   ],
+   "regulation_id_numbers": [
+    "2501-AE16"
+   ],
+   "docket_ids": [
+    "Docket No. FR-6524-F-02"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [
+      {
+       "title": "6524-F-02 RIA Housing and Community Development Act of 1980-Verification of Eligible Status 10-28-26",
+       "document_id": "HUD-2026-0199-11798"
+      },
+      {
+       "title": "6524-P-01 RIA Verification 1-28-26 (1)",
+       "document_id": "HUD-2026-0199-0006"
+      }
+     ],
+     "agency_name": "HUD",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-12",
+       "updated_at": "2026-11-12T08:56:03.107-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/HUD-2026-0199-11797",
+       "allow_late_comments": false,
+       "id": "HUD-2026-0199-11797",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 2,
+     "id": "HUD-2026-0199",
+     "title": "FR-6524-F-02 Housing and Community Development Act of 1980: Verification of Eligible Status"
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": "2026-12-14",
+   "signing_date": null,
+   "significant": true,
+   "citation": "91 FR 72978",
+   "volume": 91,
+   "start_page": 72978,
+   "end_page": 73031,
+   "page_length": 54,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [
+    "Administrative practice and procedure",
+    "Aged",
+    "Claims",
+    "Crime",
+    "Government contracts",
+    "Grant programs-housing and community development",
+    "Individuals with disabilities",
+    "Intergovernmental relations",
+    "Loan programs-housing and community development",
+    "Low and moderate income housing",
+    "Mortgage insurance",
+    "Penalties",
+    "Pets",
+    "Public housing",
+    "Rent subsidies",
+    "Reporting and recordkeeping requirements",
+    "Social security",
+    "Unemployment compensation",
+    "Wages"
+   ],
+   "toc_subject": "Housing and Community Development Act",
+   "toc_doc": "Verification of Eligible Status",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23003/housing-and-community-development-act-of-1980-verification-of-eligible-status",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/pdf/2026-23003.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/12/2026-23003.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/12/2026-23003.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/12/2026-23003.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23003?publication_date=2026-11-12",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23003.pdf?1794345310",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Housing and Urban Development Department"
+   ]
+  }
+ }
+]

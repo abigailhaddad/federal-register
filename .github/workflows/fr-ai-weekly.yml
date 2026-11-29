@@ -1,5 +1,5 @@
 # Weekly Federal Register emails for the Federal Data Stories newsletter: "AI news in the Federal Register" (fr-ai)
-# and the other topics in config/<slug>.yaml (fr-permitting, fr-nuclear, fr-workforce).
+# and the other topics in config/<slug>.yaml (fr-permitting, fr-nuclear, fr-workforce, fr-privacy).
 #
 # Stages: regex screen in code (src/fr_ai/patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks
 # and reasons, every quote checked word for word in code (src/fr_ai/classify.py). Hard cap per run:
@@ -23,7 +23,7 @@ on:
       topic:
         description: "Topic (config/<slug>.yaml). Scheduled runs do every topic."
         type: choice
-        options: [fr-ai, fr-permitting, fr-nuclear, fr-workforce]
+        options: [fr-ai, fr-permitting, fr-nuclear, fr-workforce, fr-privacy]
         default: fr-ai
       week:
         description: "Monday the week starts (blank = last full week)"
@@ -55,7 +55,7 @@ jobs:
       max-parallel: 1    # one topic at a time: the save step's pushes to main don't race
       matrix:
         # Scheduled runs: every topic (keep this list equal to the topic input's options). Dispatches: the chosen one.
-        topic: ${{ github.event_name == 'schedule' && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
+        topic: ${{ github.event_name == 'schedule' && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce", "fr-privacy"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
     env:
       BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

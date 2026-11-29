@@ -2,8 +2,8 @@
 hits as expected, and runs on the weekly schedule as its own job.
 
 The screen is checked in a fresh process per topic (FR_TOPIC set), because the package reads a topic's config and
-patterns once at import. Fixtures (tests/fixtures/topics/<slug>.json) are documents from the weeks of Oct 26 to
-Nov 16, 2026, as FederalRegister.gov's API returned them; full text is kept only where it decides the case.
+patterns once at import. Fixtures (tests/fixtures/topics/<slug>.json) are documents from the weeks of Oct 5 to
+Nov 23, 2026, as FederalRegister.gov's API returned them; full text is kept only where it decides the case.
 """
 import datetime as dt
 import json
@@ -39,8 +39,8 @@ def screen_in_topic(slug: str, fixture: Path) -> dict:
     return json.loads(r.stdout)
 
 
-def test_three_new_topics():
-    assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-workforce"]
+def test_the_new_topics():
+    assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-privacy", "fr-workforce"]
 
 
 @pytest.mark.parametrize("slug", NEW)

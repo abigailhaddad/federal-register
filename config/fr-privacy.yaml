@@ -1,0 +1,128 @@
+# Prompts and settings for the weekly 'Privacy Act in the Federal Register' email (fr-privacy).
+# Runs on the weekly schedule with the other topics, as its own job. By hand: `fr-ai --topic fr-privacy`.
+# src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
+# {scope} and {negatives} in the system prompts are filled in from the keys of those names.
+# The regex screen is in src/fr_ai/topics/fr_privacy.py.
+name: Privacy Act in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
+tag: Privacy Act   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
+patterns: fr_ai.topics.fr_privacy
+lists_dir: lists/fr-privacy
+exploration_log: exploration/fr-privacy.csv
+# How the full list names each screen group of the topic's patterns module ("Matched the screen for ...").
+group_words:
+  privacy_act: the Privacy Act
+  systems_of_records: systems of records
+  matching: computer matching programs
+# Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
+text:
+  subject: "{topic}: week of {week}"
+  methods_url: https://data-stories.abigailhaddad.com/fr-privacy/#how
+  sections:                       # document type -> heading, in the order the email lists them
+    Rule: Rules
+    Proposed Rule: Proposed rules
+    Presidential Document: Presidential documents
+    Notice: Notices
+  top_section: Top item          # heading over the opening item
+  other_section: Other documents
+  type_word:
+    Rule: rule
+    Proposed Rule: proposed rule
+    Presidential Document: presidential document
+    Notice: notice
+  type_word_default: document     # a type not listed above is shown lower-cased; with no type at all, this
+  lead_verb:
+    Rule: issued a rule
+    Proposed Rule: proposed a rule
+    Notice: published a notice
+    Presidential Document: published a presidential document
+  lead_verb_default: published a document
+  lead: "{agency} {verb}: {link}. {why}"
+  lead_comments_due: " Comments are due {date}."
+  lead_takes_effect: " It takes effect {date}."
+  published: published {date}
+  effective: effective {date}
+  comments_due: comments due {date}
+  comments_closed: comments closed {date}
+  footer_claude: Written with Claude.
+  footer: "[How this is made]({methods}) · [Code]({repo})"
+  full_title: "# Full list, week of {week}"
+  full_failed: "not in the email: Claude's answer failed the checks ({problems})"
+  full_passing: "not in the email: passing mention"
+  full_in_email: "in the email ({centrality})"
+  full_declined: declined by Claude
+  full_dropped: "dropped by the screen model: {reason}"
+  full_unclassified: not classified
+  full_note: " Note: {note}."
+  full_why: " Why: {why}"
+  full_quote: ' Quote: "{quote}"'
+  full_routine: "not in the email: routine notice (title has '{match}')"
+  full_repeat: "not in the email: published again; first published {date} ({number})"
+models:
+  screen: claude-haiku-5-5
+  pick: claude-sonnet-5-5
+prices_per_million_tokens:
+  claude-haiku-5-5:
+    input: 0.1
+    output: 0.5
+  claude-sonnet-5-5:
+    input: 2.0
+    output: 10.0
+weekly_cap_usd: 2.0
+topics:
+- New system of records
+- Changed system of records
+- Rescinded system of records
+- Computer matching program
+- Privacy Act rules and exemptions
+- Privacy Act guidance
+- Privacy Act, other
+scope: |
+  The list is "Privacy Act in the Federal Register": documents issued under the Privacy Act of 1974, the law on how
+  federal agencies collect, keep, use and share records about individuals.
+  In scope:
+  (1) system of records notices: a new system, a change to one (new or changed routine uses, categories of records or
+  individuals, purposes, retention), or a rescinded system;
+  (2) computer matching program notices: a new, renewed or re-established program that compares records between
+  agencies, or between an agency and a state or other body;
+  (3) Privacy Act rules and proposed rules: exemptions of systems from parts of the Act, and an agency's rules
+  implementing the Act (how to request records, verify identity, appeal, and the fees for Privacy Act requests);
+  (4) Privacy Act guidance from OMB or an agency, and presidential documents on the Act.
+  Out of scope: the HIPAA Privacy Rule and other privacy laws (FERPA, COPPA, Gramm-Leach-Bliley, state laws);
+  documents that cite the Privacy Act only in boilerplate, such as an information collection's privacy statement,
+  a comment instructions paragraph or an advisory committee nomination notice; and rules about something else that
+  mention a system of records in passing.
+negatives: |
+  Examples that are NOT in scope (include=false): an HHS rule changing the HIPAA Privacy Rule; an OMB request for
+  information on drug manufacturing whose comment section names the system of records that holds comments; a HUD
+  information collection for a form that authorizes release of information; a Federal Railroad Administration
+  waiver petition whose docket instructions mention the Privacy Act.
+screen_system: |
+  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
+pick_system: |
+  You choose and explain items for a weekly email about Federal Register documents. {scope}
+
+  {negatives}
+
+  Relevance matters more than coverage: when a document is only adjacent to the four areas, set include=false. Set centrality 'main' when the document's own subject is in one of the four areas (every system of records notice and matching program notice is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). Many notices share the same title, so the sentence carries what tells them apart: name the system of records or the matching program, whose records it covers, and what the notice does (creates the system, adds or changes routine uses, rescinds it, renews the match, exempts the system). Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+screen_fields:
+  relevant: True unless the document plainly has nothing to do with the scope
+  reason: A few words on why
+pick_fields:
+  centrality: 'main: the document''s own subject is in scope (a system of records notice, a matching program notice, a
+    Privacy Act exemption rule). substantial: a distinct, significant part of the document is in scope, beyond a mention
+    (for example a FOIA rule that also changes how Privacy Act requests are handled). passing: the document is about
+    something else and the Privacy Act link is one provision or a mention.'
+  says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
+    notice or a title-only listing).
+  why: 'One plain sentence of at most 20 words saying what the document does, leading with the action, naming the system
+    or matching program, whose records it covers, and what changes: ''Creates a system of records for tips about waste,
+    fraud and abuse in federal programs, covering tipsters and the people named''; ''Renews a match of Medicaid enrollment
+    records against state data to confirm eligibility''; ''Adds a routine use letting the system share records with
+    federal immigration authorities''. Say what it does, not why it matters. Don''t repeat the title, and don''t name the
+    issuing agency (the email already does). Use only names and numbers that appear in the document. No advice, no hype,
+    no he/she.'
+  quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
+    character; do not paraphrase or join separate passages.
+  consequence: '3: final rule, government-wide guidance or presidential document, or a new system or new routine uses
+    covering the public broadly; 2: new or changed system of records, new matching program, proposed rule; 1: routine
+    (renewal or re-establishment of a matching program, rescission, correction, minor change)'
