@@ -27,7 +27,7 @@ text:
     Notice: published a notice
     Presidential Document: published a presidential document
   lead_verb_default: published a document
-  lead: "{agency} {verb}: {link}. {why}"
+  lead: "{agency} {verb}: {title} ({link}). {why}"
   lead_comments_due: " Comments are due {date}."
   lead_takes_effect: " It takes effect {date}."
   published: published {date}

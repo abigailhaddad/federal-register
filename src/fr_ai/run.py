@@ -150,7 +150,7 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
         why = T["full_why"].format(why=p["why"]) if p.get("why") and p.get("include") else ""
         if p.get("quote") and p.get("include"):
             why += T["full_quote"].format(quote=p["quote"])
-        lines.append(f"- [{r['tier']}] {r['document_number']} {r['type']}: [{r['title']}]({r['html_url']}) "
+        lines.append(f"- [{r['tier']}] [{r['document_number']}]({r['html_url']}) {r['type']}: {render.esc(r['title'])} "
                      f"({r['agency']}). {status}.{why}{extra}")
     return "\n".join(lines) + "\n"
 

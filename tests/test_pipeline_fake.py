@@ -35,12 +35,14 @@ def test_build_with_fake_model(monkeypatch):
     assert m["explored_in_scope"] == 10 and m["explored_in_email"] == 2       # capped at two in the email
     assert set(m["cost"]["by_tier"]) == {"main", "explore", "control"}
     b = e["body"]
-    assert b.startswith("**Top item**\n\nThe Bureau of Industry and Security issued a rule: [Export Controls on Advanced Computing Items]")
+    assert b.startswith("**Top item**\n\nThe Bureau of Industry and Security issued a rule: Export Controls on Advanced "
+                        "Computing Items ([2026-1](")
     assert "Found outside the usual search" not in b
-    shown = [x["title"] for x in DOCS[1:] if f"[{x['title']}]" in b]
+    shown = [x["title"] for x in DOCS[1:] if f") {x['title']}  \n" in b]
     assert len(shown) == 2                                   # two explored items, in the Notices section
-    assert all(b.index("**Notices**") < b.index(f"[{t}]") for t in shown)
+    assert all(b.index("**Notices**") < b.index(f") {t}  \n") for t in shown)
     assert "[explore]" in e["full_list"]
+    assert "- [main] [2026-1](" in e["full_list"] and "Rule: Export Controls on Advanced Computing Items (" in e["full_list"]
     assert "Written with Claude." in b
     tiers = sorted({r["tier"] for r in e["log"]})
     assert tiers == ["control", "explore", "main"] and all(r["in_scope"] == "true" for r in e["log"])

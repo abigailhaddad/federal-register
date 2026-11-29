@@ -72,7 +72,7 @@ SCRIPT = """
 import datetime as dt, json, sys
 from fr_ai import render
 d = json.load(open(sys.argv[1]))
-print(json.dumps([render.link(d), render.facts_line(d, dt.date(2026, 11, 30))]))
+print(json.dumps([render.head(d), render.facts_line(d, dt.date(2026, 11, 30))]))
 """
 
 
@@ -82,13 +82,14 @@ def test_email_uses_the_collection_title_and_stage_in_fr_pra(tmp_path):
     env = {**os.environ, "FR_TOPIC": "fr-pra", "PYTHONPATH": str(ROOT / "src")}
     link, facts = json.loads(subprocess.run([sys.executable, "-c", SCRIPT, str(f)], env=env, capture_output=True,
                                             text=True, check=True).stdout)
-    assert link.startswith("[National Park Service Concessioner Services Customer Satisfaction Survey](https://")
+    assert link.startswith("[2026-22736](https://")
+    assert link.endswith(") National Park Service Concessioner Services Customer Satisfaction Survey")
     assert facts == "National Park Service · notice · published Nov 9 · comments due Dec 9 · sent to OMB for approval"
 
 
 def test_other_topics_keep_the_document_title():
     from fr_ai import render
     assert render.LINK_TITLE is None and render.STAGE is None   # this process runs fr-ai
-    assert render.link({"title": "Export Controls on Advanced Computing Items", "html_url": "u"}) == \
-        "[Export Controls on Advanced Computing Items](u)"
+    d = {"document_number": "2026-1", "title": "Export Controls on Advanced Computing Items", "html_url": "u"}
+    assert render.head(d) == "[2026-1](u) Export Controls on Advanced Computing Items"
     assert run.SAME_KEY is None

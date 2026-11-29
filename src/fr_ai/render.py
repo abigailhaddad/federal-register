@@ -3,9 +3,12 @@
 
 Layout of an entry (three lines, so nothing runs on):
 
-    [Short title](link)
+    [2026-23529](link) Short title
     BIS · rule · published Nov 19 · comments due Jan 19, 2027
     What the document does, in one sentence.
+
+The link text is only the document number, as the Congress emails link "H.R. 9381"; the short title is plain text
+after it (Abigail, 2026-11-29: a whole title as the link read as a paragraph of blue).
 
 The supporting quote Claude returns is checked word for word but appears only in the full list.
 
@@ -34,7 +37,7 @@ TYPE_WORD = TEXT["type_word"]
 LEAD_VERB = TEXT["lead_verb"]
 CENTRAL = {"main": 0, "substantial": 1, "passing": 2}
 MAX_QUOTE_WORDS = 30
-# Optional in a topic's patterns module (fr-pra): link_title(doc), a better link label from the document's text when
+# Optional in a topic's patterns module (fr-pra): link_title(doc), a better label from the document's text when
 # its title is generic; stage(doc), a key into the yaml's text.stage, shown on the facts line.
 _P = topic_patterns()
 LINK_TITLE = getattr(_P, "link_title", None)
@@ -104,9 +107,20 @@ def facts_line(doc: dict, sent: dt.date) -> str:
     return " · ".join(bits)
 
 
-def link(doc: dict) -> str:
+def label(doc: dict) -> str:
+    """The short title shown as plain text (facts.label), from the topic's link_title() when it has a better one."""
     own = LINK_TITLE(doc) if LINK_TITLE else None
-    return f"[{esc(facts.label({'title': own} if own else doc))}]({doc.get('html_url')})"
+    return facts.label({"title": own} if own else doc)
+
+
+def link(doc: dict) -> str:
+    """The document number, linked: short link text, never a title."""
+    return f"[{doc['document_number']}]({doc.get('html_url')})"
+
+
+def head(doc: dict) -> str:
+    """'[2026-23529](link) Addressing Remote Access to Advanced Semiconductors'."""
+    return f"{link(doc)} {esc(label(doc))}"
 
 
 def quote_md(p: dict) -> str:
@@ -123,7 +137,7 @@ def item_md(item: dict, sent: dt.date) -> str:
     """Link, facts, what the document does. The supporting quote is checked but shown only in the full list
     (Abigail, 2026-11-28: the quotes felt redundant next to the sentence)."""
     d, p = item["doc"], item["pick"]
-    return "  \n".join([link(d), facts_line(d, sent), sentence(p["why"])])
+    return "  \n".join([head(d), facts_line(d, sent), sentence(p["why"])])
 
 
 def lead_md(item: dict, sent: dt.date) -> str:
@@ -142,7 +156,7 @@ def lead_plain(item: dict) -> str:
     d = item["doc"]
     who = facts.agency_long(d)
     return TEXT["lead"].format(agency=f"{who[0].upper()}{who[1:]}", verb=LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"]),
-                               link=link(d), why=sentence(item["pick"]["why"]))
+                               title=esc(label(d)), link=link(d), why=sentence(item["pick"]["why"]))
 
 
 def numbers_outside_links(s: str) -> int:
@@ -163,7 +177,8 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
         lead, rest = (full[0], full[1:] + extra) if full else (None, extra)
         if lead:
             lead_text = lead_md(lead, sent)
-            if numbers_outside_links(lead_text) > 1:   # house style: at most one number in the lead
+            # house style: at most one number in the lead, not counting the title's own ("FMVSS No. 108")
+            if numbers_outside_links(lead_text.replace(esc(label(lead["doc"])), "", 1)) > 1:
                 lead_text = lead_plain(lead)
             out.append(f"**{TEXT['top_section']}**")
             out.append(lead_text)

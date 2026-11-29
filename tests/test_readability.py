@@ -68,12 +68,42 @@ def test_agency_names_read_normally():
     assert facts.agency_short(cms) == "CMS"
 
 
+# 2. link text is only the document number; the short title is plain text (2026-11-29: a whole title as the link
+#    read as a paragraph of blue)
+def test_links_are_document_numbers_never_titles():
+    import re
+    items = [item(doc()), item(doc("2026-23239", "Proposed Rule", "Federal Motor Vehicle Safety Standards; Modernization "
+                                   "of FMVSS No. 108 To Accommodate ADS-Equipped Vehicles", comments_close_on="2026-12-10"),
+                               cons=2, central="substantial", why="Extends the comment period on vehicle lighting rules.")]
+    b = render.body(items, dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    texts = re.findall(r"\[([^\]]+)\]\(", b)
+    assert texts and all(re.fullmatch(r"\d{4}-\d+|How this is made|Code", t) for t in texts), texts
+    assert "[2026-23239](https://www.federalregister.gov/d/2026-23239) Modernization of FMVSS No. 108 To Accommodate " \
+           "ADS-Equipped Vehicles  \n" in b
+
+
+def test_numbers_in_the_title_dont_count_against_the_lead():
+    d = doc("2026-23239", "Proposed Rule", "Modernization of FMVSS No. 108", comments_close_on="2026-12-10")
+    b = render.body([item(d)], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
+    assert "Modernization of FMVSS No. 108 ([2026-23239](" in b and "Comments are due Dec 10." in b
+
+
+def test_every_topic_lead_links_only_the_number():
+    import pathlib
+    import yaml
+    for p in sorted(pathlib.Path(__file__).parents[1].glob("config/fr-*.yaml")):
+        lead = yaml.safe_load(p.read_text())["text"]["lead"]
+        out = lead.format(agency="A", verb="issued a rule", title="Short Title", link="[2026-1](u)", why="Why.")
+        assert "Short Title ([2026-1](u))" in out, p.name
+
+
 # 3. the lead
 def test_lead_names_agency_once_in_plain_words():
     b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
     first = b.split("\n\n")[1]
     assert b.split("\n\n")[0] == "**Top item**"
-    assert first.startswith("Commerce's Bureau of Industry and Security issued a rule: [Addressing Remote Access")
+    assert first.startswith("Commerce's Bureau of Industry and Security issued a rule: Addressing Remote Access to "
+                            "Advanced Semiconductors ([2026-23529](https://www.federalregister.gov/d/2026-23529)). Requires")
     assert "to know this week" not in first and "Industry and Security Bureau" not in first
 
 
@@ -162,7 +192,7 @@ def test_entry_has_link_facts_and_sentence_on_separate_lines_and_no_quote():
     e = render.item_md(item(doc("3", "Notice", "Highly Pathogenic Avian Influenza", comments_close_on="2027-01-15"),
                             quote=q, central="substantial", why="Seeks comment on zoo vaccination plans."), SENT)
     lines = e.split("  \n")
-    assert lines[0].startswith("[Highly Pathogenic Avian Influenza](")
+    assert lines[0] == "[3](https://www.federalregister.gov/d/3) Highly Pathogenic Avian Influenza"
     assert lines[1] == "BIS · notice · published Nov 19 · comments due Jan 15, 2027"
     assert lines[2] == "Seeks comment on zoo vaccination plans."
     assert len(lines) == 3 and "zoos to vaccinate" not in e and ">" not in e
@@ -200,7 +230,7 @@ def test_explored_items_sit_in_their_section_and_never_lead():
                 cons=1, central="main", why="Requests comment on policies for generative AI in adjudication.")
     b = render.body([main], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
     assert b.startswith("**Top item**\n\nThe Administrative Conference")
-    assert "Found outside" not in b and b.index("**Rules**") < b.index("[Protecting Consumers From SIM-Swap")
+    assert "Found outside" not in b and b.index("**Rules**") < b.index(") Protecting Consumers From SIM-Swap")
     only = render.body([], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5", explored=[found])
     assert only.startswith("**Rules**")
 
