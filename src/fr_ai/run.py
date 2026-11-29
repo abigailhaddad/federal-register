@@ -5,7 +5,7 @@
 --week is the Monday the week starts (default: the last full Monday-Sunday week, Eastern time).
 Stages: regex screen in code (patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks and reasons,
 checked in code. --no-llm (or no ANTHROPIC_API_KEY) lists every regex candidate with a code-written reason
-and never sends: a send without the model saves a draft instead.
+and never sends: a send without the model saves a draft instead and exits 2, so the scheduled run goes red.
 
 --mode dry-run writes files only; draft saves a Buttondown draft (with --preview-to, also emails a test copy to
 those addresses only); send sends to the topic's subscribers. --example labels the draft so it never counts as
@@ -224,7 +224,8 @@ def main(argv=None) -> int:
         print(f"kept off the email (Claude's answer failed the checks; see the full list): "
               f"{', '.join(e['meta']['full_list_only'])}", file=sys.stderr)
     mode = a.mode
-    if mode == "send" and not use_llm:
+    held = mode == "send" and not use_llm   # a held send saves a draft and then fails the run, so someone notices
+    if held:
         print("NOT SENDING without the model: saving a draft instead", file=sys.stderr)
         mode = "draft"
     if mode == "dry-run":
@@ -239,6 +240,10 @@ def main(argv=None) -> int:
         if was_sent(r):
             p = write_post(Path("."), TOPIC, SLUG, str(start), e["subject"], e["body"])
             print(json.dumps({"post": str(p)}))
+    if held:
+        print("HELD: the scheduled send was saved as a draft because the model did not run; failing the run",
+              file=sys.stderr)
+        return 2
     return 0
 
 
