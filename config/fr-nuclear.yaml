@@ -1,5 +1,5 @@
 # Prompts and settings for the weekly 'Nuclear energy in the Federal Register' email (fr-nuclear).
-# Not on the weekly schedule yet (the scheduled workflow runs fr-ai only). Run it by hand with `fr-ai --topic fr-nuclear`.
+# Runs on the weekly schedule with the other topics, as its own job. By hand: `fr-ai --topic fr-nuclear`.
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_nuclear.py.

@@ -1,5 +1,5 @@
 """The topics other than fr-ai: each is selected by --topic, screens its known positives, routine notices and false
-hits as expected, and never runs on the weekly schedule.
+hits as expected, and runs on the weekly schedule as its own job.
 
 The screen is checked in a fresh process per topic (FR_TOPIC set), because the package reads a topic's config and
 patterns once at import. Fixtures (tests/fixtures/topics/<slug>.json) are documents from the weeks of Oct 26 to
@@ -131,16 +131,28 @@ def test_full_list_says_why_a_document_is_left_out():
     assert "R Sunshine Act." in out and "P Nov 10 Z." in out
 
 
-def test_schedule_runs_fr_ai_only():
+def test_schedule_runs_every_topic_each_in_its_own_job():
+    """Scheduled runs build and send every topic, one matrix job each (each sends to its own tag); one failing
+    doesn't cancel the others; SEND_ENABLED gates sends exactly as before; dispatches run the chosen topic only."""
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "fr-ai-weekly.yml").read_text())
     on = wf[True] if True in wf else wf["on"]   # PyYAML reads the key `on` as True
     assert on["schedule"] == [{"cron": "0 14 * * 1"}]
-    topic = wf["jobs"]["week"]["env"]["TOPIC"]
-    assert topic.replace(" ", "").startswith("${{github.event_name=='schedule'&&'fr-ai'||")
+    job = wf["jobs"]["week"]
+    assert job["env"]["TOPIC"] == "${{ matrix.topic }}"
+    strat = job["strategy"]
+    assert strat["fail-fast"] is False
+    m = strat["matrix"]["topic"].replace(" ", "")
+    sched = m.split("fromJSON('", 1)[1].split("')", 1)[0]
+    assert m.startswith("${{github.event_name=='schedule'&&fromJSON('")
+    assert sorted(json.loads(sched)) == config.slugs() and json.loads(sched)[0] == "fr-ai"
+    assert "||fromJSON(format('[\"{0}\"]',inputs.topic||'fr-ai'))}}" in m
     assert on["workflow_dispatch"]["inputs"]["topic"]["default"] == "fr-ai"
     assert set(on["workflow_dispatch"]["inputs"]["topic"]["options"]) == set(config.slugs())
-    steps = wf["jobs"]["week"]["steps"]
+    steps = job["steps"]
     build = next(s for s in steps if s.get("name") == "Build the week")["run"]
     assert 'fr-ai --topic "$TOPIC"' in build
+    assert 'if [ "${{ vars.SEND_ENABLED }}" = "true" ]; then MODE=send; else MODE=draft; fi' in build
+    keep = next(s for s in steps if s.get("name") == "Keep the email and log")
+    assert keep["with"]["name"] == "${{ env.TOPIC }}-${{ github.run_id }}"   # one artifact per topic
     save = next(s for s in steps if s.get("name") == "Save sent editions and the exploration log")
     assert "github.ref == 'refs/heads/main'" in save["if"]

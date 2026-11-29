@@ -1,6 +1,6 @@
 # federal-register
 
-A daily mirror of the whole Federal Register on Hugging Face, and the weekly email "AI news in the Federal Register" (plus other topics, not sent yet, listed below).
+A daily mirror of the whole Federal Register on Hugging Face, and the weekly email "AI news in the Federal Register", plus other Federal Register topics listed below.
 
 ## Links
 
@@ -19,9 +19,9 @@ A daily mirror of the whole Federal Register on Hugging Face, and the weekly ema
 
 Real sends happen only when the repository variable `SEND_ENABLED` is `true`.
 
-## Topics not sent yet
+## Other topics
 
-The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). The weekly schedule runs `fr-ai` only; these run by hand from the workflow's `topic` input. Each topic sends to one Buttondown tag, the `tag` in its yaml, which the Congress email on the same issue shares (the edition key starts with the slug, so the two emails never collide); the subject line starts with its `name`.
+The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). The weekly schedule runs every topic, each as its own job, so one failing doesn't stop the others; a dispatch runs the topic chosen with the workflow's `topic` input. Each topic sends to one Buttondown tag, the `tag` in its yaml, which the Congress email on the same issue shares (the edition key starts with the slug, so the two emails never collide); the subject line starts with its `name`.
 
 - Permitting reform in the Federal Register (tag `Permitting reform`): [`config/fr-permitting.yaml`](config/fr-permitting.yaml), [`src/fr_ai/topics/fr_permitting.py`](src/fr_ai/topics/fr_permitting.py), [methods](methods/fr-permitting.md)
 - Nuclear energy in the Federal Register (tag `Nuclear energy`): [`config/fr-nuclear.yaml`](config/fr-nuclear.yaml), [`src/fr_ai/topics/fr_nuclear.py`](src/fr_ai/topics/fr_nuclear.py), [methods](methods/fr-nuclear.md)

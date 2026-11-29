@@ -1,4 +1,5 @@
-# Weekly email "AI news in the Federal Register" (topic slug fr-ai) for the Federal Data Stories newsletter.
+# Weekly Federal Register emails for the Federal Data Stories newsletter: "AI news in the Federal Register" (fr-ai)
+# and the other topics in config/<slug>.yaml (fr-permitting, fr-nuclear, fr-workforce).
 #
 # Stages: regex screen in code (src/fr_ai/patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks
 # and reasons, every quote checked word for word in code (src/fr_ai/classify.py). Hard cap per run:
@@ -8,9 +9,10 @@
 # Secrets: BUTTONDOWN_API_KEY (draft/send), ANTHROPIC_API_KEY, PREVIEW_TO (test-copy address, kept out of logs).
 # A scheduled run SENDS only when the repository variable SEND_ENABLED is "true"; otherwise it saves a draft.
 #
-# Other Federal Register topics (config/<slug>.yaml) can be run by hand with the `topic` input. The schedule runs
-# fr-ai ONLY: TOPIC below is 'fr-ai' for every scheduled run, whatever the input list says. A new topic sends on a
-# schedule only after someone adds its own schedule (and its Buttondown tag exists; topic-mail refuses a missing tag).
+# The schedule runs every topic in the week job's `topic` matrix below, one job each: each job builds its own email and sends
+# it to its own Buttondown tag (the `tag` in its yaml; topic-mail refuses a missing tag). fail-fast is off, so one
+# topic failing doesn't stop the others; the run still ends red if any failed. SEND_ENABLED applies to all of them.
+# A dispatch runs the one topic chosen with the `topic` input.
 name: AI news in the Federal Register (weekly)
 
 on:
@@ -19,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "Topic (config/<slug>.yaml). Scheduled runs are always fr-ai."
+        description: "Topic (config/<slug>.yaml). Scheduled runs do every topic."
         type: choice
         options: [fr-ai, fr-permitting, fr-nuclear, fr-workforce]
         default: fr-ai
@@ -48,6 +50,12 @@ jobs:
   week:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false   # one topic failing must not cancel the others
+      max-parallel: 1    # one topic at a time: the save step's pushes to main don't race
+      matrix:
+        # Scheduled runs: every topic (keep this list equal to the topic input's options). Dispatches: the chosen one.
+        topic: ${{ github.event_name == 'schedule' && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
     env:
       BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -55,8 +63,7 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PYTHONUNBUFFERED: "1"
-      # Scheduled runs: fr-ai, always. Dispatches: the chosen topic.
-      TOPIC: ${{ github.event_name == 'schedule' && 'fr-ai' || inputs.topic || 'fr-ai' }}
+      TOPIC: ${{ matrix.topic }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -110,6 +117,7 @@ jobs:
           exit 1
 
   # A failed or cancelled run (including a held send, which exits 2) opens an issue, or comments on the open one.
+  # needs.week.result is 'failure' when any topic's job failed; the run link shows which.
   # Only scheduled runs and real dispatches (not example, publish-example or dry-run) notify, so test dispatches don't open issues.
   notify:
     needs: week
@@ -122,8 +130,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          title="AI news in the Federal Register weekly run failed"
-          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.topic }}" != "" ] && [ "${{ inputs.topic }}" != "fr-ai" ]; then title="${{ inputs.topic }} weekly run failed"; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then title="Federal Register weekly scheduled run failed"
+          elif [ "${{ inputs.topic }}" != "" ] && [ "${{ inputs.topic }}" != "fr-ai" ]; then title="${{ inputs.topic }} weekly run failed"
+          else title="AI news in the Federal Register weekly run failed"; fi
           body="Run ${{ needs.week.result }}: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           num=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number -q '.[0].number')
           if [ -n "$num" ]; then gh issue comment "$num" -R "$GITHUB_REPOSITORY" --body "$body"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
