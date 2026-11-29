@@ -15,7 +15,6 @@ group_words:
 # Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
 text:
   subject: "{topic}: week of {week}"
-  methods_url: https://data-stories.abigailhaddad.com/fr-pra/#how
   sections:                       # document type -> heading, in the order the email lists them
     Rule: Rules
     Proposed Rule: Proposed rules
@@ -42,8 +41,6 @@ text:
   effective: effective {date}
   comments_due: comments due {date}
   comments_closed: comments closed {date}
-  footer_claude: Written with Claude.
-  footer: "[How this is made]({methods}) · [Code]({repo})"
   full_title: "# Full list, week of {week}"
   full_failed: "not in the email: Claude's answer failed the checks ({problems})"
   full_passing: "not in the email: passing mention"

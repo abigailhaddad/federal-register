@@ -71,27 +71,32 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[test]"
       - run: pytest -q
-      - name: Build the week
+      - name: Publish an approved example
+        # stays here, not in send-mode: downloads the approved run's email and writes it to posts/; emails no one
+        if: inputs.publish_example_from_run != ''
+        env:
+          RUN_ID: ${{ inputs.publish_example_from_run }}
+          WEEK: ${{ inputs.week }}
         run: |
           set -o pipefail
-          if [ -n "${{ inputs.publish_example_from_run }}" ]; then
-            if [ -z "${{ inputs.week }}" ]; then echo "::error::publish_example_from_run needs week"; exit 1; fi
-            RUN="${{ inputs.publish_example_from_run }}"
-            GH_TOKEN="$GITHUB_TOKEN" gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n "$TOPIC-$RUN" -D approved
-            fr-ai --topic "$TOPIC" --week "${{ inputs.week }}" --publish-example "approved/out/${{ inputs.week }}_$TOPIC.md"
-            exit 0
-          fi
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ vars.SEND_ENABLED }}" = "true" ]; then MODE=send; else MODE=draft; fi
-            ARGS=(--mode "$MODE" --out out --open-issues)
-          elif [ "${{ inputs.example }}" = "true" ]; then
-            if [ -z "$PREVIEW_TO" ]; then echo "::error::PREVIEW_TO secret not set"; exit 1; fi
-            ARGS=(--mode draft --example --preview-to "$PREVIEW_TO" --out out)
-          else
-            ARGS=(--mode "${{ inputs.mode }}" --out out)
-          fi
-          if [ -n "${{ inputs.week }}" ]; then ARGS+=(--week "${{ inputs.week }}"); fi
-          fr-ai --topic "$TOPIC" "${ARGS[@]}" 2> >(tee -a out-stderr.log >&2)
+          if [ -z "$WEEK" ]; then echo "::error::publish_example_from_run needs week"; exit 1; fi
+          GH_TOKEN="$GITHUB_TOKEN" gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n "$TOPIC-$RUN_ID" -D approved
+          fr-ai --topic "$TOPIC" --week "$WEEK" --publish-example "approved/out/${WEEK}_$TOPIC.md"
+      - name: Build the week
+        # send-mode turns the event and inputs into --mode/--example/--preview-to (and --open-issues on a schedule).
+        # Exit 3 is a held send (no model: saved as a draft): the step fails, so nothing is committed and notify fires.
+        if: ${{ !inputs.publish_example_from_run }}
+        uses: abigailhaddad/topic-mail/.github/actions/send-mode@3d09370028740339283578e4c96206193b0f730a
+        env:
+          WEEK: ${{ inputs.week }}
+        with:
+          run: >-
+            fr-ai --topic "$TOPIC" "$@" --out out ${WEEK:+--week "$WEEK"} 2> >(tee -a out-stderr.log >&2)
+          example: ${{ inputs.example }}
+          mode: ${{ inputs.mode }}
+          send-enabled: ${{ vars.SEND_ENABLED }}
+          preview-to: ${{ secrets.PREVIEW_TO }}
+          scheduled-args: --open-issues
       - name: Keep the email and log
         if: always()
         uses: actions/upload-artifact@v4
@@ -116,23 +121,18 @@ jobs:
           done
           exit 1
 
-  # A failed or cancelled run (including a held send, which exits 2) opens an issue, or comments on the open one.
+  # A failed or cancelled run (including a held send, which exits 3) opens an issue, or comments on the open one.
   # needs.week.result is 'failure' when any topic's job failed; the run link shows which.
   # Only scheduled runs and real dispatches (not example, publish-example or dry-run) notify, so test dispatches don't open issues.
   notify:
     needs: week
-    if: ${{ always() && (needs.week.result == 'failure' || needs.week.result == 'cancelled') && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.example && !inputs.publish_example_from_run && inputs.mode != 'dry-run')) }}
-    runs-on: ubuntu-latest
+    if: always()
+    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@3d09370028740339283578e4c96206193b0f730a
     permissions:
       issues: write
-    steps:
-      - name: Open or comment on issue on failure
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then title="Federal Register weekly scheduled run failed"
-          elif [ "${{ inputs.topic }}" != "" ] && [ "${{ inputs.topic }}" != "fr-ai" ]; then title="${{ inputs.topic }} weekly run failed"
-          else title="AI news in the Federal Register weekly run failed"; fi
-          body="Run ${{ needs.week.result }}: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          num=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number -q '.[0].number')
-          if [ -n "$num" ]; then gh issue comment "$num" -R "$GITHUB_REPOSITORY" --body "$body"; else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi
+    with:
+      result: ${{ needs.week.result }}
+      title: ${{ github.event_name == 'schedule' && 'Federal Register weekly scheduled run failed' || (inputs.topic != '' && inputs.topic != 'fr-ai') && format('{0} weekly run failed', inputs.topic) || 'AI news in the Federal Register weekly run failed' }}
+      example: ${{ inputs.example == true }}
+      mode: ${{ inputs.mode || '' }}
+      test: ${{ inputs.publish_example_from_run != '' }}

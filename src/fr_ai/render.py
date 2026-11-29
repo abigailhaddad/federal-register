@@ -17,14 +17,15 @@ import datetime as dt
 import os
 import re
 
+from topic_mail import footer, how_url
+
 from . import facts
-from .config import load as _cfg, topic_patterns
+from .config import SLUG, load as _cfg, topic_patterns
 
 NAME = _cfg()["name"]   # the readable name the subject line starts with, config/<slug>.yaml
 TAG = _cfg()["tag"]     # the Buttondown tag (and posts/ front matter topic:); never shown to readers
 TEXT = _cfg()["text"]   # every fixed word of the email, config/fr-ai.yaml
 
-HUB = TEXT["methods_url"]
 # The code link in the footer: this repo, from GITHUB_REPOSITORY in Actions, else the default.
 REPO_URL = "https://github.com/" + (os.environ.get("GITHUB_REPOSITORY") or "abigailhaddad/federal-register")
 SECTIONS = list(TEXT["sections"].items())
@@ -173,8 +174,7 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
             sec.sort(key=lambda i: lead_key(i, sent))
             out.append(f"**{heading}**")
             out.extend(item_md(i, sent) for i in sec)
-    note = ([TEXT["footer_claude"]] if any_claude else []) + [TEXT["footer"].format(methods=HUB, repo=REPO_URL)]
-    out.append("---\n" + " ".join(note))
+    out.append("---\n" + footer(how_url(SLUG), REPO_URL, claude=any_claude))   # the --- line is this repo's own
     return "\n\n".join(out) + "\n"
 
 

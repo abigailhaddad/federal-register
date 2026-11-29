@@ -27,7 +27,7 @@ def setup(monkeypatch, tmp_path):
 def test_held_send_saves_draft_and_fails(monkeypatch, tmp_path, capsys):
     sent = setup(monkeypatch, tmp_path)
     rc = run.main(["--week", "2026-11-16", "--mode", "send", "--no-llm", "--out", str(tmp_path / "out")])
-    assert rc == 2
+    assert rc == 3                                # held: the exit code send-mode reads as a held send
     assert sent == ["draft"]                      # the draft is still saved
     assert "HELD" in capsys.readouterr().err
     assert not (tmp_path / "posts").exists()      # no post: nothing was sent

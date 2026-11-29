@@ -7,7 +7,7 @@
 --week is the Monday the week starts (default: the last full Monday-Sunday week, Eastern time).
 Stages: regex screen in code (patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks and reasons,
 checked in code. --no-llm (or no ANTHROPIC_API_KEY) lists every regex candidate with a code-written reason
-and never sends: a send without the model saves a draft instead and exits 2, so the scheduled run goes red.
+and never sends: a send without the model saves a draft instead and exits 3, so the scheduled run goes red.
 
 --mode dry-run writes files only; draft saves a Buttondown draft (with --preview-to, also emails a test copy to
 those addresses only); send sends to the topic's subscribers. --example labels the draft so it never counts as
@@ -21,6 +21,8 @@ import json
 import os
 import sys
 from pathlib import Path
+
+from topic_mail import posts
 
 from . import classify, data, explore, facts, llm, render
 from .config import SLUG, load as _cfg, topic_patterns
@@ -222,7 +224,6 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     """posts/<slug>/<week>.md from an approved example's email file (first line subject, blank line, body).
     The body is published exactly as approved. Front matter gets example: true (the hub then shows the week
     instead of a sent date). Nothing is emailed."""
-    from .posts import write_post
     text = email_md.read_text(encoding="utf-8")
     subject, _, body = text.partition("\n\n")
     subject = subject.removeprefix("[Example] ").strip()
@@ -234,7 +235,7 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     if full.exists():   # the approved run's full list goes with its edition
         (root / LISTS).mkdir(parents=True, exist_ok=True)
         (root / LISTS / f"{start}.md").write_text(full.read_text(encoding="utf-8"), encoding="utf-8")
-    return write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
+    return posts.write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
 
 
 def main(argv=None) -> int:
@@ -308,14 +309,13 @@ def main(argv=None) -> int:
     r = send(TOPIC, subject[:250], e["body"], edition=edition, mode=mode, preview_to=a.preview_to or None)
     print(json.dumps({"topic": TOPIC, **{x: r.get(x) for x in ("action", "id", "status", "tag_id")}}))
     if mode == "send" and not a.example:
-        from .posts import was_sent, write_post
-        if was_sent(r):
-            p = write_post(Path("."), TOPIC, SLUG, str(start), e["subject"], e["body"])
+        if posts.was_sent(r):
+            p = posts.write_post(Path("."), TOPIC, SLUG, str(start), e["subject"], e["body"])
             print(json.dumps({"post": str(p)}))
     if held:
         print("HELD: the scheduled send was saved as a draft because the model did not run; failing the run",
               file=sys.stderr)
-        return 2
+        return 3   # a held send: topic-mail's send-mode action and every pipeline use 3 (argparse exits 2)
     return 0
 
 

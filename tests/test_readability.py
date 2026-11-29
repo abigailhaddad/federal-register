@@ -2,6 +2,8 @@
 import datetime as dt
 from types import SimpleNamespace
 
+from topic_mail import checks, how_url
+
 from fr_ai import classify, facts, llm, render, run
 
 SENT = dt.date(2026, 11, 24)
@@ -170,8 +172,8 @@ def test_lead_has_no_quote_and_footer_describes_the_check():
     b = render.body([item(doc(), quote="a license will be required to export advanced semiconductors")],
                     dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
     assert "a license will be required" not in b and "\n> " not in b
-    assert b.rstrip().endswith("---\nWritten with Claude. [How this is made](https://data-stories.abigailhaddad.com/fr-ai/#how)"
-                               " · [Code](https://github.com/abigailhaddad/federal-register)")
+    assert b.rstrip().split("\n")[-2] == "---"          # this repo's own rule line above the shared footer
+    assert not checks.footer_problems(b, how_url("fr-ai"), "https://github.com/abigailhaddad/federal-register", claude=True)
 
 
 def test_short_quote_keeps_short_ones_and_strips_footnote_markers():
@@ -183,8 +185,9 @@ def test_short_quote_keeps_short_ones_and_strips_footnote_markers():
 # 8. footer
 def test_footer_kept():
     b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, True, "claude-sonnet-5-5")
-    assert b.rstrip().split("\n")[-1] == ("Written with Claude. [How this is made](https://data-stories.abigailhaddad.com/fr-ai/#how)"
-                                           " · [Code](https://github.com/abigailhaddad/federal-register)")
+    assert not checks.footer_problems(b, how_url("fr-ai"), "https://github.com/abigailhaddad/federal-register", claude=True)
+    b = render.body([item(doc())], dt.date(2026, 11, 16), SENT, False, "claude-sonnet-5-5")   # no Claude text
+    assert not checks.footer_problems(b, how_url("fr-ai"), "https://github.com/abigailhaddad/federal-register", claude=False)
 
 
 # exploration items: no special heading, normal section, never the lead
@@ -270,20 +273,13 @@ def test_hyphenated_name_checks_its_name_part():
 
 
 def test_every_post_topic_is_its_slugs_tag():
-    """The hub refuses a post whose topic: isn't its topic's tag (data-stories build)."""
-    import json
+    """The hub refuses a post whose topic: isn't its topic's tag (data-stories build), and the rest of its contract."""
     from pathlib import Path
 
     from fr_ai.config import load, slugs
-    posts = Path(__file__).resolve().parents[1] / "posts"
-    seen = 0
-    for p in sorted(posts.glob("*/*.md")):
-        assert p.parent.name in slugs(), p
-        front = p.read_text(encoding="utf-8").split("---\n", 2)[1]
-        topic = next(line.split(": ", 1)[1] for line in front.splitlines() if line.startswith("topic: "))
-        assert json.loads(topic) == load(p.parent.name)["tag"], p
-        seen += 1
-    assert seen
+    root = Path(__file__).resolve().parents[1]
+    assert list(root.glob("posts/*/*.md"))
+    assert not checks.post_problems(root, {s: load(s)["tag"] for s in slugs()})
 
 
 def test_agency_names_lose_a_closing_full_stop_but_initials_keep_theirs():

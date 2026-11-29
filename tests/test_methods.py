@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 
 import pytest
+from topic_mail import checks
 
 from fr_ai import config
 
@@ -32,8 +33,8 @@ def test_no_model_ids_or_dollar_amounts(slug):
 
 
 @pytest.mark.parametrize("slug", SLUGS)
-def test_no_numbers_or_counts_in_prose(slug):
-    assert not re.search(r"\d", prose(slug))
+def test_methods_house_rules(slug):
+    assert not checks.methods_problems(ROOT / "methods" / f"{slug}.md")
 
 
 def plain(p: str) -> str | None:

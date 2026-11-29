@@ -143,9 +143,9 @@ def test_schedule_runs_every_topic_each_in_its_own_job():
     assert on["workflow_dispatch"]["inputs"]["topic"]["default"] == "fr-ai"
     assert set(on["workflow_dispatch"]["inputs"]["topic"]["options"]) == set(config.slugs())
     steps = job["steps"]
-    build = next(s for s in steps if s.get("name") == "Build the week")["run"]
-    assert 'fr-ai --topic "$TOPIC"' in build
-    assert 'if [ "${{ vars.SEND_ENABLED }}" = "true" ]; then MODE=send; else MODE=draft; fi' in build
+    build = next(s for s in steps if s.get("name") == "Build the week")["with"]
+    assert 'fr-ai --topic "$TOPIC"' in build["run"]
+    assert build["send-enabled"] == "${{ vars.SEND_ENABLED }}"   # send-mode: a scheduled run sends only when "true"
     keep = next(s for s in steps if s.get("name") == "Keep the email and log")
     assert keep["with"]["name"] == "${{ env.TOPIC }}-${{ github.run_id }}"   # one artifact per topic
     save = next(s for s in steps if s.get("name") == "Save sent editions and the exploration log")
