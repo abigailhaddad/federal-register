@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 
 from . import llm
 
-from .config import load as _cfg, topic_patterns
+from .config import load as _cfg
 
 # Prompts, scope, topics and field descriptions live in config/<slug>.yaml (fr-ai: config/fr-ai.yaml).
 _C = _cfg()
@@ -230,7 +230,7 @@ GROUP_WORDS = {
     "defense_tech_advisory": "defense technology", "financial_tech": "financial technology",
     "agency": "agency", "rin": "rulemaking", "full_text": "full text",
 }
-GROUP_WORDS |= getattr(topic_patterns(), "GROUP_WORDS", {})   # a topic's own group names, from its patterns module
+GROUP_WORDS |= _C.get("group_words", {})   # a topic's own group names (config/<slug>.yaml; fr-ai has none)
 
 
 def fallback(doc: dict, hits: list[dict], status: str, problems: list[str]) -> dict:

@@ -9,6 +9,12 @@ tag: Federal workforce in the Federal Register   # the Buttondown tag, exactly; 
 patterns: fr_ai.topics.fr_workforce
 lists_dir: lists/fr-workforce
 exploration_log: exploration/fr-workforce.csv
+# How the full list names each screen group of the topic's patterns module ("Matched the screen for ...").
+group_words:
+  civil_service: the civil service
+  removals_layoffs: removals and layoffs
+  pay_benefits: pay and benefits
+  labor_relations: federal labor relations
 # Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
 text:
   subject: "{topic}: week of {week}"

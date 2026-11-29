@@ -66,8 +66,6 @@ FULL_LIST_ONLY = [
     r"Final Federal Agency Actions? on",
 ]
 
-GROUP_WORDS = {"nepa_procedures": "NEPA procedures", "permitting_process": "the permitting process",
-               "eis": "environmental impact statements"}
 
 # Exploration (explore.py): looser terms, sampled only when the model runs, to find what the screen misses.
 EXPLORE: dict[str, str] = {

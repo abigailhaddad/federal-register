@@ -55,8 +55,6 @@ FULL_LIST_ONLY = [
     r"Privacy Act of 1974", r"Matching Program", r"Performance Review Boards?",
 ]
 
-GROUP_WORDS = {"civil_service": "the civil service", "removals_layoffs": "removals and layoffs",
-               "pay_benefits": "pay and benefits", "labor_relations": "federal labor relations"}
 
 EXPLORE: dict[str, str] = {
     "employee": r"\bemployee",

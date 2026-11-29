@@ -48,7 +48,6 @@ FULL_LIST_ONLY = [
 # Days back to look for an earlier document with the same docket, type and title (a re-published notice).
 REPEAT_LOOKBACK_DAYS = 42
 
-GROUP_WORDS = {"reactors": "reactors and nuclear power", "fuel_cycle": "the nuclear fuel cycle", "fusion": "fusion energy"}
 
 EXPLORE: dict[str, str] = {
     "radiation": r"radiat|radiolog|radioactiv",
