@@ -263,7 +263,78 @@ MONTHS = ("January February March April May June July August September October N
 DATE_RX = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2}),?\s*(?:-{5,}\s*)?(\d{4})")
 
 
+# What a comment deadline's DATES text says near the date: the API's comments_close_on is also set for dates that
+# aren't one (2026-24107: "Applications ... may be submitted beginning November 30, 2026").
+COMMENT_RX = re.compile(r"\bcomment|\brespons|\brespond|\binput\b|\bfeedback\b|\bviews\b|\bobjections?\b|"
+                        r"\bsuggestions?\b|\binterventions?\b|\bprotests?\b|\bstatements?\b|\brecommendations?\b",
+                        re.I)
+OPENS_RX = re.compile(r"\b(?:beginning|begins?|starting|starts?|opens?|after|no earlier than|as of|from)\s*(?:on\s*)?$",
+                      re.I)
+DAY_RX = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2})\b")
+DAYS_RX = re.compile(r"\b(?:\d+|ten|fifteen|twenty|thirty|forty|forty-five|sixty|ninety)[- ](?:calendar |business )?days?\b",
+                     re.I)
+# A full stop that ends a sentence, not one in "p.m.", "a.m.", "U.S." or "No."
+SENTENCE_END = re.compile(r"(?<!\bp\.m)(?<!\ba\.m)(?<!\bU\.S)(?<!\bNo)\.\s+(?=[A-Z])")
+
+
+def dates_text(doc: dict) -> str:
+    """The document's DATES section from its full text (up to ADDRESSES or FOR FURTHER INFORMATION), else the
+    API's dates line, which FederalRegister.gov sometimes cuts off mid-sentence."""
+    text = doc.get("full_text") or ""
+    m = re.search(r"\bDATES?:", text)
+    if m:
+        sec = text[m.end(): m.end() + 2500]
+        stop = re.search(r"\bADDRESSES?:|FOR FURTHER INFORMATION", sec)
+        return " ".join((sec[: stop.start()] if stop else sec).split())
+    return " ".join((doc.get("dates") or "").split())
+
+
+def _clause(text: str, at: int, end: int) -> str:
+    """The sentence around text[at:end]."""
+    starts = [x.end() for x in SENTENCE_END.finditer(text, 0, at)]
+    stop = SENTENCE_END.search(text, end)
+    return text[starts[-1] if starts else 0: stop.start() if stop else len(text)]
+
+
+def deadline_supported(doc: dict, date: str) -> bool | None:
+    """Whether the DATES text gives `date` as a deadline for comments or responses: a sentence that names the date
+    (month and day) or a number of days, says comments/responses/input..., and doesn't open on that date
+    ("beginning November 30"). None when there is nothing to check against: no DATES text, or only the API's dates
+    line and it doesn't name the date."""
+    text = dates_text(doc)
+    if not text:
+        return None
+    d = dt.date.fromisoformat(date)
+    found = False
+    for m in DAY_RX.finditer(text):
+        if (MONTHS.index(m.group(1)) + 1, int(m.group(2))) != (d.month, d.day):
+            continue
+        found = True
+        if OPENS_RX.search(text[max(0, m.start() - 40): m.start()]):
+            continue
+        if COMMENT_RX.search(_clause(text, m.start(), m.end())):
+            return True
+    if found:
+        return False
+    if any(COMMENT_RX.search(_clause(text, m.start(), m.end())) for m in DAYS_RX.finditer(text)):
+        return True
+    # The API's dates line alone may be cut before the comment sentence (2026-23529's stops after the effective date):
+    # without the document's own DATES section, a date it doesn't name can't be ruled out.
+    return False if re.search(r"\bDATES?:", doc.get("full_text") or "") else None
+
+
 def comment_deadline(doc: dict) -> tuple[str | None, str | None]:
+    """(deadline ISO date or None, note for the log or None): _api_deadline(), shown only when the document's DATES
+    text supports it as a deadline for comments or responses (deadline_supported); a document without DATES text
+    keeps the API's date."""
+    c, note = _api_deadline(doc)
+    if c and deadline_supported(doc, c) is False:
+        return None, (f"comments_close_on {c} is not given as a comment or response deadline in the document's "
+                      f"DATES text; deadline left out")
+    return c, note
+
+
+def _api_deadline(doc: dict) -> tuple[str | None, str | None]:
     """(deadline ISO date or None, note for the log or None).
 
     The API's comments_close_on, unless it falls before publication, which can't be right: FederalRegister.gov

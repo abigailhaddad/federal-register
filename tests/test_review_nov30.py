@@ -126,7 +126,9 @@ def test_every_topic_pick_prompt_has_the_correction_and_wording_rules(slug):
     assert "before the correction's own publication date" in c["pick_system"]
     why = c["pick_fields"]["why"]
     assert "Country" in why and "Group D:5" in why and "six or fewer countries" in why
-    assert "the AI Diffusion Rule" in why and "Spell out an acronym the first time" in why
+    assert "the AI Diffusion Rule" in why
+    assert "Spell out every acronym the first time it appears, even a well-known one" in why
+    assert "Resource Conservation and Recovery Act (RCRA)" in why and "National Environmental Policy Act (NEPA)" in why
     assert "term the document doesn't use" in why
     assert "Leave out the effective date and the comment deadline" in why   # the lead and line give them
 
@@ -263,3 +265,56 @@ def test_privacy_label_names_the_program():
     assert named.endswith(") Matching Program: TRICARE West payments against the Do Not Pay system")
     assert plain.endswith(") Privacy Act of 1974; Matching Program")
     assert ok == [] and any("Medicare" in x for x in bad)
+
+
+# The API's comments_close_on is shown only when the document's DATES text gives that date as a deadline for comments or
+# responses (2026-24107: applications may be submitted BEGINNING November 30, 2026; the API calls it the comment date).
+def test_opening_date_is_not_a_comment_deadline():
+    d = doc("2026-24107", "Notice", "American SI Exports Program; On-Demand Consortia for Specific Foreign Opportunities",
+            BIS, publication_date="2026-11-27", comments_close_on="2026-11-30",
+            dates="Applications for designation under the On-Demand Consortia pathway may be submitted beginning "
+                  "November 30, 2026. The Department",
+            full_text="SUMMARY: ...\nDATES: Applications for designation under the On-Demand Consortia pathway may "
+                      "be submitted beginning November 30, 2026.\n\nADDRESSES: ...")
+    c, note = facts.comment_deadline(d)
+    assert c is None and "not given as a comment or response deadline" in note
+    assert "comments" not in render.facts_line(d, SENT) and "Comments" not in lead(item(d))
+
+
+@pytest.mark.parametrize("number,api,dates,shown", [
+    # normal deadlines keep working
+    ("2026-23343", "2026-12-17", "DATES: The final rule is effective on February 1, 2027, unless significant adverse "
+     "comments are received. Comments must be submitted electronically using https://www.regulations.gov by 11:59 p.m. "
+     "eastern time on December 17, 2026.", "2026-12-17"),
+    ("2026-23529", "2027-01-19", "DATES: Effective date: This rule is effective November 19, 2026. Comment due date: "
+     "Comments on the revisions and additions in this rule must be received by BIS no later than January 19, 2027.",
+     "2027-01-19"),
+    ("2026-20766", "2026-12-08", "DATES: Anyone with knowledge that any of the dates as published (see SUPPLEMENTARY "
+     "INFORMATION) are incorrect may submit either electronic or written comments and ask for a redetermination by "
+     "December 8, 2026.", "2026-12-08"),
+    # the API's date is another date in the DATES text
+    ("2026-18289", "2026-09-15", "DATES: Comments must be received on or before September 14, 2026. The contractor's "
+     "and subcontractors' access to information collected under the CAA, APPS, AIM will begin on September 15, 2026.",
+     None),
+    ("2026-22533", "2026-12-04", "DATES: Submit nominations on or before December 4, 2026.", None),
+])
+def test_deadline_needs_the_dates_text(number, api, dates, shown):
+    d = doc(number, "Notice", "T", NRC, publication_date="2026-08-14", comments_close_on=api, full_text=dates + "\n\nADDRESSES: x")
+    assert facts.comment_deadline(d)[0] == shown
+
+
+def test_api_dates_line_cut_short_keeps_the_deadline():
+    # without full text, the API's dates line for 2026-23529 stops after the effective date: nothing to rule it out
+    assert facts.comment_deadline(ifr())[0] == "2027-01-19"
+
+
+def test_acronym_in_parentheses_does_not_count_toward_the_length():
+    why = ("Proposes revised National Environmental Policy Act (NEPA) procedures under Directive 023, replacing the 2014 "
+           "procedures and opening public comment on the draft directive for its review.")
+    assert len(why.split()) == 26
+    d = doc("2026-23515", "Notice", "Notice of Revised National Environmental Policy Act Implementing Procedures",
+            [{"name": "Homeland Security Department", "id": 227, "parent_id": None}],
+            full_text=why + " ccc")
+    p = classify.Pick(include=True, topic=classify.TOPICS[0], centrality="main", says_what_it_does=True,
+                      consequence=2, why=why, quote=why[:80].rsplit(" ", 1)[0])
+    assert not any("longer than 25" in x for x in classify.check_pick(p, d))

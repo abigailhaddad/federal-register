@@ -180,6 +180,7 @@ def name_in_source(name: str, source: str) -> bool:
     return name in ABBREV and ABBREV[name] in low
 
 
+ACRONYM_IN_PARENS = re.compile(r"\s*\([A-Z][A-Za-z&]*[A-Z]s?\)")
 CONTENT = re.compile(r"[a-z][a-z-]{3,}")
 
 
@@ -215,7 +216,7 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
     if len(p.quote.split()) > 45:
         problems.append("quote longer than 45 words")
     source += "\n" + "\n".join(corrected_lines(doc))   # a correction's sentence names the program it corrects
-    n = len(p.why.split())
+    n = len(ACRONYM_IN_PARENS.sub("", p.why).split())   # "(NEPA)" after its spelled-out name doesn't count
     if n > 25:
         problems.append(f"sentence longer than 25 words (it has {n}; write 18 or fewer)")
     missing = [n for n in names_in(p.why) if not name_in_source(n, source)]
