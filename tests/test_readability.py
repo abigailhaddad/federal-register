@@ -51,8 +51,66 @@ def test_long_title_cut_at_word_boundary():
     t = ("Review of Submarine Cable Landing License Rules and Procedures To Assess Evolving National Security, "
          "Law Enforcement, Foreign Policy, and Trade Policy Risks")
     lab = facts.label({"title": t})
-    assert len(lab) <= 73 and lab.endswith("…") and t.startswith(lab[:-1])
+    assert len(lab) <= facts.MAX_LABEL and lab.endswith("…") and t.startswith(lab[:-1])
     assert not lab[:-1].endswith((" ", ",", " To", " and"))
+    assert lab == ("Review of Submarine Cable Landing License Rules and Procedures To Assess Evolving National Security, "
+                   "Law Enforcement, Foreign Policy…")
+
+
+# Labels posted cut before their key word (scan of the Nov 16 editions, 2026-11-30): title as shown -> new label.
+POSTED_CUTS = {
+    # fr-nuclear 2026-23629, was "...and Supplement: Use…"
+    "Draft Revisions to Regulatory Issue Summary and Supplement: Use of EPRI/NEI Joint Task Force Report, Guideline on "
+    "Licensing Digital Upgrades: EPRI TR-102348, Revision 1, NEI 01-01: A Revision of EPRI TR-102348":
+        "Draft Revisions to Regulatory Issue Summary and Supplement: Use of EPRI/NEI Joint Task Force Report, Guideline on "
+        "Licensing Digital Upgrades…",
+    # fr-permitting 2026-23368, was "Notice of Intent To Prepare an Environmental Impact Statement…" (no project)
+    "Notice of Intent To Prepare an Environmental Impact Statement for the Proposed Western Gateway Pipeline Project in "
+    "Cochise, Graham, Maricopa, and Pinal Counties in Arizona; Chaves, Curry, Doña Ana, Eddy, Grant, Hidalgo, Luna, "
+    "Otero, and Roosevelt Counties in New Mexico; and Hutchinson, Carson, Potter, Oldham, Deaf Smith, Parmer, Hudspeth, "
+    "and El Paso Counties in Texas":
+        "Notice of Intent To Prepare an Environmental Impact Statement for the Proposed Western Gateway Pipeline Project…",
+    # fr-pra 2026-23238 (fr_pra.link_title), was "...from Motor Vehicle Safety…"
+    "49 CFR part 555, Temporary Exemption from Motor Vehicle Safety and Bumper Standards":
+        "49 CFR part 555, Temporary Exemption from Motor Vehicle Safety and Bumper Standards",
+    # fr-pra 2026-23613 (fr_pra.link_title), was "...Grant Program, also known as…"
+    "Stopping Threats on Pedestrians (STOP) Grant Program, also known as the Bollards Competitive Grant Program":
+        "Stopping Threats on Pedestrians (STOP) Grant Program, also known as the Bollards Competitive Grant Program",
+    # fr-pra 2026-23301 (fr_pra.link_title), was "...for aUtistic Teens…"
+    "Survey to Promote Resources and Opportunities for aUtistic Teens and Young Adults (SPROUT)":
+        "Survey to Promote Resources and Opportunities for aUtistic Teens and Young Adults (SPROUT)",
+    # fr-transparency 2026-23512, was "...Documentation-Notice…"
+    "Advisory Committee on Historical Diplomatic Documentation-Notice of Closed and Open Meeting in December 2026":
+        "Advisory Committee on Historical Diplomatic Documentation-Notice of Closed and Open Meeting in December 2026",
+}
+
+
+def test_posted_cuts_keep_their_key_words():
+    for title, want in POSTED_CUTS.items():
+        assert facts.label({"title": title}) == want
+
+
+def test_cut_prefers_breaks_and_never_ends_on_a_function_word():
+    aka = ("Stopping Threats on Pedestrians (STOP) Grant Program for State, Local and Tribal Transit Agencies and Their "
+           "Contractors, also known as the Transit Worker and Pedestrian Safety Grant Program of Fiscal Year 2026")
+    assert facts.cut(aka) == ("Stopping Threats on Pedestrians (STOP) Grant Program for State, Local and Tribal Transit "
+                              "Agencies and Their Contractors…")
+    meeting = ("Advisory Committee on Historical Diplomatic Documentation and Records of the Foreign Relations of the "
+               "United States Series-Notice of Closed and Open Meeting in December 2026 at the Department of State")
+    assert facts.cut(meeting) == ("Advisory Committee on Historical Diplomatic Documentation and Records of the Foreign "
+                                  "Relations of the United States Series…")
+    for w in sorted(facts.FUNCTION_WORDS):
+        t = "Implementation " * 9 + "Review " + w + " the Remaining Programs " + "Zzz " * 30
+        c = facts.cut(t, 120)
+        assert len(c) <= 120 and c.endswith("…") and c[:-1].split()[-1].lower() not in facts.FUNCTION_WORDS
+    paren = ("Survey to Promote Resources and Opportunities for Autistic Teens and Young Adults in Rural Communities "
+             "(SPROUT Rural Pilot, Phase Two)")
+    assert facts.cut(paren, 110) == ("Survey to Promote Resources and Opportunities for Autistic Teens and Young Adults "
+                                     "in Rural Communities…")
+    eis = ("Notice of Intent To Prepare an Environmental Impact Statement for the Sample Creek Transmission Line in "
+           "Adams, Brown, Clark, Dodge, Elk, Ford, Grant, Hale, Irwin, Jones, and Knox Counties, Kansas")
+    assert facts.cut(eis) == ("Notice of Intent To Prepare an Environmental Impact Statement for the Sample Creek "
+                              "Transmission Line…")
 
 
 # 2. agency names

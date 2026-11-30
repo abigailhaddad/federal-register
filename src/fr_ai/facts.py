@@ -132,35 +132,82 @@ BOILERPLATE = [
     r"Notice of (?:Public )?Meeting[;:,]?\s*",
 ]
 BOILER_RX = re.compile(r"^(?:" + "|".join(BOILERPLATE) + r")+", re.I)
-MAX_LABEL = 72
+# A title is shown whole up to this many characters. It was 72 until 2026-11-30, which cut "Notice of Intent To Prepare
+# an Environmental Impact Statement…" before the project and "...for aUtistic Teens…" before "and Young Adults".
+MAX_LABEL = 150
 GENERIC_PART = re.compile(r"^(?:Request for (?:Comments?|Information|Public Comment)|Correction|Corrections?|"
                           r"Extension of (?:the )?Comment Period|Reopening of (?:the )?Comment Period|"
                           r"Notice of (?:Public )?Meetings?|Public Meetings?|Withdrawal|Final Rule|Interim Final Rule|"
                           r"Proposed Rule|Technical Amendments?|Correcting Amendments?|Delay of Effective Date)$", re.I)
 
 
+# Where a title too long to show whole is cut, in order of preference (the part before reads as a whole title)
+STRONG_BREAKS = ("; ", ": ", " — ", " – ", " - ", ", also known as ", "-Notice ")
+WEAK_BREAKS = (" (", ", ")
+MIN_KEPT = 0.5          # a break is used only when what precedes it is at least half the limit
+# A cut never ends on one of these: "...Infrastructure for…" promises a word the reader never gets.
+FUNCTION_WORDS = frozenset("a an and as at by during for from in into of on or over the to under via with also "
+                           "including between among against about".split())
+OPENERS = {"(": ")", "“": "”", "[": "]"}
+# "Notice of Intent To Prepare an Environmental Impact Statement for the Proposed Western Gateway Pipeline Project in
+# Cochise, Graham, ... Counties in Texas": the project is named after "for"; the places it runs through come after " in "
+EIS_FOR = re.compile(r"Environmental (?:Impact Statements?|Assessments?)\b.*?\bfor\b", re.I)
+
+
+def _clean_end(head: str) -> str:
+    """head with no unclosed parenthesis or quote, no trailing punctuation and no trailing function word."""
+    while True:
+        before = head
+        for o, c in OPENERS.items():
+            if head.count(o) > head.count(c):
+                head = head[:head.rfind(o)]
+        if head.count('"') % 2:
+            head = head[:head.rfind('"')]
+        head = head.rstrip(" ,;:—–-")
+        words = head.split(" ")
+        if len(words) > 1 and words[-1].lower().strip(",;:.") in FUNCTION_WORDS:
+            head = " ".join(words[:-1])
+        if head == before:
+            return head
+
+
+def cut(s: str, n: int = MAX_LABEL) -> str:
+    """s whole when it is at most n characters; else at most n characters ending in "…": for an environmental review,
+    the title up to the places after the project's name; else at a natural break ("; ", ": ", ", also known as",
+    "-Notice", then ", " or " (") that keeps at least half the limit; else before the last function word that keeps
+    half; else at a word. Never ending on a function word, an unclosed parenthesis or quote, or punctuation."""
+    s = " ".join(str(s or "").split())
+    if len(s) <= n:
+        return s
+    room = n - 1                                     # the "…"
+    m = EIS_FOR.search(s)
+    if m:
+        p = s.find(" in ", m.end())
+        if n * MIN_KEPT <= p <= room:
+            return _clean_end(s[:p]) + "…"
+    for breaks in (STRONG_BREAKS, WEAK_BREAKS):
+        at = [x.start() for b in breaks for x in re.finditer(re.escape(b), s) if n * MIN_KEPT <= x.start() <= room]
+        if at:
+            head = _clean_end(s[:max(at)])
+            if len(head) >= n * MIN_KEPT:
+                return head + "…"
+    head = s[:room] if s[room] == " " or " " not in s[:room] else s[:room + 1].rsplit(" ", 1)[0]
+    words = head.split(" ")
+    last = max((i for i, w in enumerate(words) if i and w.lower().strip(",;:.") in FUNCTION_WORDS), default=0)
+    if last and len(" ".join(words[:last])) >= n * MIN_KEPT:
+        head = " ".join(words[:last])
+    head = _clean_end(head)
+    return (head or s[:room]) + "…"
+
+
 def label(doc: dict) -> str:
-    """A short link label: the title without boilerplate prefixes and generic parts ("; Request for Comments"),
-    cut to about 70 characters at a word boundary. A long title made of parts ("A; B") is cut inside its first
-    real part, which names the subject."""
+    """The title as shown: without boilerplate prefixes and generic parts ("; Request for Comments"), whole up to
+    MAX_LABEL characters, else cut (cut())."""
     t = " ".join((doc.get("title") or "").split())
     t2 = BOILER_RX.sub("", t).strip(" ;:,") or t
     parts = [p.strip() for p in re.split(r";\s+", t2) if p.strip()]
     real = [p for p in parts if not GENERIC_PART.match(p.strip(" .,:"))] or parts
-    t2 = "; ".join(real)
-    if len(t2) <= MAX_LABEL:
-        return t2
-    if len(real[0]) <= MAX_LABEL + 8:   # a whole subject a few characters over beats a cut one
-        return real[0]
-    t2 = real[0]
-    cut = t2[:MAX_LABEL + 1]
-    cut = cut[: cut.rfind(" ")] if " " in cut else cut[:MAX_LABEL]
-    stop = {"and", "or", "of", "the", "to", "for", "in", "on", "a", "an", "by", "with", "under", "from", "at"}
-    words = cut.rstrip(" ,;:(").split()
-    while len(words) > 1 and (words[-1].lower().strip(",;:") in stop):
-        words.pop()
-    cut = " ".join(words).rstrip(" ,;:(")
-    return cut + "…"
+    return cut("; ".join(real))
 
 
 # ---------- comment deadlines ----------
