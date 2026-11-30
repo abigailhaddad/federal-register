@@ -51,6 +51,37 @@ def day(s: str | None, year: bool = False) -> str:
     return f"{d:%b} {d.day}" + (f", {d.year}" if year else "")
 
 
+def when(s: str | None, doc: dict) -> str:
+    """A date next to its document's publication: "Dec 17", with the year when it is in another year or before
+    publication ("Aug 24" for a date before publication read as next year). The lead and the facts line both use it."""
+    pub = doc.get("publication_date") or ""
+    return day(s, bool(s) and (s[:4] != pub[:4] or s < pub))
+
+
+COMMENT_REQUEST_RX = re.compile(r"\s*(?:[;,]\s*|\bwith\s+)(?:an?\s+)?(?:opportunity\s+for\s+(?:public\s+)?comments?|"
+                                r"requests?\s+for\s+(?:public\s+)?comments?)\b", re.I)
+
+
+def action_kind(doc: dict) -> dict | None:
+    """The yaml's text.action_kinds entry equal to the API's action line once "request for comments" is taken off
+    (lower case, no closing full stop): the type word on the facts line and the verb of the lead. An action line
+    with more in it (a withdrawal, a correction, a delayed effective date) matches no kind, so a notice withdrawing
+    one isn't called one. None then; the document type's words are used."""
+    a = COMMENT_REQUEST_RX.sub("", " ".join((doc.get("action") or "").split())).strip(" .;,").lower()
+    return (TEXT.get("action_kinds") or {}).get(a) if a else None
+
+
+ADVERSE_RX = re.compile(r"\badverse\b", re.I)
+EXCEPT_RX = re.compile(r"\beffective\b[^.]*?\bexcept\b", re.I)
+INDEFINITE_RX = re.compile(r"\bdelayed\s+indefinitely\b", re.I)
+
+
+def effective_in_part(doc: dict) -> bool:
+    """The API's dates line gives the effective date with exceptions ("These rules are effective December 17, 2026,
+    except for instruction 2 ..."): only part of the rule takes effect then (2026-23385)."""
+    return bool(EXCEPT_RX.search(doc.get("dates") or ""))
+
+
 def week_label(start: dt.date) -> str:
     return f"{start:%b} {start.day}"
 
@@ -92,24 +123,38 @@ def lead_key(item: dict, sent: dt.date):
             not open_comments(d, sent), d.get("publication_date") or "", d["document_number"])
 
 
-def facts_line(doc: dict, sent: dt.date) -> str:
-    bits = [facts.agency_short(doc), TYPE_WORD.get(doc.get("type"), (doc.get("type") or TEXT["type_word_default"]).lower()),
-            TEXT["published"].format(date=day(doc.get("publication_date")))]
-    if doc.get("type") == "Rule" and doc.get("effective_on"):
-        bits.append(TEXT["effective"].format(date=day(doc["effective_on"])))
+def type_word(doc: dict) -> str:
+    k = action_kind(doc)
+    return k["word"] if k else TYPE_WORD.get(doc.get("type"), (doc.get("type") or TEXT["type_word_default"]).lower())
+
+
+def facts_line(doc: dict, sent: dt.date, companion: dict | None = None) -> str:
+    bits = [facts.agency_short(doc), type_word(doc), TEXT["published"].format(date=day(doc.get("publication_date")))]
+    e = doc.get("effective_on")
+    if doc.get("type") == "Rule" and e:
+        key = "took_effect" if e < (doc.get("publication_date") or "") else \
+            "effective_part" if effective_in_part(doc) else "effective"
+        bits.append(TEXT[key].format(date=when(e, doc)))
     c = deadline(doc)
     if c:
-        later_year = c[:4] != (doc.get("publication_date") or "")[:4]
-        bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=day(c, later_year)))
+        bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=when(c, doc)))
     st = STAGE(doc) if STAGE else None
     if st:
         bits.append(TEXT["stage"][st])
+    if companion:
+        bits.append(TEXT["companion_line"].format(link=link(companion)))
     return " · ".join(bits)
 
 
-def label(doc: dict) -> str:
-    """The short title shown as plain text (facts.label), from the topic's link_title() when it has a better one."""
+def label(doc: dict, pick: dict | None = None) -> str:
+    """The short title shown as plain text (facts.label), from the topic's link_title() when it has a better one,
+    else, in a topic whose yaml has text.named_label (fr-privacy), from the name Claude gave the program or system
+    when the title doesn't name it ("Privacy Act of 1974; Matching Program" -> "Matching Program: ...")."""
     own = LINK_TITLE(doc) if LINK_TITLE else None
+    name = " ".join(((pick or {}).get("name") or "").split()).strip(" .;")
+    if not own and name and TEXT.get("named_label"):
+        kind = [x.strip() for x in (doc.get("title") or "").split(";") if x.strip()][-1:] or [""]
+        own = TEXT["named_label"].format(kind=kind[0], name=name)
     return facts.label({"title": own} if own else doc)
 
 
@@ -118,9 +163,9 @@ def link(doc: dict) -> str:
     return f"[{doc['document_number']}]({doc.get('html_url')})"
 
 
-def head(doc: dict) -> str:
+def head(doc: dict, pick: dict | None = None) -> str:
     """'[2026-23529](link) Addressing Remote Access to Advanced Semiconductors'."""
-    return f"{link(doc)} {esc(label(doc))}"
+    return f"{link(doc)} {esc(label(doc, pick))}"
 
 
 def quote_md(p: dict) -> str:
@@ -137,17 +182,37 @@ def item_md(item: dict, sent: dt.date) -> str:
     """Link, facts, what the document does. The supporting quote is checked but shown only in the full list
     (Abigail, 2026-11-28: the quotes felt redundant next to the sentence)."""
     d, p = item["doc"], item["pick"]
-    return "  \n".join([head(d), facts_line(d, sent), sentence(p["why"])])
+    return "  \n".join([head(d, p), facts_line(d, sent, item.get("companion")), sentence(p["why"])])
+
+
+def lead_dates(d: dict, sent: dt.date) -> str:
+    """When a rule takes (or took) effect and when comments are due, as the lead says them. A kind with its own
+    wording (text.action_kinds.<kind>.lead_dates) says both at once."""
+    e = d.get("effective_on") if d.get("type") == "Rule" else None
+    c = deadline(d) if open_comments(d, sent) else None
+    k = action_kind(d) or {}
+    if e and c and k.get("lead_dates") and e >= sent.isoformat() and ADVERSE_RX.search(d.get("dates") or ""):
+        return k["lead_dates"].format(effective=when(e, d), comments=when(c, d))
+    s = ""
+    if e:
+        if e < sent.isoformat():
+            s += TEXT["lead_took_effect"].format(date=when(e, d))
+        elif effective_in_part(d):
+            s += TEXT["lead_part_delayed" if INDEFINITE_RX.search(d.get("dates") or "") else "lead_takes_effect_part"].format(date=when(e, d))
+        else:
+            s += TEXT["lead_takes_effect"].format(date=when(e, d))
+    if c:
+        s += TEXT["lead_comments_due"].format(date=when(c, d))
+    return s
 
 
 def lead_md(item: dict, sent: dt.date) -> str:
-    d, p = item["doc"], item["pick"]
-    s = lead_plain(item)
-    if open_comments(d, sent):
-        c = deadline(d)
-        s += TEXT["lead_comments_due"].format(date=day(c, c[:4] != (d.get("publication_date") or "")[:4]))
-    elif d.get("type") == "Rule" and d.get("effective_on") and d["effective_on"] >= (d.get("publication_date") or ""):
-        s += TEXT["lead_takes_effect"].format(date=day(d["effective_on"]))
+    """The lead: who did what, Claude's sentence, then the effective date and comment deadline when there are, then
+    the companion folded into it (run.mark_companions). Every date is shown (until 2026-11-30 a lead with more than one
+    number dropped its dates, so the fr-nuclear and fr-ai leads of Nov 16 lost theirs)."""
+    s = lead_plain(item) + lead_dates(item["doc"], sent)
+    if item.get("companion"):
+        s += TEXT["lead_companion"].format(link=link(item["companion"]))
     return s
 
 
@@ -155,13 +220,10 @@ def lead_plain(item: dict) -> str:
     """The lead without the comment deadline or effective date."""
     d = item["doc"]
     who = facts.agency_long(d)
-    return TEXT["lead"].format(agency=f"{who[0].upper()}{who[1:]}", verb=LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"]),
-                               title=esc(label(d)), link=link(d), why=sentence(item["pick"]["why"]))
-
-
-def numbers_outside_links(s: str) -> int:
-    no_links = re.sub(r"\[[^\]]*\]\([^)]*\)", "", s)
-    return len(re.findall(r"\d[\d,]*(?:\.\d+)?", no_links))
+    k = action_kind(d)
+    verb = k["verb"] if k else LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"])
+    return TEXT["lead"].format(agency=f"{who[0].upper()}{who[1:]}", verb=verb,
+                               title=esc(label(d, item["pick"])), link=link(d), why=sentence(item["pick"]["why"]))
 
 
 def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str,
@@ -176,12 +238,8 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
     if full or extra:
         lead, rest = (full[0], full[1:] + extra) if full else (None, extra)
         if lead:
-            lead_text = lead_md(lead, sent)
-            # house style: at most one number in the lead, not counting the title's own ("FMVSS No. 108")
-            if numbers_outside_links(lead_text.replace(esc(label(lead["doc"])), "", 1)) > 1:
-                lead_text = lead_plain(lead)
             out.append(f"**{TEXT['top_section']}**")
-            out.append(lead_text)
+            out.append(lead_md(lead, sent))
         for typ, heading in SECTIONS + [(None, TEXT["other_section"])]:
             sec = [i for i in rest if (i["doc"].get("type") == typ if typ else i["doc"].get("type") not in dict(SECTIONS))]
             if not sec:

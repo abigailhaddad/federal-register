@@ -1,4 +1,4 @@
-Federal Register documents from the week in the subject about civilian nuclear energy: reactor licensing, Nuclear Regulatory Commission rules and guidance, the fuel cycle, spent fuel and waste, fusion energy, and the Energy Department's nuclear programs.
+Federal Register documents published in the week named in the subject line about civilian nuclear energy: reactor licensing, Nuclear Regulatory Commission rules and guidance, the fuel cycle, spent fuel and waste, fusion energy, and the Energy Department's nuclear programs.
 
 - Data: [every Federal Register document, with full text](https://huggingface.co/datasets/abigailhaddad/federal-register)
 - Keyword screen: [topic patterns](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/topics/fr_nuclear.py) on each document's agency, title, abstract and action line; routine notices, meeting notices, documents about nuclear weapons and notices published again go to the full list only

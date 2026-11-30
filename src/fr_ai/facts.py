@@ -69,23 +69,48 @@ def parent_word(name: str) -> str:
     return name[: -len(" Department")] if name.endswith(" Department") else readable(name)
 
 
+def possessive(name: str) -> str:
+    """The parent department as it reads before "'s": its acronym when it has one ("HHS's", "DHS's"), else its name
+    without "Department" ("Commerce's")."""
+    s = short(name)
+    return s if s.isupper() else parent_word(name)
+
+
+def _components(ags: list[dict]) -> list[dict]:
+    """The API's agency list with each raw-name-only entry (no id: FederalRegister.gov doesn't know it as an agency)
+    that follows a department given the department as its parent. HHS + "Centers for Medicare & Medicaid
+    Services." is HHS's component, not a second agency (2026-23237)."""
+    out, dept = [], None
+    for a in ags:
+        n = a.get("name") or a.get("raw_name")
+        if a.get("id") is not None:
+            if not a.get("parent_id") and n.endswith(" Department"):
+                dept = a.get("id")
+            out.append(a)
+        elif dept is not None and _no_stop(n) not in GENERIC:
+            out.append({**a, "id": f"raw:{n}", "parent_id": dept})
+        else:
+            out.append(a)
+    return out
+
+
 def agencies(doc: dict) -> tuple[list[str], str | None]:
     """(issuing agencies as the API names them, their parent department or None). Drops a department when one of
-    its components is listed, and drops "Office of the Secretary" when anything else is listed."""
-    ags = [a for a in (doc.get("agencies") or []) if isinstance(a, dict) and (a.get("name") or a.get("raw_name"))]
-    names = [a.get("name") or a.get("raw_name") for a in ags]
+    its components is listed (a raw-name-only entry after a department counts as its component), and drops "Office of
+    the Secretary" when anything else is listed."""
+    ags = _components([a for a in (doc.get("agencies") or []) if isinstance(a, dict) and (a.get("name") or a.get("raw_name"))])
     ids = {a.get("id"): a.get("name") or a.get("raw_name") for a in ags}
     parents = {a.get("parent_id") for a in ags if a.get("parent_id")}
     keep = [a.get("name") or a.get("raw_name") for a in ags if a.get("id") not in parents]
     if len(keep) > 1:
-        keep = [n for n in keep if n not in GENERIC] or keep
+        keep = [n for n in keep if _no_stop(n) not in GENERIC] or keep
     if not keep:
         keep = [n for n in (doc.get("agency_names") or []) if n not in GENERIC] or (doc.get("agency_names") or ["(no agency listed)"])
     keep = list(dict.fromkeys(_no_stop(n) for n in keep))
     parent = None
     if len(keep) == 1:
         child = next((a for a in ags if _no_stop(a.get("name") or a.get("raw_name")) == keep[0]), None)
-        if child and child.get("parent_id") in ids:
+        if child and child.get("parent_id") is not None and child["parent_id"] in ids:
             parent = _no_stop(ids[child["parent_id"]])
     return keep, parent
 
@@ -100,18 +125,40 @@ def agency_short(doc: dict) -> str:
     return " and ".join(short(n) for n in agencies(doc)[0])
 
 
+# An agency name takes "the" when it starts or ends with one of these words ("the Bureau of ...", "the Social
+# Security Administration", "the Health and Human Services Department", "the Executive Office of the President").
+INSTITUTION = frozenset("Bureau Office Department Administration Agency Commission Service Services Board Council "
+                        "Institute Institutes Foundation Corporation Authority Committee Conference Center Centers "
+                        "Survey Corps Guard Network Directorate Command Library Archives Endowment Trust Fund Executive "
+                        "Federal National Securities Environmental Nuclear General Cybersecurity Animal Food "
+                        "Transportation Defense Homeland Energy Commerce Administrative".split())
+
+
+def article(name: str) -> str:
+    words = name.split()
+    return "the " if words and (words[0] in INSTITUTION or words[-1] in INSTITUTION) else ""
+
+
 def agency_long(doc: dict) -> str:
-    """For a sentence: "Commerce's Bureau of Industry and Security", "the Federal Communications Commission"."""
+    """For a sentence: "Commerce's Bureau of Industry and Security", "HHS's Centers for Medicare & Medicaid
+    Services", "the Federal Communications Commission", "the Health and Human Services Department"."""
     keep, parent = agencies(doc)
     names = [readable(n) for n in keep]
-    s = " and ".join(names)
     if parent and parent not in GENERIC:
-        return f"{parent_word(parent)}'s {s}"
-    the = "the " if names and names[0].split()[0] in ("Bureau", "Office", "Federal", "National", "Administrative",
-                                                      "Securities", "Environmental", "Nuclear", "Centers", "General",
-                                                      "Cybersecurity", "Animal", "Food", "Transportation",
-                                                      "Defense", "Homeland", "Energy", "Commerce") else ""
-    return the + s
+        return f"{possessive(parent)}'s {' and '.join(names)}"
+    return " and ".join(article(n) + n for n in names)
+
+
+# The Federal Register's agency list still names the Defense Department (agency 103, "DEPARTMENT OF DEFENSE"), while
+# recent documents call it the Department of War. Claude's sentences use the agency list's name, as the
+# facts line does.
+API_NAMES = {"Department of War": "Department of Defense", "War Department": "Defense Department",
+             "DoW": "DoD"}
+API_NAMES_RX = re.compile(r"\b(" + "|".join(map(re.escape, API_NAMES)) + r")\b")
+
+
+def api_names(s: str) -> str:
+    return API_NAMES_RX.sub(lambda m: API_NAMES[m.group(1)], s or "")
 
 
 # ---------- short link labels ----------

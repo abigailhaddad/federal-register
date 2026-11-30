@@ -14,6 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 SLUG = os.environ.get("FR_TOPIC") or "fr-ai"
 PATH = ROOT / "config" / f"{SLUG}.yaml"
+SHARED = ROOT / "config" / "common" / "pick_rules.yaml"   # pick rules every topic gets
 
 
 def slugs() -> list[str]:
@@ -25,6 +26,9 @@ def slugs() -> list[str]:
 def load(slug: str | None = None) -> dict:
     path = PATH if slug is None else ROOT / "config" / f"{slug}.yaml"
     c = yaml.safe_load(path.read_text(encoding="utf-8"))
+    shared = yaml.safe_load(SHARED.read_text(encoding="utf-8"))
+    c["pick_system"] = c["pick_system"].removesuffix("\n") + "\n\n" + shared["pick_system"]
+    c["pick_fields"]["why"] = c["pick_fields"]["why"].rstrip() + " " + shared["why"].strip()
     for k in ("scope", "negatives", "screen_system", "pick_system"):
         c[k] = c[k].removesuffix("\n")
     c["screen_system"] = c["screen_system"].replace("{scope}", c["scope"])

@@ -11,7 +11,7 @@ import re
 import sys
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, create_model
 
 from . import llm
 
@@ -41,6 +41,14 @@ class Pick(BaseModel):
     consequence: int = Field(ge=1, le=3, description=_F["consequence"])
 
 
+# A topic whose yaml describes pick_fields.name (fr-privacy) also asks for the name of the program or system, shown as
+# the entry's title when the document's title doesn't give it (render.label).
+NAMED = "name" in _F
+if NAMED:
+    Pick = create_model("Pick", __base__=Pick, name=(str, Field(default="", description=_F["name"])))  # type: ignore[misc]
+MAX_NAME_WORDS = 12
+
+
 # Optional in a topic's patterns module (fr-transparency uses both):
 # EXCERPT_ALWAYS: regexes for sections the pick model always sees, wherever they fall in the document (NARA's list of
 # records schedules sits past the excerpt's opening 6,000 characters).
@@ -55,14 +63,28 @@ PICK_SYSTEM = _C["pick_system"]
 
 
 def header(doc: dict) -> str:
-    return "\n".join([
+    lines = [
         f"Document number: {doc['document_number']}",
         f"Type: {doc.get('type')}",
         f"Agency: {'; '.join(doc.get('agency_names') or [])}",
+        f"Published: {doc.get('publication_date') or ''}",
         f"Title: {doc.get('title') or ''}",
         f"Action: {doc.get('action') or ''}",
         f"Abstract: {doc.get('abstract') or '(none)'}",
-    ])
+    ]
+    return "\n".join(lines + corrected_lines(doc))
+
+
+def corrected_lines(doc: dict) -> list[str]:
+    """For a correction, the document it corrects (data.corrected(): fetched from the API), so the model can say which
+    field changes in which program. A correction's own text names neither: C1-2026-20951 says only that "December 14,
+    2026" in the DATES section of 2026-20951 should read "November 13, 2026"."""
+    c = doc.get("corrects")
+    if not c:
+        return []
+    return ["", f"This document corrects document {c.get('document_number')}, published {c.get('publication_date')}:",
+            f"  Title: {c.get('title') or ''}", f"  Action: {c.get('action') or ''}",
+            f"  Abstract: {c.get('abstract') or '(none)'}", f"  Dates: {c.get('dates') or '(none)'}"]
 
 
 def hits_text(hits: list[dict]) -> str:
@@ -188,10 +210,11 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
     if named:
         problems.append(f"names the issuing agency ({named[0]}) at the start; start with a verb instead")
     source = "\n".join([doc.get("full_text") or "", doc.get("title") or "", doc.get("abstract") or ""])
-    if not llm.quote_in(p.quote, source):
+    if not llm.quote_in(p.quote, source):   # the quote: from the document itself, never the one it corrects
         problems.append("quote not found word for word in the document")
     if len(p.quote.split()) > 45:
         problems.append("quote longer than 45 words")
+    source += "\n" + "\n".join(corrected_lines(doc))   # a correction's sentence names the program it corrects
     n = len(p.why.split())
     if n > 25:
         problems.append(f"sentence longer than 25 words (it has {n}; write 18 or fewer)")
@@ -206,6 +229,16 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
     b = llm.BANNED.search(p.why)
     if b:
         problems.append(f"banned phrasing: '{b.group(0)}'")
+    name = getattr(p, "name", "") or ""
+    if name.strip():
+        if len(name.split()) > MAX_NAME_WORDS:
+            problems.append(f"name longer than {MAX_NAME_WORDS} words")
+        missing = [n for n in names_in("X " + name) if not name_in_source(n, source)]
+        if missing:
+            problems.append(f"name has names not in the document: {missing}")
+        extra = llm.numbers(name) - llm.numbers(source)
+        if extra:
+            problems.append(f"name has numbers not in the document: {sorted(extra)}")
     return problems
 
 
@@ -238,6 +271,7 @@ def _pick(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
     base = header(doc) + "\n\nWhy the code screen passed it:\n" + hits_text(hits) + \
         "\n\nDocument text (summary and passages around the matches):\n" + excerpt(doc, hits)
     user, problems = base, []
+    from . import facts
     for attempt in range(3):
         try:
             p = llm.parse(llm.PICK_MODEL, Pick, PICK_SYSTEM, user, ledger, f"pick {doc['document_number']}",
@@ -253,9 +287,12 @@ def _pick(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
         if not problems:
             central = p.centrality if p.says_what_it_does else "passing"   # too thin for a full entry
             quote = p.quote.strip()   # kept for the full list; the email shows only the sentence
-            return {"status": "ok", "include": True, "topic": p.topic, "why": p.why.strip(), "quote": quote,
-                    "consequence": p.consequence, "centrality": central, "problems": [], "source": "claude",
-                    "says_what_it_does": p.says_what_it_does}
+            out = {"status": "ok", "include": True, "topic": p.topic, "why": facts.api_names(p.why.strip()),
+                   "quote": quote, "consequence": p.consequence, "centrality": central, "problems": [],
+                   "source": "claude", "says_what_it_does": p.says_what_it_does}
+            if NAMED:
+                out["name"] = facts.api_names(" ".join((p.name or "").split()))
+            return out
         print(f"{doc['document_number']}: attempt {attempt + 1} failed checks: {'; '.join(problems)}", file=sys.stderr)
         user = base + "\n\nYour previous answer failed these checks: " + "; ".join(problems) + \
             ". Answer again; copy the quote exactly from the document text, and start the sentence with a verb."

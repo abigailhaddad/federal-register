@@ -1,4 +1,4 @@
-Federal Register documents from the week in the subject that change or carry out the rules for the federal civilian workforce: hiring, pay, benefits, removals and layoffs, the civil service rules, the Senior Executive Service and federal labor relations.
+Federal Register documents published in the week named in the subject line that change or carry out the rules for the federal civilian workforce: hiring, pay, benefits, removals and layoffs, the civil service rules, the Senior Executive Service and federal labor relations.
 
 - Data: [every Federal Register document, with full text](https://huggingface.co/datasets/abigailhaddad/federal-register)
 - Keyword screen: [topic patterns](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/topics/fr_workforce.py) on each document's agency, title, abstract and action line; information collections, Privacy Act notices and performance review board lists go to the full list only

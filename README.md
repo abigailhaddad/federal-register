@@ -14,6 +14,7 @@ A daily mirror of the whole Federal Register on Hugging Face, and the weekly ema
 - Email: [`src/fr_ai/`](src/fr_ai/), run by [`fr-ai-weekly.yml`](.github/workflows/fr-ai-weekly.yml)
 - Keyword screen: [`src/fr_ai/patterns.py`](src/fr_ai/patterns.py)
 - Prompts and settings: [`config/fr-ai.yaml`](config/fr-ai.yaml); the email goes to the Buttondown tag `AI news`
+- Pick rules every topic shares (corrections, codes and acronyms): [`config/common/pick_rules.yaml`](config/common/pick_rules.yaml)
 - Model check against known positives and negatives: [`src/fr_ai/evaluate.py`](src/fr_ai/evaluate.py), run by [`fr-ai-eval.yml`](.github/workflows/fr-ai-eval.yml)
 - Outputs kept in the repo: [`posts/`](posts/) (editions for the site), [`lists/`](lists/) (each edition's full list), [`exploration/`](exploration/) (sampling log)
 

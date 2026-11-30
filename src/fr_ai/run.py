@@ -19,6 +19,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -93,6 +94,34 @@ def mark_same_week(cands: list[dict], key=None) -> None:
             seen[k] = {"document_number": c["doc"]["document_number"], "publication_date": c["doc"].get("publication_date")}
 
 
+# The API's action line of a rule that takes effect unless it draws adverse comments; the agency publishes the same
+# change as a Proposed Rule the same day, to fall back on.
+DIRECT_FINAL_RX = re.compile(r"^\s*direct\s+final\s+rule\b", re.I)
+
+
+def mark_companions(cands: list[dict]) -> None:
+    """Fold a Proposed Rule into the rule of the same week it is the companion of: same agencies and a shared docket
+    or RIN, the rule's action line naming the procedure. The Proposed Rule gets c['companion_of'] (full list only,
+    no model call); the rule gets c['companion'], shown with it (2026-23343 and 2026-23342, NRC, Nov 17: two entries
+    with near-identical sentences)."""
+    def keys(d):
+        return set(d.get("docket_ids") or []) | set(d.get("regulation_id_numbers") or [])
+
+    def who(d):
+        return tuple(sorted(d.get("agency_names") or []))
+    rules = [c for c in cands if c["doc"].get("type") == "Rule" and DIRECT_FINAL_RX.search(c["doc"].get("action") or "")
+             and not c.get("routine") and not c.get("repeat_of")]
+    for c in cands:
+        d = c["doc"]
+        if d.get("type") != "Proposed Rule" or c.get("routine") or c.get("repeat_of"):
+            continue
+        r = next((r for r in rules if not r.get("companion") and who(r["doc"]) == who(d) and keys(r["doc"]) & keys(d)), None)
+        if r:
+            r["companion"] = d
+            c["companion_of"] = {"document_number": r["doc"]["document_number"],
+                                 "publication_date": r["doc"].get("publication_date")}
+
+
 def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
     """Same classification for every tier: Haiku screen, then Sonnet pick (or the code fallback without the model).
     Routine documents and repeats (topics that define them) go to the full list without a model call."""
@@ -105,6 +134,8 @@ def classify_one(c: dict, use_llm: bool, ledger: llm.Ledger) -> dict:
         return rec | {"routine": c["routine"]}
     if c.get("repeat_of"):
         return rec | {"repeat_of": c["repeat_of"]}
+    if c.get("companion_of"):
+        return rec | {"companion_of": c["companion_of"]}
     hits = c.get("hits") or [{"group": "explore", "field": "title", "match": t, "context": ""} for t in c.get("broad_terms", [])]
     if c["tier"] != "main" and not use_llm:
         return rec   # exploration is only worth logging when Claude judged it
@@ -134,6 +165,8 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
         elif r.get("repeat_of"):
             status = T["full_repeat"].format(date=render.day(r["repeat_of"]["publication_date"]),
                                              number=r["repeat_of"]["document_number"])
+        elif r.get("companion_of"):
+            status = T["full_companion"].format(number=r["companion_of"]["document_number"])
         elif r.get("full_list_only"):
             status = T["full_failed"].format(problems="; ".join(p.get("problems") or []))
         elif p.get("include") and p.get("centrality") == "passing":
@@ -169,6 +202,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         mark_repeats(cands)
     if SAME_KEY:
         mark_same_week(cands)
+    mark_companions(cands)
     in_main = {c["doc"]["document_number"] for c in cands}
     sampled = explore.sample([d for d in docs if d["document_number"] not in in_main], start.isoformat())
     ledger = llm.Ledger(cap)
@@ -185,7 +219,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             rec["full_list_only"] = True   # Claude's answer failed the checks (or no answer): not in the email
             continue
         if p and p["include"]:
-            (items if c["tier"] == "main" else explored).append({"doc": c["doc"], "pick": p, "tier": c["tier"]})
+            (items if c["tier"] == "main" else explored).append({"doc": c["doc"], "pick": p, "tier": c["tier"],
+                                                                 "companion": c.get("companion")})
     explored.sort(key=lambda i: (-i["pick"]["consequence"], i["doc"]["document_number"]))
     shown_explored = [i for i in explored if i["pick"].get("centrality") != "passing"][:patterns.EMAIL_MAX_EXPLORED]
     emailable = [i for i in items if i["pick"].get("centrality") != "passing"]   # passing mentions: full list only

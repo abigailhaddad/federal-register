@@ -33,6 +33,24 @@ def mirror_texts(days: list[dt.date]) -> dict[str, str]:
     return out
 
 
+CORRECTED_FIELDS = ["document_number", "publication_date", "title", "action", "abstract", "dates", "comments_close_on",
+                    "effective_on"]
+
+
+def corrected(doc: dict) -> dict | None:
+    """The document a correction corrects (its correction_of link), as the API gives it, or None when there is none or
+    the API doesn't answer. The model needs it to say what a correction changes (classify.corrected_lines)."""
+    url = doc.get("correction_of")
+    if not url or not isinstance(url, str):
+        return None
+    try:
+        r = api.get(url if url.endswith(".json") else url + ".json", params={"fields[]": CORRECTED_FIELDS}, tries=3)
+        return r.json() if r.status_code == 200 else None
+    except Exception as exc:
+        print(f"{doc.get('document_number')}: corrected document {url} unavailable ({exc})", file=sys.stderr)
+        return None
+
+
 def week(start: dt.date) -> list[dict]:
     days = [start + dt.timedelta(days=i) for i in range(7)]
     docs = []
@@ -59,4 +77,6 @@ def week(start: dt.date) -> list[dict]:
                 print(f"{num}: no full text ({st}); screened on metadata only", file=sys.stderr)
     for x in docs:
         x["full_text"] = texts.get(x["document_number"])
+        if x.get("correction_of"):
+            x["corrects"] = corrected(x)
     return docs

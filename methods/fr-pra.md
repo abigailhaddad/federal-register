@@ -1,4 +1,4 @@
-Federal Register documents from the week in the subject about new federal information collections (forms, surveys, applications and reporting requirements an agency asks OMB to approve for the first time) and about the Paperwork Reduction Act itself.
+Federal Register documents published in the week named in the subject line about new federal information collections (forms, surveys, applications and reporting requirements an agency asks OMB to approve for the first time) and about the Paperwork Reduction Act itself.
 
 - Data: [every Federal Register document, with full text](https://huggingface.co/datasets/abigailhaddad/federal-register)
 - Keyword screen: [topic patterns](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/topics/fr_pra.py) on each document's title, abstract and action line, then each notice's own text decides whether the collection is new; extensions, revisions and reinstatements of approved collections go to the full list only, and a collection's two notices in the same week are listed once

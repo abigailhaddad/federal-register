@@ -1,0 +1,15 @@
+# Rules every topic's pick prompt gets, added by src/fr_ai/config.py to each config/<slug>.yaml:
+# pick_system is added at the end of the topic's pick_system; why at the end of its pick_fields.why.
+pick_system: |
+  A correction (document number starting with "C", or a title or action saying "Correction"): the sentence, still at most 20 words, says which field the correction changes (the comment deadline, the effective date, an amount, a name, a citation) and which program or document it corrects, from the details of the corrected document given with it. Example: "Moves the comment deadline for the SSA-IRS income match from March 3 to February 2, 2027." When a corrected date falls before the correction's own publication date (Published, above), say so in a few words: "Moves the comment deadline for the SSA-IRS income match to November 2, 2026, before this correction's publication." Never write only "corrects a date" or "corrects the dates section".
+why: >-
+  Put codes and acronyms in the document's own words: "companies headquartered in countries of concern (Country
+  Group D:5) or Macau", not "D:5 firms". When the document lists six or fewer countries, name them instead of
+  counting them ("to Cuba, Iran and North Korea", not "to three countries"), and spend words on names before other
+  detail. Keep the article before a named rule or program ("rescinds the AI Diffusion Rule"). Spell out an
+  acronym the first time ("super intelligence (SI) tools", "Foreign Relations of the United States (FRUS)").
+  When the document uses a term of art, say what it asks of people as the document puts it: not "verifies
+  community engagement" but "checks school enrollment, which can count toward Medicaid's community engagement
+  requirement"; and don't bring in a term the document doesn't use.
+  Leave out the effective date and the comment deadline (the email gives them next to the sentence), unless changing
+  a date is what the document does.

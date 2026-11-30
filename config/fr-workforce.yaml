@@ -42,11 +42,33 @@ text:
   lead: "{agency} {verb}: {title} ({link}). {why}"
   lead_comments_due: " Comments are due {date}."
   lead_takes_effect: " It takes effect {date}."
+  action_kinds:                   # the API's action line, less "request for comments", equal to a key -> type word, lead verb
+    direct final rule:
+      word: direct final rule
+      verb: issued a direct final rule
+      lead_dates: " It takes effect {effective} unless adverse comments received by {comments} lead the agency to withdraw it."
+    interim final rule:
+      word: interim final rule
+      verb: issued an interim final rule
+    temporary final rule:
+      word: temporary final rule
+      verb: issued a temporary final rule
+    advance notice of proposed rulemaking:
+      word: advance notice of proposed rulemaking
+      verb: published an advance notice of proposed rulemaking
+  lead_took_effect: " It took effect {date}."
+  lead_takes_effect_part: " Parts of it take effect {date}."
+  lead_part_delayed: " Parts of it take effect {date}; the rest are delayed indefinitely."
+  lead_companion: " A companion proposed rule ({link}) was published with it."
   published: published {date}
   effective: effective {date}
+  took_effect: took effect {date}       # an effective date before publication, shown with its year
+  effective_part: partly effective {date}
+  companion_line: companion proposed rule {link}
   comments_due: comments due {date}
   comments_closed: comments closed {date}
   full_title: "# Full list, week of {week}"
+  full_companion: "not in the email: companion proposed rule of {number}, shown with it"
   full_failed: "not in the email: Claude's answer failed the checks ({problems})"
   full_passing: "not in the email: passing mention"
   full_in_email: "in the email ({centrality})"

@@ -39,11 +39,34 @@ text:
   lead: "{agency} {verb}: {title} ({link}). {why}"
   lead_comments_due: " Comments are due {date}."
   lead_takes_effect: " It takes effect {date}."
+  action_kinds:                   # the API's action line, less "request for comments", equal to a key -> type word, lead verb
+    direct final rule:
+      word: direct final rule
+      verb: issued a direct final rule
+      lead_dates: " It takes effect {effective} unless adverse comments received by {comments} lead the agency to withdraw it."
+    interim final rule:
+      word: interim final rule
+      verb: issued an interim final rule
+    temporary final rule:
+      word: temporary final rule
+      verb: issued a temporary final rule
+    advance notice of proposed rulemaking:
+      word: advance notice of proposed rulemaking
+      verb: published an advance notice of proposed rulemaking
+  lead_took_effect: " It took effect {date}."
+  lead_takes_effect_part: " Parts of it take effect {date}."
+  lead_part_delayed: " Parts of it take effect {date}; the rest are delayed indefinitely."
+  lead_companion: " A companion proposed rule ({link}) was published with it."
   published: published {date}
   effective: effective {date}
+  took_effect: took effect {date}       # an effective date before publication, shown with its year
+  effective_part: partly effective {date}
+  companion_line: companion proposed rule {link}
+  named_label: "{kind}: {name}"    # a title that doesn't name the program or system + the name Claude gave it
   comments_due: comments due {date}
   comments_closed: comments closed {date}
   full_title: "# Full list, week of {week}"
+  full_companion: "not in the email: companion proposed rule of {number}, shown with it"
   full_failed: "not in the email: Claude's answer failed the checks ({problems})"
   full_passing: "not in the email: passing mention"
   full_in_email: "in the email ({centrality})"
@@ -124,3 +147,11 @@ pick_fields:
   consequence: '3: final rule, government-wide guidance or presidential document, or a new system or new routine uses
     covering the public broadly; 2: new or changed system of records, new matching program, proposed rule; 1: routine
     (renewal or re-establishment of a matching program, rescission, correction, minor change)'
+  name: >-
+    When the title doesn't say which program or system (only "Privacy Act of 1974; Matching Program", "Privacy Act of
+    1974; System of Records" or the like): the specific system or matching program, at most 8 words, in the document's
+    own words. For a system, its name and number as the document gives them ("JUSTICE/DEA-015, Training and Outreach
+    Records"). For a matching program, whose records are matched against whose ("SSA disability and Labor workers'
+    compensation records"). For a correction, the program or system of the document it corrects.
+    For a notice about several systems, what kind of systems and how many ("eight NLRB personnel and medical
+    systems"). No acronyms but an agency's or a system number. Empty when the title already names it.
