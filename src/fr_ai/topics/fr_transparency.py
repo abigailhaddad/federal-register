@@ -126,6 +126,43 @@ def routine_reason(doc: dict) -> str | None:
     return None
 
 
+# NARA's records schedule notices list the schedules at the very end ("Schedules Pending"), about 6,100 characters
+# after SUMMARY:, past the 6,000 the pick model's excerpt opens with. classify.excerpt adds this section, so Claude
+# sees which agencies and records the notice covers (2026-23931 came back "too thin" without it).
+EXCERPT_ALWAYS = [r"Schedules Pending\b[\s\S]{0,5000}"]
+
+# "    5. Federal Energy Regulatory Commission, 549C--Standards for\nBusiness Practices ... (DAA-0138-2026-\n0004)."
+_SCHEDULE_ENTRY = re.compile(r"^\s*(\d{1,3})\.\s+([\s\S]+?)\s*\((?:DAA|N\d)-[^)]*\)\.", re.M)
+_DEADLINE = re.compile(r"DATES?:\s*([\s\S]{0,300}?\bby\s+((?:January|February|March|April|May|June|July|August|September|"
+                       r"October|November|December)\s+\d{1,2},\s+\d{4}))")
+
+
+def listed_facts(doc: dict) -> dict | None:
+    """For a NARA records schedule notice, the facts of the code-written line used when Claude's answer can't go in
+    the email (too thin, a passing mention, failed checks, declined): {'n', 'agencies', 'date', 'quote'} from the
+    notice's "Schedules Pending" list and DATES section, any of them None when the text lacks it. None for any other
+    document. Records schedule notices are the public's comment window before records are destroyed, so they are
+    always listed (classify.pick_doc and the yaml's listed_line)."""
+    ags = " ".join(doc.get("agency_names") or [])
+    if doc.get("type") != "Notice" or "National Archives" not in ags or \
+            not re.search(r"Records Schedules", doc.get("title") or "", re.I):
+        return None
+    text = doc.get("full_text") or ""
+    pend = re.search(r"Schedules Pending\b", text)
+    found = list(_SCHEDULE_ENTRY.finditer(text, pend.end())) if pend else []
+    entries = [" ".join(m.group(2).split()) for m in found]
+    if [int(m.group(1)) for m in found] != list(range(1, len(found) + 1)):
+        entries = []   # numbering skipped or restarted: the list wasn't read right, so nothing from it is used
+    agencies = []
+    for e in entries:
+        a = e.split(",", 1)[0].strip()
+        if a not in agencies:
+            agencies.append(a)
+    d = _DEADLINE.search(text)
+    return {"n": len(entries) or None, "agencies": agencies or None, "date": " ".join(d.group(2).split()) if d else None,
+            "quote": " ".join(d.group(1).split()) if d else None}   # the deadline sentence, for the full list
+
+
 EXPLORE: dict[str, str] = {
     "disclosure": r"disclos",
     "records": r"\brecords\b",

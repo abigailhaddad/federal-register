@@ -77,6 +77,57 @@ def test_transparency_technical_changes_go_to_the_full_list(tmp_path):
     assert "technical change is also 'passing'" in c["pick_system"]
 
 
+LISTED_SCRIPT = """
+import json, sys
+from fr_ai import classify, run, screen
+docs = {e["doc"]["document_number"]: e["doc"] for e in json.load(open(sys.argv[1]))}
+d = docs["2026-23931"]
+hits = screen.screen(d)["hits"] + screen.screen_text(d["full_text"])
+thin = {"status": "ok", "include": True, "topic": "Other", "why": "Opens comment on records schedules.", "quote": "",
+        "consequence": 2, "centrality": "passing", "problems": [], "source": "claude"}
+good = dict(thin, centrality="main", why="Lists schedules from the Central Intelligence Agency and others.")
+failed = dict(thin, status="failed checks", source="code", problems=["names not in the document: ['CIA']"])
+cap = dict(failed, status="cap")
+bare = dict(d, full_text=d["full_text"].split("Schedules Pending")[0])
+r = classify.listed(d, thin)
+out = {"excerpt": classify.excerpt(d, hits), "thin": r, "good": classify.listed(d, good),
+       "failed": classify.listed(d, failed), "cap": classify.listed(d, cap),
+       "bare": classify.listed(bare, thin), "other": classify.listed(docs["2026-22165"], thin),
+       "full": run.full_list([{"tier": "main", "document_number": "2026-23931", "type": "Notice", "title": "t",
+                               "html_url": "u", "agency": "x", "pick": r}], run.dt.date(2026, 11, 23))}
+print(json.dumps(out))
+"""
+
+
+def test_records_schedule_notices_are_always_in_the_email():
+    """NARA's records schedule notices are the public's comment window before records are destroyed, so each one is
+    in the fr-transparency email (Abigail, 2026-11-30). 2026-23931 (Nov 24) came back "too thin" and passing: its
+    "Schedules Pending" list starts about 6,100 characters after SUMMARY:, past the excerpt's opening 6,000, and no
+    screen hit fell near it (2026-22257 on Nov 2 got its list only because a hit, 'Records Disposition Schedule', sat
+    inside it). Now the excerpt always carries the list, and when Claude's sentence still can't be used, code writes
+    one from the list and the DATES section."""
+    fixture = ROOT / "tests" / "fixtures" / "topics" / "fr-transparency.json"
+    env = {**os.environ, "FR_TOPIC": "fr-transparency", "PYTHONPATH": str(ROOT / "src")}
+    r = subprocess.run([sys.executable, "-c", LISTED_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
+                       check=True)
+    got = json.loads(r.stdout)
+    # every one of the nine schedules reaches the pick model
+    for name in ("Department of Transportation, Budget Records", "Central Intelligence Agency, Rulemaking Records",
+                 "United States Capitol Police, Public Affairs Records"):
+        assert name in " ".join(got["excerpt"].split()), name
+    line = ("Lists 9 proposed records schedules from Department of Transportation, American Battle Monuments "
+            "Commission and 7 other agencies; comments are due January 8, 2027.")
+    for k in ("thin", "failed"):
+        p = got[k]
+        assert (p["include"], p["centrality"], p["source"], p["why"]) == (True, "main", "list", line), k
+        assert p["quote"] == "We must receive responses on the schedules listed in this notice by January 8, 2027"
+    assert got["good"]["source"] == "claude" and got["good"]["why"].startswith("Lists schedules from the Central")
+    assert got["cap"]["status"] == "cap"                       # a cap-stopped document still holds the send
+    assert got["bare"]["why"] == "Lists proposed records schedules from federal agencies, open for public comment."
+    assert got["other"]["centrality"] == "passing"             # only records schedule notices are always listed
+    assert "with a sentence written by code" in got["full"]
+
+
 def test_the_new_topics():
     assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-pra", "fr-privacy", "fr-transparency", "fr-workforce"]
 

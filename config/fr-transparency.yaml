@@ -61,6 +61,13 @@ text:
   full_quote: ' Quote: "{quote}"'
   full_routine: "not in the email: routine or technical ('{match}')"
   full_repeat: "not in the email: published again; first published {date} ({number})"
+  full_listed: "in the email, with a sentence written by code from the notice's list (Claude's could not be used)"
+  # A records schedule notice is always in the email; when Claude's sentence can't be used, code writes this one
+  # from the notice's "Schedules Pending" list and DATES section (src/fr_ai/topics/fr_transparency.py, listed_facts)
+  listed_line: "Lists {n} proposed records schedules from {agencies}; comments are due {date}."
+  listed_line_bare: "Lists proposed records schedules from federal agencies, open for public comment."
+  listed_and: " and "
+  listed_more: "{names} and {k} other agencies"
 models:
   screen: claude-haiku-5-5
   pick: claude-sonnet-5-5
@@ -132,7 +139,7 @@ pick_system: |
 
   {negatives}
 
-  Relevance matters more than coverage: when a document is only adjacent to the nine areas, set include=false. Set centrality 'main' when the document's own subject is in one of the nine areas (every FOIA rule, records schedule notice, ethics rule and FEC rule is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A technical change is also 'passing', whatever its subject: a document that only updates an address, the name or title of an office or official, nomenclature or cross-references, conforms the rules to a reorganization, or says it makes no substantive change. A change to a dollar amount or threshold, a fee, a deadline or what people must do or may receive is not technical, even when the document calls itself a technical amendment. Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice, name the agencies whose schedules are listed and the kinds of records they propose to destroy; for a records release determination, say how many pages or records are released and how many withheld. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+  Relevance matters more than coverage: when a document is only adjacent to the nine areas, set include=false. Set centrality 'main' when the document's own subject is in one of the nine areas (every FOIA rule, records schedule notice, ethics rule and FEC rule is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A technical change is also 'passing', whatever its subject: a document that only updates an address, the name or title of an office or official, nomenclature or cross-references, conforms the rules to a reorganization, or says it makes no substantive change. A change to a dollar amount or threshold, a fee, a deadline or what people must do or may receive is not technical, even when the document calls itself a technical amendment. Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice (its schedules are listed under "Schedules Pending"), name two of the agencies whose schedules are listed, spelled as the document spells them, and the kinds of records their schedules cover (a schedule may keep some records permanently, so don't say which are destroyed), add "among others" when more are listed, and end with the comment deadline from DATES ("comments due January 8, 2027"), within 25 words; for a records release determination, say how many pages or records are released and how many withheld. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
 screen_fields:
   relevant: True unless the document plainly has nothing to do with the scope
   reason: A few words on why
@@ -145,8 +152,8 @@ pick_fields:
   says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
     notice or a title-only listing).
   why: 'One plain sentence of at most 20 words saying what the document does, leading with the action and naming what
-    changes: ''Lets requesters pay FOIA fees electronically through Pay.gov''; ''Lists records schedules from the Army
-    and the Interior Department proposing to destroy grant files and email of non-senior staff''; ''Releases 9,696 pages
+    changes: ''Lets requesters pay FOIA fees electronically through Pay.gov''; ''Lists schedules from the Army and the
+    Interior Department covering grant files and staff email, among others; comments due June 1, 2027''; ''Releases 9,696 pages
     on two civil rights cold cases in full and withholds parts of others''; ''Removes the requirement to file
     confidential financial disclosure reports on paper''. Say what it does, not why it matters. Don''t repeat the title,
     and don''t name the issuing agency (the email already does). Use only names and numbers that appear in the

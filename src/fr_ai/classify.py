@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from . import llm
 
 from .config import load as _cfg
+from .config import topic_patterns as _patterns
 
 # Prompts, scope, topics and field descriptions live in config/<slug>.yaml (fr-ai: config/fr-ai.yaml).
 _C = _cfg()
@@ -39,6 +40,15 @@ class Pick(BaseModel):
     quote: str = Field(description=_F["quote"])
     consequence: int = Field(ge=1, le=3, description=_F["consequence"])
 
+
+# Optional in a topic's patterns module (fr-transparency uses both):
+# EXCERPT_ALWAYS: regexes for sections the pick model always sees, wherever they fall in the document (NARA's list of
+# records schedules sits past the excerpt's opening 6,000 characters).
+# listed_facts(doc): facts for a code-written line (the yaml's text.listed_line) that puts a document in the email when
+# Claude's answer can't go there; None for documents that aren't always listed.
+_P = _patterns()
+EXCERPT_ALWAYS = [re.compile(x) for x in getattr(_P, "EXCERPT_ALWAYS", [])]
+LISTED = getattr(_P, "listed_facts", None)
 
 SCREEN_SYSTEM = _C["screen_system"]
 PICK_SYSTEM = _C["pick_system"]
@@ -82,6 +92,12 @@ def excerpt(doc: dict, hits: list[dict], budget: int = 18000, first: int = 6000)
         start = h.end() if h else 0
     parts.append(text[start:start + min(first, budget)])
     used = len(parts[0])
+    for rx in EXCERPT_ALWAYS:   # the part of the section the opening chunk doesn't already hold
+        mm = rx.search(text, start)
+        chunk = text[max(mm.start(), start + len(parts[0])):mm.end()] if mm else ""
+        if chunk and used + len(chunk) <= budget:
+            parts.append(chunk)
+            used += len(chunk)
     terms = {h["match"] for h in hits if h.get("match") and h["group"] not in ("agency", "rin")}
     for t in sorted(terms, key=len, reverse=True):
         rx = re.compile(re.escape(t), re.I) if not t.startswith(("AI (", "CIRCIA", "DNA", "ECCN")) else None
@@ -195,6 +211,30 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
 
 def pick_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
     """{'status', 'include', 'topic', 'why', 'quote', 'consequence', 'problems', 'source'} for one document."""
+    return listed(doc, _pick(doc, hits, ledger))
+
+
+def listed(doc: dict, r: dict) -> dict:
+    """A document the topic always lists (its listed_facts() gives facts) gets a code-written line, source 'list',
+    when Claude's answer can't go in the email: too thin, a passing mention, declined, refused or failed the checks.
+    Not when the dollar cap stopped Claude (run.py holds that send)."""
+    f = LISTED(doc) if LISTED else None
+    if f is None or r["status"] == "cap" or (r["include"] and r.get("centrality") != "passing" and r["source"] == "claude"):
+        return r
+    T = _C["text"]
+    if f.get("n") and f.get("agencies") and f.get("date"):
+        a = f["agencies"]
+        names = (", ".join(a[:-1]) + T["listed_and"] + a[-1]) if 1 < len(a) <= 3 else a[0] if len(a) == 1 else \
+            T["listed_more"].format(names=", ".join(a[:2]), k=len(a) - 2)
+        why = T["listed_line"].format(n=f["n"], agencies=names, date=f["date"])
+    else:
+        why = T["listed_line_bare"]
+    return {"status": "listed", "include": True, "topic": r.get("topic") or "Other", "why": why,
+            "quote": f.get("quote") or "", "consequence": 2, "centrality": "main", "problems": r.get("problems") or [],
+            "source": "list", "claude": {k: r.get(k) for k in ("status", "include", "centrality", "why")}}
+
+
+def _pick(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
     base = header(doc) + "\n\nWhy the code screen passed it:\n" + hits_text(hits) + \
         "\n\nDocument text (summary and passages around the matches):\n" + excerpt(doc, hits)
     user, problems = base, []

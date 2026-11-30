@@ -138,6 +138,8 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
             status = T["full_failed"].format(problems="; ".join(p.get("problems") or []))
         elif p.get("include") and p.get("centrality") == "passing":
             status = T["full_passing"]
+        elif p.get("include") and p.get("source") == "list":   # a topic's code-written line (classify.listed)
+            status = T["full_listed"]
         elif p.get("include"):
             status = T["full_in_email"].format(centrality=p.get("centrality", "?"))
         elif p:

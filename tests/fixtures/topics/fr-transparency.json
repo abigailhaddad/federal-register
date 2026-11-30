@@ -2776,5 +2776,89 @@
     "Commerce Department"
    ]
   }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23931",
+   "publication_date": "2026-11-24",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Records Schedules; Availability and Request for Comments",
+   "abstract": "The National Archives and Records Administration (NARA) publishes notice of certain Federal agency requests for records disposition authority (records schedules). We publish notice in the Federal Register and on regulations.gov for records schedules in which agencies propose to dispose of records they no longer need to conduct agency business. We invite public comments on such records schedules.",
+   "action": "Notice of availability of proposed records schedules; request for comments.",
+   "dates": "We must receive responses on the schedules listed in this notice by January 8, 2027.",
+   "agencies": [
+    {
+     "raw_name": "NATIONAL ARCHIVES AND RECORDS ADMINISTRATION",
+     "name": "National Archives and Records Administration",
+     "id": 304,
+     "url": "https://www.federalregister.gov/agencies/national-archives-and-records-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/304",
+     "parent_id": null,
+     "slug": "national-archives-and-records-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "NARA-26-0562",
+    "NARA-2027-009"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "NARA",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-24",
+       "updated_at": "2026-11-24T09:07:38.705-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/NARA_FRDOC_0001-1157",
+       "allow_late_comments": false,
+       "id": "NARA_FRDOC_0001-1157",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "NARA_FRDOC_0001",
+     "title": "Recently Posted NARA Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 75874",
+   "volume": 91,
+   "start_page": 75874,
+   "end_page": 75875,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Records Schedules",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/24/2026-23931/records-schedules-availability-and-request-for-comments",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-24/pdf/2026-23931.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/24/2026-23931.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/24/2026-23931.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/24/2026-23931.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23931?publication_date=2026-11-24",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23931.pdf?1795441522",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "National Archives and Records Administration"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 225 (Tuesday, November 24, 2026)]\n[Notices]\n[Pages 75874-75875]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23931]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nNATIONAL ARCHIVES AND RECORDS ADMINISTRATION\n\n[NARA-26-0562; NARA-2027-009]\n\n\nRecords Schedules; Availability and Request for Comments\n\nAGENCY: National Archives and Records Administration (NARA).\n\nACTION: Notice of availability of proposed records schedules; request \nfor comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The National Archives and Records Administration (NARA) \npublishes notice of certain Federal agency requests for records \ndisposition authority (records schedules). We publish notice in the \nFederal Register and on regulations.gov for records schedules in which \nagencies propose to dispose of records they no longer need to conduct \nagency business. We invite public comments on such records schedules.\n\nDATES: We must receive responses on the schedules listed in this notice \nby January 8, 2027.\n\nADDRESSES: To view a records schedule in this notice, or submit a \ncomment on one, use the following address: https://www.regulations.gov/docket/NARA-26-0562/document.\n    This is a direct link to the schedules posted in the docket for \nthis notice on regulations.gov. You may submit comments by the \nfollowing method:\n     Federal eRulemaking Portal: https://www.regulations.gov. \nOn the website, enter either of the numbers cited at the top of this \nnotice into the search field. This will bring you to the docket for \nthis notice, in which we have posted the records schedules open for \ncomment. Each schedule has a `comment' button so you can comment on \nthat specific schedule. For more information on regulations.gov and on \nsubmitting comments, see their FAQs at https://www.regulations.gov/faq.\n    If you are unable to comment via regulations.gov, you may email us \nat [email protected] for instructions on submitting your \ncomment. You must cite the control number of the schedule you wish to \ncomment on. You can find the control number for each schedule in \nparentheses at the end of each schedule's entry in the list at the end \nof this notice.\n\nFOR FURTHER INFORMATION CONTACT: Richard Green, Records Management \nOperations, by email at [email protected] or at 301-395-7825. For \ninformation about records schedules, contact Records Management \nOperations by email at [email protected] or by phone at 301-\n395-7825.\n\nSUPPLEMENTARY INFORMATION:\n\nPublic Comment Procedures\n\n    We are publishing notice of records schedules in which agencies \npropose to dispose of records they no longer need to conduct agency \nbusiness. We invite public comments on these records schedules, as \nrequired by 44 U.S.C. 3303a(a), and list the schedules at the end of \nthis notice by agency and subdivision requesting disposition authority.\n    In addition, this notice lists the organizational unit(s) \naccumulating the records or states that the schedule has agency-wide \napplicability. It also provides the control number assigned to each \nschedule, which you will need if you submit comments on that schedule.\n    We have uploaded the records schedules and accompanying appraisal \nmemoranda to the regulations.gov docket for this notice as ``other'' \ndocuments. Each records schedule contains a full description of the \nrecords at the file unit level as well as their proposed disposition. \nThe appraisal memorandum for the schedule includes information about \nthe records.\n    We will post comments, including any personal information and \nattachments, to the public docket unchanged. Because comments are \npublic, you are responsible for ensuring that you do not include any \nconfidential or other information that you or a third party may not \nwish to be publicly posted. If you want to submit a comment with \nconfidential information or cannot otherwise use the regulations.gov \nportal, you may contact [email protected] for instructions on \nsubmitting your comment.\n    We will consider all comments submitted by the posted deadline and \nconsult as needed with the Federal agency seeking the disposition \nauthority. After considering comments, we may or may not make changes \nto the proposed records schedule. The schedule is then sent for final \napproval by the Archivist of the United States. After the schedule is \napproved, we will post on regulations.gov a ``Consolidated Reply'' \nsummarizing the comments, responding to them, and noting any changes we \nmade to the proposed schedule. You may elect at regulations.gov to \nreceive updates on the docket, including an alert when we post the \nConsolidated Reply, whether or not you submit a comment. If you have a \nquestion, you can submit it as a comment, and can also submit any \nconcerns or comments you would have to a possible response to the \nquestion. We will address these items in consolidated replies along \nwith any other comments submitted on that schedule.\n    We will post schedules on our website in the Records Control \nSchedule (RCS) Repository, at https://www.archives.gov/records-mgmt/rcs, after the Archivist approves them. The RCS contains all schedules \napproved since 1973.\n\nBackground\n\n    Each year, Federal agencies create billions of records. To control \nthis accumulation, agency records managers prepare schedules proposing \nretention periods for records and submit these schedules for NARA's \napproval. Once approved by NARA, records schedules provide mandatory \ninstructions on what happens to records when no longer needed for \ncurrent Government business. The records schedules authorize agencies \nto preserve records of continuing value in the National Archives or to \ndestroy, after a specified period, records lacking continuing \nadministrative, legal, research, or other value. Some schedules are \ncomprehensive and cover all the records of an agency or one of its \nmajor subdivisions. Most schedules, however, cover records of only one \noffice or program or a few series of records. Many of these update \npreviously approved schedules, and some include records proposed as \npermanent.\n    Agencies may not destroy Federal records without the approval of \nthe Archivist of the United States. The Archivist grants this approval \nonly after thorough consideration of the records' administrative use by \nthe agency of origin, the rights of the Government and of private \npeople directly affected by the\n\n[[Page 75875]]\n\nGovernment's activities, and whether or not the records have historical \nor other value. Public review and comment on these records schedules is \npart of the Archivist's consideration process.\n\nSchedules Pending\n\n    1. Department of Transportation, Budget Records (DAA-0398-2026-\n0003).\n    2. American Battle Monuments Commission, Cemetery Operations and \nSupport Services (DAA-0117-2025-0003).\n    3. Central Intelligence Agency, Rulemaking Records (DAA-0263-\n2026-0004).\n    4. Federal Aviation Administration, Institutional Review Board \nand Human Subject Research Records (DAA-0237-2025-0012).\n    5. General Records Schedules (National Archives and Records \nAdministration), GRS 6.1, Email and Other Electronic Messages \nManaged Under a Capstone Approach Revision (DAA-GRS-2027-0001).\n    6. National Aeronautics and Space Administration, Technology \nTransfer (DAA-0255-2026-0004).\n    7. National Reconnaissance Office, 405 Mission Compliance (DAA-\n0525-2026-0003).\n    8. Office of the Director of National Intelligence, Emergency \nManagement Records (DAA-0576-2023-0019).\n    9. United States Capitol Police, Public Affairs Records (DAA-\n0603-2025-0003).\n\nLaura Besong,\nChief Records Officer for the U.S. Government.\n[FR Doc. 2026-23931 Filed 11-23-26; 8:45 am]\nBILLING CODE 7515-01-P"
+  }
  }
 ]

@@ -3,5 +3,5 @@ Federal Register documents from the week in the subject about how open the feder
 - Data: [every Federal Register document, with full text](https://huggingface.co/datasets/abigailhaddad/federal-register)
 - Keyword screen: [topic patterns](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/topics/fr_transparency.py) on each document's title, abstract and action line, plus rules that amend a FOIA, records or ethics part of the regulations; information collections, Sunshine Act meeting notices, Privacy Act notices and technical changes (a new address, an official's new title) go to the full list only
 - Claude: [prompts and settings](https://github.com/abigailhaddad/federal-register/blob/main/config/fr-transparency.yaml)
-- Checks: [code that verifies each sentence against the document](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/classify.py)
+- Checks: [code that verifies each sentence against the document](https://github.com/abigailhaddad/federal-register/blob/main/src/fr_ai/classify.py); a records schedule notice whose sentence can't be used gets one written by code from the notice's list of schedules
 - Full lists: [every document the screen passed each week, and its decision](https://github.com/abigailhaddad/federal-register/tree/main/lists/fr-transparency)
