@@ -1,6 +1,6 @@
 # Weekly Federal Register emails for the Federal Data Stories newsletter: "AI news in the Federal Register" (fr-ai)
-# and the other topics in config/<slug>.yaml (fr-permitting, fr-nuclear, fr-workforce, fr-privacy, fr-pra; fr-transparency
-# is dispatch-only until approved: `scheduled: false` in its yaml).
+# and the other topics in config/<slug>.yaml (fr-permitting, fr-nuclear, fr-workforce, fr-privacy, fr-pra,
+# fr-transparency).
 #
 # Stages: regex screen in code (src/fr_ai/patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks
 # and reasons, every quote checked word for word in code (src/fr_ai/classify.py). Hard cap per run:
@@ -57,7 +57,7 @@ jobs:
       matrix:
         # Scheduled runs: every topic whose yaml doesn't say `scheduled: false` (the topic input's options also list those).
         # Dispatches: the chosen one.
-        topic: ${{ github.event_name == 'schedule' && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce", "fr-privacy", "fr-pra"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
+        topic: ${{ github.event_name == 'schedule' && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce", "fr-privacy", "fr-pra", "fr-transparency"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
     env:
       BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
