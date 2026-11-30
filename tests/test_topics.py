@@ -3,8 +3,9 @@ hits as expected, and runs on the weekly schedule as its own job.
 
 The screen is checked in a fresh process per topic (FR_TOPIC set), because the package reads a topic's config and
 patterns once at import. Fixtures (tests/fixtures/topics/<slug>.json) are documents from the weeks of Oct 5 to
-Nov 23, 2026 (fr-transparency: Sep 1 to Nov 27), as FederalRegister.gov's API returned them; full text is kept only
-where it decides the case.
+Nov 23, 2026 (fr-transparency: Sep 1 to Nov 27, plus the Jan-Nov 2026 congressional capacity cases, whose metadata
+comes from the Hugging Face mirror), as FederalRegister.gov's API returned them; full text is kept only where it
+decides the case.
 """
 import datetime as dt
 import json
@@ -75,6 +76,57 @@ def test_transparency_technical_changes_go_to_the_full_list(tmp_path):
     c = config.load("fr-transparency")
     assert "technical" in c["text"]["full_routine"] and "technical" in c["text"]["full_passing"]
     assert "technical change is also 'passing'" in c["pick_system"]
+
+
+CAPACITY_SCRIPT = """
+import json, sys
+from fr_ai import run, screen
+docs = {e["doc"]["document_number"]: e["doc"] for e in json.load(open(sys.argv[1]))}
+out = {n: sorted({h["group"] for h in screen.screen(d)["hits"]}) for n, d in docs.items()}
+# a presidential document has no abstract: a bland title still passes on the full text's rare phrases
+eo = dict(docs["2026-24114"], title="Enhancing Efficiencies in Federal Contracting", toc_doc=None,
+          full_text="Protecting this information from disclosure ... The doctrine of executive privilege ...")
+ica = dict(docs["2026-19965"], title="Budget Notice", abstract=None, action=None,
+           full_text="pursuant to section 1012 of the Congressional Budget and Impoundment\\nControl Act of 1974")
+dam = dict(docs["2026-02599"], full_text="surface impoundments ... the impoundment of water behind the dam")
+out["eo_full_text"] = [c["stage"] for c in run.candidates([eo])]
+out["ica_full_text"] = [c["stage"] for c in run.candidates([ica])]
+out["dam_full_text"] = [c["stage"] for c in run.candidates([dam])]
+print(json.dumps(out))
+"""
+
+
+def test_congressional_capacity_cases():
+    """The topic widened to the executive branch's side of Congress's power and capacity (2026-11-30), and every
+    real case of Jan-Nov 2026 in the Hugging Face mirror is in the fixture: the one Impoundment Control Act special
+    message (OMB's rescission proposals, 2026-19965), the one executive order on congressional requests (EO 14439,
+    2026-24114), and GAO's and GPO's documents. GAO's nomination calls, its bid protest citation update and GPO's
+    Depository Library Council meeting go to the full list only; trade-review "rescissions", fishing "apportionments",
+    coal ash "impoundments", an appropriations act named in a dairy rule, a sequestration order, the PAYGO report and
+    a Touhy rule stay out."""
+    fixture = ROOT / "tests" / "fixtures" / "topics" / "fr-transparency.json"
+    env = {**os.environ, "FR_TOPIC": "fr-transparency", "PYTHONPATH": str(ROOT / "src")}
+    r = subprocess.run([sys.executable, "-c", CAPACITY_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
+                       check=True)
+    got = json.loads(r.stdout)
+    assert "impoundment" in got["2026-19965"]
+    assert "congress_oversight" in got["2026-24114"]
+    for n in ("2026-16108", "2026-23866", "2026-23168", "2026-00282", "2026-02937"):
+        assert "legislative_agencies" in got[n] and "agency" in got[n], n
+    assert "legislative_agencies" in got["2026-03910"]          # FAR collection on the Comptroller General's access
+    assert got["eo_full_text"] == ["full_text"] and got["ica_full_text"] == ["full_text"]
+    assert got["dam_full_text"] == []
+    from fr_ai import facts   # "Government Accountability Office" came out "Office of Government Accountability"
+    assert facts.readable("Government Accountability Office") == "Government Accountability Office"
+    assert facts.readable("Government Publishing Office") == "Government Publishing Office"
+    assert facts.readable("Government Ethics Office") == "Office of Government Ethics"
+    c = config.load("fr-transparency")
+    assert c["name"] == "Transparency, ethics and congressional capacity in the Federal Register"
+    assert c["tag"] == "Transparency, ethics and congressional capacity"
+    assert "Impoundment Control Act" in c["scope"] and "Congress.gov" in c["scope"] and "twelve areas" in c["pick_system"]
+    # the longer scope made the screen model drop the FEC's dollar correction (2026-22402) 7 times in 10 with its full
+    # text, until the screen prompt said small changes to in-scope rules count
+    assert "however small" in c["screen_system"]
 
 
 LISTED_SCRIPT = """

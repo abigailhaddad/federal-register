@@ -37,6 +37,10 @@ KNOWN = {
     "Environmental Protection Agency": ("Environmental Protection Agency", "EPA"),
     "Nuclear Regulatory Commission": ("Nuclear Regulatory Commission", "NRC"),
     "Executive Office of the President": ("Executive Office of the President", "White House"),
+    # legislative branch agencies whose names end in "Office" but don't turn into "Office of ..."
+    "Government Accountability Office": ("Government Accountability Office", "GAO"),
+    "Government Publishing Office": ("Government Publishing Office", "GPO"),
+    "Congressional Budget Office": ("Congressional Budget Office", "CBO"),
     "Defense Department": ("Defense Department", "Defense Department"),
     "Homeland Security Department": ("Homeland Security Department", "DHS"),
     "Health and Human Services Department": ("Health and Human Services Department", "HHS"),

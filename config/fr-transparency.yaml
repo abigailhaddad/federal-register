@@ -1,10 +1,11 @@
-# Prompts and settings for the weekly 'Government transparency and ethics in the Federal Register' email (fr-transparency).
+# Prompts and settings for the weekly 'Transparency, ethics and congressional capacity in the Federal Register' email
+# (fr-transparency).
 # On the weekly schedule. By hand: `fr-ai --topic fr-transparency`.
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_transparency.py.
-name: Government transparency and ethics in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
-tag: Government transparency and ethics   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
+name: Transparency, ethics and congressional capacity in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
+tag: Transparency, ethics and congressional capacity   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
 patterns: fr_ai.topics.fr_transparency
 lists_dir: lists/fr-transparency
 exploration_log: exploration/fr-transparency.csv
@@ -19,6 +20,9 @@ group_words:
   ethics: government ethics
   lobbying: lobbying and foreign agents
   campaign_finance: campaign finance
+  impoundment: impoundment and the power of the purse
+  congress_oversight: congressional oversight and requests for information
+  legislative_agencies: GAO and the legislative branch's information agencies
 # Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
 text:
   example_prefix: "[Example] "            # example drafts and test copies
@@ -89,10 +93,14 @@ topics:
 - Executive branch ethics
 - Lobbying and foreign agents
 - Campaign finance
-- Transparency and ethics, other
+- Impoundment and the power of the purse
+- Congressional oversight and access to information
+- GAO and legislative branch agencies
+- Transparency, ethics and congressional capacity, other
 scope: |
-  The list is "Government transparency and ethics in the Federal Register": documents about how open the federal
-  government is and the rules that keep officials honest.
+  The list is "Transparency, ethics and congressional capacity in the Federal Register": documents about how open the
+  federal government is, the rules that keep officials honest, and the executive branch's side of Congress's power
+  of the purse and its oversight.
   In scope:
   (1) FOIA: an agency's FOIA regulations (requests, fees, appeals, expedited processing, electronic payment), including
   a FOIA change made inside a broader rule (a fee rule that also changes how FOIA fees are paid), and notices about
@@ -113,40 +121,60 @@ scope: |
   Hatch Act, and agencies' supplemental standards of ethical conduct for their employees;
   (8) lobbying disclosure and restrictions, and foreign agents registration (FARA);
   (9) campaign finance: Federal Election Commission rules, enforcement procedures and notices, and other agencies'
-  rules on political contributions (pay-to-play).
+  rules on political contributions (pay-to-play);
+  (10) the power of the purse: the President's special messages under the Impoundment Control Act (proposed
+  rescissions and deferrals of budget authority, which OMB publishes as notices), and documents on apportioning,
+  withholding or impounding appropriated funds;
+  (11) Congress's oversight and its access to executive branch information: executive orders, presidential memoranda
+  and OMB or agency actions on how agencies, officials or federal contractors answer Congress's requests, subpoenas or
+  calls for testimony (notice to the White House or clearance before responding, executive privilege), and agency
+  rules on responding to requests from Congress;
+  (12) the Government Accountability Office and the legislative branch's information agencies: GAO's and the
+  Comptroller General's rules and notices (its bid protest rules, its Personnel Appeals Board, its access to agency
+  or contractor records), and documents from the Government Publishing Office, the Library of Congress, the
+  Congressional Research Service or the Congressional Budget Office about legislative information and public access
+  to it (Congress.gov, GovInfo, the Federal Depository Library Program).
   Out of scope: Privacy Act system of records notices, matching programs and Privacy Act exemption rules (a separate
   list covers them); Sunshine Act notices announcing an agency's own meetings; election administration and voting
   equipment; disclosure rules for private companies (securities, health plan price transparency, consumer finance);
   health-care fraud rules from an Office of Inspector General (anti-kickback safe harbors, exclusions); conflict of
   interest rules for regulated industries (swap dealers, utilities, broker-dealers, contractors' organizational
-  conflicts); and documents that mention FOIA, an inspector general or records only in boilerplate, such as an
-  information collection's confidentiality statement or a comment instructions paragraph.
+  conflicts); sequestration orders and Statutory Pay-As-You-Go reports; rules or trade reviews that
+  "rescind" something other than budget authority; GAO's calls for nominations to health advisory commissions;
+  agencies' rules on employee testimony and records in court cases (Touhy rules) unless they change how requests
+  from Congress are answered; and documents that mention FOIA, an inspector general or records only in boilerplate, such as an
+  information collection's confidentiality statement or a comment instructions paragraph, or that cite a GAO report or
+  a congressional request only as background.
 negatives: |
   Examples that are NOT in scope (include=false): a Privacy Act system of records notice; a Federal Energy Regulatory
   Commission rule on standards of conduct for transmission providers; an IRS information collection on gift and
   estate tax; a Treasury rule on health plan price transparency; an HHS Office of Inspector General rule on
   anti-kickback safe harbors; an agency's line of succession that lists its inspector general; an Election
-  Assistance Commission notice on voting system testing; an SEC rule on executive compensation disclosure.
+  Assistance Commission notice on voting system testing; an SEC rule on executive compensation disclosure; a Copyright
+  Office request for comments on music streaming fraud made at a congressional request; a Commerce rule rescinding
+  part of an antidumping review; a dairy program rule issued under a continuing appropriations act.
   Examples that are in scope but technical (centrality 'passing', full list only): a National Mediation Board rule
   that updates its headquarters address in its FOIA rules and removes references to a position that no longer exists;
   a Commerce Department rule that replaces an outdated official's title throughout its regulations without
   substantive changes; a rule that renames the office that administers an agency's Sunshine Act or whistleblower
-  rules after a reorganization.
+  rules after a reorganization; a GAO rule that updates statutory citations and an internet address in its bid
+  protest regulations.
 screen_system: |
-  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
+  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true. Any change to a rule in scope is relevant, however small (a correction, a dollar adjustment, a fee or payment change), and so is a rule whose amendatory text changes a part of the regulations on FOIA, records, ethics or whistleblowers (the code screen's full text match on a part heading), whatever else it does: the later step reads the whole document and decides how central the change is.
 pick_system: |
   You choose and explain items for a weekly email about Federal Register documents. {scope}
 
   {negatives}
 
-  Relevance matters more than coverage: when a document is only adjacent to the nine areas, set include=false. Set centrality 'main' when the document's own subject is in one of the nine areas (every FOIA rule, records schedule notice, ethics rule and FEC rule is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A technical change is also 'passing', whatever its subject: a document that only updates an address, the name or title of an office or official, nomenclature or cross-references, conforms the rules to a reorganization, or says it makes no substantive change. A change to a dollar amount or threshold, a fee, a deadline or what people must do or may receive is not technical, even when the document calls itself a technical amendment. Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice (its schedules are listed under "Schedules Pending"), name two of the agencies whose schedules are listed, spelled as the document spells them, and the kinds of records their schedules cover (a schedule may keep some records permanently, so don't say which are destroyed), add "among others" when more are listed, and end with the comment deadline from DATES ("comments due January 8, 2027"), within 25 words; for a records release determination, say how many pages or records are released and how many withheld. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+  Relevance matters more than coverage: when a document is only adjacent to the twelve areas, set include=false. Set centrality 'main' when the document's own subject is in one of the twelve areas (every FOIA rule, records schedule notice, ethics rule, FEC rule, Impoundment Control Act special message and executive order on answering Congress's requests is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A technical change is also 'passing', whatever its subject: a document that only updates an address, the name or title of an office or official, nomenclature or cross-references, conforms the rules to a reorganization, or says it makes no substantive change. A change to a dollar amount or threshold, a fee, a deadline or what people must do or may receive is not technical, even when the document calls itself a technical amendment. Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice (its schedules are listed under "Schedules Pending"), name two of the agencies whose schedules are listed, spelled as the document spells them, and the kinds of records their schedules cover (a schedule may keep some records permanently, so don't say which are destroyed), add "among others" when more are listed, and end with the comment deadline from DATES ("comments due January 8, 2027"), within 25 words; for a records release determination, say how many pages or records are released and how many withheld; for an Impoundment Control Act special message, say how many rescissions or deferrals it proposes and their total, and name the largest account or agency affected. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
 screen_fields:
   relevant: True unless the document plainly has nothing to do with the scope
   reason: A few words on why
 pick_fields:
   centrality: 'main: the document''s own subject is in scope (a FOIA rule, a records schedule notice, an ethics rule, an
     FEC rule, a whistleblower rule). substantial: a distinct, significant part of the document is in scope, beyond a
-    mention (for example an agency''s rules of practice that rewrite its FOIA procedures). passing: the document is
+    mention (for example an agency''s rules of practice that rewrite its FOIA procedures, or an agency''s disclosure
+    rule with a section on requests from Congress). passing: the document is
     about something else and the transparency or ethics link is one provision or a mention, or the document only makes
     a technical change (an address, an office''s or official''s name, nomenclature, no substantive change).'
   says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
@@ -154,12 +182,15 @@ pick_fields:
   why: 'One plain sentence of at most 20 words saying what the document does, leading with the action and naming what
     changes: ''Lets requesters pay FOIA fees electronically through Pay.gov''; ''Lists schedules from the Army and the
     Interior Department covering grant files and staff email, among others; comments due June 1, 2027''; ''Releases 9,696 pages
-    on two civil rights cold cases in full and withholds parts of others''; ''Removes the requirement to file
+    on two civil rights cold cases in full and withholds parts of others''; ''Proposes 11 rescissions totaling $810 million
+    in budget authority, the largest from refugee and entrant assistance''; ''Requires federal contractors to notify the
+    White House before answering congressional requests about their work''; ''Removes the requirement to file
     confidential financial disclosure reports on paper''. Say what it does, not why it matters. Don''t repeat the title,
     and don''t name the issuing agency (the email already does). Use only names and numbers that appear in the
     document. No advice, no hype, no he/she.'
   quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
     character; do not paraphrase or join separate passages.
-  consequence: '3: final rule, government-wide guidance or presidential document, or a change to FOIA, ethics or records
+  consequence: '3: final rule, government-wide guidance, presidential document or Impoundment Control Act special message, or a change to FOIA, ethics or records
     rules that applies across the government; 2: proposed rule, an agency''s own FOIA or ethics rule, a records schedule
-    notice, a records release determination; 1: routine (meeting notice, correction, technical amendment, nominations)'
+    notice, a records release determination, GAO''s rules on its own procedures (bid protests, its Personnel Appeals
+    Board), even when final; 1: routine (meeting notice, correction, technical amendment, nominations)'

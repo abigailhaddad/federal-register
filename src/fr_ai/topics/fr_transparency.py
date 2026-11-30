@@ -1,13 +1,17 @@
 """The regex screen for fr-transparency (name and prompts in config/fr-transparency.yaml).
 
-The topic is government transparency and ethics: FOIA and other rules on public access to agency records, open
-government and government data, federal records management (including NARA's notices of agencies' proposed records
-schedules), classification and declassification, whistleblower protections, inspectors general, executive branch
-ethics (OGE, financial disclosure, conflicts of interest, gifts, the Hatch Act, agencies' supplemental ethics rules),
-lobbying and foreign agents registration, and campaign finance (the FEC). Documents from the Office of Government
-Ethics, the FEC, the National Archives, the Civil Rights Cold Case Records Review Board, CIGIE and the Office of
-Special Counsel always pass; any other agency's document passes when its title, abstract or action line names one of
-these subjects. The screen does not read the full text.
+The topic is transparency, ethics and congressional capacity: FOIA and other rules on public access to agency
+records, open government and government data, federal records management (including NARA's notices of agencies'
+proposed records schedules), classification and declassification, whistleblower protections, inspectors general,
+executive branch ethics (OGE, financial disclosure, conflicts of interest, gifts, the Hatch Act, agencies'
+supplemental ethics rules), lobbying and foreign agents registration, campaign finance (the FEC), and the executive
+branch's side of Congress's power of the purse and oversight: the President's special messages under the Impoundment
+Control Act, apportionment and impoundment of appropriated funds, executive orders and agency actions on answering
+Congress's requests for information, and GAO and the legislative branch's information agencies (GPO and the Federal
+Depository Library Program, the Library of Congress's legislative information, CRS, CBO). Documents from the Office of
+Government Ethics, the FEC, the National Archives, the Civil Rights Cold Case Records Review Board, CIGIE, the Office
+of Special Counsel, GAO and GPO always pass; any other agency's document passes when its title, abstract or action
+line names one of these subjects. The screen reads the full text only for the part headings and phrases in FULL_TEXT.
 
 Routine or out-of-scope documents pass but go to the full list only, without a model call (FULL_LIST_ONLY):
 information collections, Sunshine Act meeting notices, Senior Executive Service performance review board lists,
@@ -61,6 +65,34 @@ GROUPS: dict[str, list[str]] = {
         r"contribution limits?", r"independent expenditures?", r"electioneering communications?", r"political committees?",
         r"52 U\.?S\.?C\.? 30\d{3}",
     ],
+    # The power of the purse: the President's special messages under the Impoundment Control Act (proposed
+    # rescissions and deferrals; OMB published one on Sep 30, 2026, 2026-19965) and apportionment or impoundment of
+    # appropriated funds. Not the bare word "impoundment" (dams, coal ash ponds) or "rescission" (trade reviews, rules
+    # rescinded) or "apportionment" (fishing quotas, tax deductions).
+    "impoundment": [
+        r"Impoundment Control", r"Congressional Budget and Impoundment", r"impoundment of (?:appropriated |federal )?funds",
+        r"rescissions? (?:of budget authority|proposals?)", r"proposed rescissions? of (?:budget authority|funds)",
+        r"\bdeferrals? of budget authority", r"special messages? (?:from|of) the President", r"pocket rescission",
+        r"apportion(?:ment|ed|ing)? (?:of )?(?:appropriated|appropriations|budget authority)", r"2 U\.S\.C\.? 68[1-8]\b",
+    ],
+    # Congress's oversight and its access to executive branch information: executive orders, memoranda and agency
+    # rules on how agencies, officials or contractors answer congressional requests (EO 14439, Nov 25, 2026,
+    # 2026-24114, requires contractors to notify the White House before answering one).
+    "congress_oversight": [
+        r"executive privilege", r"Executive'?s Privileges?", r"congressional (?:requests?|inquir|oversight|subpoenas?|investigations?|testimony)",
+        r"requests? (?:from|by) (?:Members of |committees of )?(?:the )?Congress", r"(?:respond|responses?|responding) to (?:requests from )?(?:the )?Congress\b",
+        r"testimony before (?:the )?Congress",
+        # not an appropriations act's name ("Continuing Appropriations, Agriculture, Legislative Branch, ...", 2026-03985)
+        r"legislative branch(?!,| appropriations)",
+    ],
+    # GAO and the legislative branch's information agencies: GAO and the Comptroller General, GPO (GovInfo and the
+    # Federal Depository Library Program), Congress.gov, CRS and CBO. The Library of Congress as a whole is not listed:
+    # its documents are almost all the Copyright Office's.
+    "legislative_agencies": [
+        r"Government Accountability Office", r"Comptroller General", r"\bGAO\b", r"Government Publishing Office",
+        r"Depository Librar", r"\bFDLP\b", r"\bgovinfo\b", r"Congress\.gov", r"Congressional Research Service",
+        r"Congressional Budget Office",
+    ],
 }
 
 # Agencies whose documents always pass.
@@ -71,6 +103,8 @@ AGENCIES = [
     "Civil Rights Cold Case Records Review Board",
     "Council of the Inspectors General on Integrity and Efficiency",
     "Special Counsel Office",
+    "Government Accountability Office",
+    "Government Publishing Office",
 ]
 
 RINS: list[str] = []
@@ -88,6 +122,12 @@ PART_HEADINGS = [
 ]
 FULL_TEXT: list[tuple[str, str, int, bool]] = [
     (h, r"PART\s+\d+[a-zA-Z]?\s*--\s*(?:[A-Z,;:'\s]{0,60}?\b)?" + h.replace(" ", r"\s+"), 1, True) for h in PART_HEADINGS
+] + [
+    # Phrases rare enough to read in the full text of any document: an executive order has no abstract, and its
+    # title need not say what it does. In Jan-Nov 2026 each phrase appeared in one document only (the Impoundment
+    # Control Act in 2026-19965; executive privilege in EO 14439, 2026-24114).
+    ("Impoundment Control Act", r"Impoundment\s+Control\s+Act", 1, False),
+    ("executive privilege", r"executive\s+privilege", 1, False),
 ]
 
 # Routine or out-of-scope documents: they pass, but go to the full list only. Matched on the title.
@@ -96,6 +136,9 @@ FULL_LIST_ONLY = [
     r"Paperwork Reduction Act", r"Performance Review Boards?", r"Self-Regulatory Organizations",
     r"^(?!.*Government in the Sunshine).*?(Sunshine Act)",
     r"^(?!.*(?:Freedom of Information|FOIA)).*?(Privacy Act|Matching Program|Systems? of Records)",
+    # GPO's Depository Library Council meeting notices (2026-02937, the only FDLP document of Jan-Nov 2026; GPO does
+    # not publish depository designations in the Federal Register). Changes to the program itself still go to Claude.
+    r"Depository Library Council (Meeting)",
 ]
 
 # Technical changes: a rule that only updates an address, an office's or official's name, or nomenclature, and says
@@ -105,18 +148,31 @@ FULL_LIST_ONLY = [
 # line's "technical amendments" alone: OGE uses it for rules that raise dollar thresholds (2026-21997), which go to
 # Claude. Technical changes these words miss are left to Claude (the pick prompt makes them 'passing').
 TECHNICAL = {
-    "title": [r"Change of Address", r"Address Change", r"Nomenclature", r"Technical Amendments?"],
+    # "Update to Statutory Citations and Internet Address": GAO's bid protest rule of Nov 13, 2026 (2026-23168)
+    "title": [r"Change of Address", r"Address Change", r"Nomenclature", r"Technical Amendments?",
+              r"Statutory Citations and Internet Address"],
     "abstract": [r"nomenclature changes?", r"\b(?:no|without (?:making )?any) substantive changes?", r"non-?substantive",
                  r"editorial in nature"],
 }
 _TECHNICAL = {f: [re.compile(p, re.I) for p in ps] for f, ps in TECHNICAL.items()}
 
 
+# GAO's calls for nominations to the health advisory bodies whose members the Comptroller General appoints (MedPAC,
+# PCORI's board, PTAC: 2026-00282, 2026-06303, 2026-11457). GAO documents always pass the screen; these are routine
+# and not about Congress's oversight of the executive, so they go to the full list only.
+_GAO_NOMINATIONS = re.compile(r"\bNominations\b", re.I)
+
+
 def routine_reason(doc: dict) -> str | None:
     """The words of the title or abstract that mark a technical change (full list only), or None. Read by
-    screen.routine() before the FULL_LIST_ONLY title patterns; a title those match keeps their words in the full list."""
+    screen.routine() before the FULL_LIST_ONLY title patterns; a title those match keeps their words in the full list.
+    Also GAO's calls for nominations (the word 'Nominations')."""
     if any(re.search(p, doc.get("title") or "", re.I) for p in FULL_LIST_ONLY):
         return None
+    if "Government Accountability Office" in (doc.get("agency_names") or []):
+        m = _GAO_NOMINATIONS.search(doc.get("title") or "")
+        if m:
+            return m.group(0)
     for field, regs in _TECHNICAL.items():
         text = " ".join((doc.get(field) or "").split())   # abstracts wrap mid-phrase
         for rx in regs:
@@ -170,6 +226,7 @@ EXPLORE: dict[str, str] = {
     "oversight": r"oversight|accountab",
     "misconduct": r"misconduct|fraud, waste|\bwaste\b",
     "political": r"\bpolitical\b|\belection",
+    "congress": r"\bCongress\b|congressional|appropriat",
 }
 EXPLORE_SAMPLE = 10
 CONTROL_SAMPLE = 4

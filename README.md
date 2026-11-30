@@ -28,7 +28,7 @@ The same code runs other Federal Register topics, each from its own `config/<slu
 - Federal workforce in the Federal Register (tag `Federal workforce`): [`config/fr-workforce.yaml`](config/fr-workforce.yaml), [`src/fr_ai/topics/fr_workforce.py`](src/fr_ai/topics/fr_workforce.py), [methods](methods/fr-workforce.md)
 - Privacy Act in the Federal Register (tag `Privacy Act`): [`config/fr-privacy.yaml`](config/fr-privacy.yaml), [`src/fr_ai/topics/fr_privacy.py`](src/fr_ai/topics/fr_privacy.py), [methods](methods/fr-privacy.md)
 - Paperwork Reduction Act in the Federal Register (tag `Paperwork Reduction Act`): [`config/fr-pra.yaml`](config/fr-pra.yaml), [`src/fr_ai/topics/fr_pra.py`](src/fr_ai/topics/fr_pra.py), [methods](methods/fr-pra.md)
-- Government transparency and ethics in the Federal Register (tag `Government transparency and ethics`): [`config/fr-transparency.yaml`](config/fr-transparency.yaml), [`src/fr_ai/topics/fr_transparency.py`](src/fr_ai/topics/fr_transparency.py), [methods](methods/fr-transparency.md)
+- Transparency, ethics and congressional capacity in the Federal Register (tag `Transparency, ethics and congressional capacity`): [`config/fr-transparency.yaml`](config/fr-transparency.yaml), [`src/fr_ai/topics/fr_transparency.py`](src/fr_ai/topics/fr_transparency.py), [methods](methods/fr-transparency.md)
 
 ## Running locally
 
