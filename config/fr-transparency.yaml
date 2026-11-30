@@ -1,0 +1,153 @@
+# Prompts and settings for the weekly 'Government transparency and ethics in the Federal Register' email (fr-transparency).
+# Not on the weekly schedule yet (dispatch only, until Abigail approves it). By hand: `fr-ai --topic fr-transparency`.
+# src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
+# {scope} and {negatives} in the system prompts are filled in from the keys of those names.
+# The regex screen is in src/fr_ai/topics/fr_transparency.py.
+name: Government transparency and ethics in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
+tag: Government transparency and ethics   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
+scheduled: false   # off the weekly schedule's matrix until approved; a dispatch can still run it
+patterns: fr_ai.topics.fr_transparency
+lists_dir: lists/fr-transparency
+exploration_log: exploration/fr-transparency.csv
+# How the full list names each screen group of the topic's patterns module ("Matched the screen for ...").
+group_words:
+  foia: FOIA and public access to records
+  open_government: open government
+  records: federal records
+  classification: classification and declassification
+  whistleblowers: whistleblowers
+  inspectors_general: inspectors general
+  ethics: government ethics
+  lobbying: lobbying and foreign agents
+  campaign_finance: campaign finance
+# Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
+text:
+  example_prefix: "[Example] "            # example drafts and test copies
+  subject: "{topic}: week of {week}"
+  sections:                       # document type -> heading, in the order the email lists them
+    Rule: Rules
+    Proposed Rule: Proposed rules
+    Presidential Document: Presidential documents
+    Notice: Notices
+  top_section: Top item          # heading over the opening item
+  other_section: Other documents
+  type_word:
+    Rule: rule
+    Proposed Rule: proposed rule
+    Presidential Document: presidential document
+    Notice: notice
+  type_word_default: document     # a type not listed above is shown lower-cased; with no type at all, this
+  lead_verb:
+    Rule: issued a rule
+    Proposed Rule: proposed a rule
+    Notice: published a notice
+    Presidential Document: published a presidential document
+  lead_verb_default: published a document
+  lead: "{agency} {verb}: {title} ({link}). {why}"
+  lead_comments_due: " Comments are due {date}."
+  lead_takes_effect: " It takes effect {date}."
+  published: published {date}
+  effective: effective {date}
+  comments_due: comments due {date}
+  comments_closed: comments closed {date}
+  full_title: "# Full list, week of {week}"
+  full_failed: "not in the email: Claude's answer failed the checks ({problems})"
+  full_passing: "not in the email: passing mention"
+  full_in_email: "in the email ({centrality})"
+  full_declined: declined by Claude
+  full_dropped: "dropped by the screen model: {reason}"
+  full_unclassified: not classified
+  full_note: " Note: {note}."
+  full_why: " Why: {why}"
+  full_quote: ' Quote: "{quote}"'
+  full_routine: "not in the email: routine notice (title has '{match}')"
+  full_repeat: "not in the email: published again; first published {date} ({number})"
+models:
+  screen: claude-haiku-5-5
+  pick: claude-sonnet-5-5
+prices_per_million_tokens:
+  claude-haiku-5-5:
+    input: 0.1
+    output: 0.5
+  claude-sonnet-5-5:
+    input: 2.0
+    output: 10.0
+weekly_cap_usd: 2.0
+topics:
+- FOIA and public access to records
+- Open government and government data
+- Federal records and records schedules
+- Classification and declassification
+- Whistleblower protections
+- Inspectors general
+- Executive branch ethics
+- Lobbying and foreign agents
+- Campaign finance
+- Transparency and ethics, other
+scope: |
+  The list is "Government transparency and ethics in the Federal Register": documents about how open the federal
+  government is and the rules that keep officials honest.
+  In scope:
+  (1) FOIA: an agency's FOIA regulations (requests, fees, appeals, expedited processing, electronic payment), including
+  a FOIA change made inside a broader rule (a fee rule that also changes how FOIA fees are paid), and notices about
+  FOIA itself, including the FOIA Advisory Committee and the Chief FOIA Officers Council;
+  (2) open government and government data: open government plans, the OPEN Government Data Act and the Evidence Act,
+  rules implementing the Government in the Sunshine Act or the Federal Advisory Committee Act;
+  (3) federal records: records management rules and guidance, the General Records Schedule, the National Archives'
+  notices of agencies' proposed records schedules (requests to dispose of records, open for public comment), and
+  presidential records;
+  (4) classification and declassification: classified national security information, declassification and release
+  reviews (including the Civil Rights Cold Case Records Review Board's determinations on releasing records), and
+  controlled unclassified information;
+  (5) whistleblower protections and whistleblower programs, for federal employees, contractors or the public;
+  (6) inspectors general: their rules, authority and independence, and the Council of the Inspectors General on
+  Integrity and Efficiency;
+  (7) executive branch ethics: Office of Government Ethics rules and guidance, public and confidential financial
+  disclosure, conflicts of interest, gifts, post-employment and revolving door limits, impartiality and recusal, the
+  Hatch Act, and agencies' supplemental standards of ethical conduct for their employees;
+  (8) lobbying disclosure and restrictions, and foreign agents registration (FARA);
+  (9) campaign finance: Federal Election Commission rules, enforcement procedures and notices, and other agencies'
+  rules on political contributions (pay-to-play).
+  Out of scope: Privacy Act system of records notices, matching programs and Privacy Act exemption rules (a separate
+  list covers them); Sunshine Act notices announcing an agency's own meetings; election administration and voting
+  equipment; disclosure rules for private companies (securities, health plan price transparency, consumer finance);
+  health-care fraud rules from an Office of Inspector General (anti-kickback safe harbors, exclusions); conflict of
+  interest rules for regulated industries (swap dealers, utilities, broker-dealers, contractors' organizational
+  conflicts); and documents that mention FOIA, an inspector general or records only in boilerplate, such as an
+  information collection's confidentiality statement or a comment instructions paragraph.
+negatives: |
+  Examples that are NOT in scope (include=false): a Privacy Act system of records notice; a Federal Energy Regulatory
+  Commission rule on standards of conduct for transmission providers; an IRS information collection on gift and
+  estate tax; a Treasury rule on health plan price transparency; an HHS Office of Inspector General rule on
+  anti-kickback safe harbors; an agency's line of succession that lists its inspector general; an Election
+  Assistance Commission notice on voting system testing; an SEC rule on executive compensation disclosure.
+screen_system: |
+  You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
+pick_system: |
+  You choose and explain items for a weekly email about Federal Register documents. {scope}
+
+  {negatives}
+
+  Relevance matters more than coverage: when a document is only adjacent to the nine areas, set include=false. Set centrality 'main' when the document's own subject is in one of the nine areas (every FOIA rule, records schedule notice, ethics rule and FEC rule is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice, name the agencies whose schedules are listed and the kinds of records they propose to destroy; for a records release determination, say how many pages or records are released and how many withheld. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+screen_fields:
+  relevant: True unless the document plainly has nothing to do with the scope
+  reason: A few words on why
+pick_fields:
+  centrality: 'main: the document''s own subject is in scope (a FOIA rule, a records schedule notice, an ethics rule, an
+    FEC rule, a whistleblower rule). substantial: a distinct, significant part of the document is in scope, beyond a
+    mention (for example an agency''s rules of practice that rewrite its FOIA procedures). passing: the document is
+    about something else and the transparency or ethics link is one provision or a mention.'
+  says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
+    notice or a title-only listing).
+  why: 'One plain sentence of at most 20 words saying what the document does, leading with the action and naming what
+    changes: ''Lets requesters pay FOIA fees electronically through Pay.gov''; ''Lists records schedules from the Army
+    and the Interior Department proposing to destroy grant files and email of non-senior staff''; ''Releases 9,696 pages
+    on two civil rights cold cases in full and withholds parts of others''; ''Removes the requirement to file
+    confidential financial disclosure reports on paper''. Say what it does, not why it matters. Don''t repeat the title,
+    and don''t name the issuing agency (the email already does). Use only names and numbers that appear in the
+    document. No advice, no hype, no he/she.'
+  quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
+    character; do not paraphrase or join separate passages.
+  consequence: '3: final rule, government-wide guidance or presidential document, or a change to FOIA, ethics or records
+    rules that applies across the government; 2: proposed rule, an agency''s own FOIA or ethics rule, a records schedule
+    notice, a records release determination; 1: routine (meeting notice, correction, technical amendment, nominations)'

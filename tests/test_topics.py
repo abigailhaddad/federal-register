@@ -3,7 +3,8 @@ hits as expected, and runs on the weekly schedule as its own job.
 
 The screen is checked in a fresh process per topic (FR_TOPIC set), because the package reads a topic's config and
 patterns once at import. Fixtures (tests/fixtures/topics/<slug>.json) are documents from the weeks of Oct 5 to
-Nov 23, 2026, as FederalRegister.gov's API returned them; full text is kept only where it decides the case.
+Nov 23, 2026 (fr-transparency: Sep 1 to Nov 27), as FederalRegister.gov's API returned them; full text is kept only
+where it decides the case.
 """
 import datetime as dt
 import json
@@ -40,7 +41,7 @@ def screen_in_topic(slug: str, fixture: Path) -> dict:
 
 
 def test_the_new_topics():
-    assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-pra", "fr-privacy", "fr-workforce"]
+    assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-pra", "fr-privacy", "fr-transparency", "fr-workforce"]
 
 
 @pytest.mark.parametrize("slug", NEW)
@@ -138,7 +139,9 @@ def test_schedule_runs_every_topic_each_in_its_own_job():
     m = strat["matrix"]["topic"].replace(" ", "")
     sched = m.split("fromJSON('", 1)[1].split("')", 1)[0]
     assert m.startswith("${{github.event_name=='schedule'&&fromJSON('")
-    assert sorted(json.loads(sched)) == config.slugs() and json.loads(sched)[0] == "fr-ai"
+    # a topic with `scheduled: false` in its yaml is dispatch-only (awaiting approval): listed as an option, not scheduled
+    scheduled = [s for s in config.slugs() if config.load(s).get("scheduled", True)]
+    assert sorted(json.loads(sched)) == scheduled and json.loads(sched)[0] == "fr-ai"
     assert "||fromJSON(format('[\"{0}\"]',inputs.topic||'fr-ai'))}}" in m
     assert on["workflow_dispatch"]["inputs"]["topic"]["default"] == "fr-ai"
     assert set(on["workflow_dispatch"]["inputs"]["topic"]["options"]) == set(config.slugs())
