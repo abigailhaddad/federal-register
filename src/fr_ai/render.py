@@ -185,11 +185,23 @@ def item_md(item: dict, sent: dt.date) -> str:
     return "  \n".join([head(d, p), facts_line(d, sent, item.get("companion")), sentence(p["why"])])
 
 
-def lead_dates(d: dict, sent: dt.date) -> str:
+def says_date(s: str, iso: str | None) -> bool:
+    """Whether a sentence already gives this date ("October 13" or "Oct 13", any year)."""
+    if not iso:
+        return False
+    x = dt.date.fromisoformat(iso)
+    return bool(re.search(rf"\b(?:{x:%B}|{x:%b})\.?\s+{x.day}\b", s or ""))
+
+
+def lead_dates(d: dict, sent: dt.date, why: str = "") -> str:
     """When a rule takes (or took) effect and when comments are due, as the lead says them. A kind with its own
-    wording (text.action_kinds.<kind>.lead_dates) says both at once."""
+    wording (text.action_kinds.<kind>.lead_dates) says both at once. A date Claude's sentence already gives is not said
+    again (2026-23732, Nov 20: "...took effect October 13, 2026, after four comments... It took effect Oct 13, 2026."):
+    the pick rules let the sentence give a date when the document is about that date."""
     e = d.get("effective_on") if d.get("type") == "Rule" else None
     c = deadline(d) if open_comments(d, sent) else None
+    e = None if says_date(why, e) else e
+    c = None if says_date(why, c) else c
     k = action_kind(d) or {}
     if e and c and k.get("lead_dates") and e >= sent.isoformat() and ADVERSE_RX.search(d.get("dates") or ""):
         return k["lead_dates"].format(effective=when(e, d), comments=when(c, d))
@@ -210,7 +222,7 @@ def lead_md(item: dict, sent: dt.date) -> str:
     """The lead: who did what, Claude's sentence, then the effective date and comment deadline when there are, then
     the companion folded into it (run.mark_companions). Every date is shown (until 2026-11-30 a lead with more than one
     number dropped its dates, so the fr-nuclear and fr-ai leads of Nov 16 lost theirs)."""
-    s = lead_plain(item) + lead_dates(item["doc"], sent)
+    s = lead_plain(item) + lead_dates(item["doc"], sent, item["pick"].get("why") or "")
     if item.get("companion"):
         s += TEXT["lead_companion"].format(link=link(item["companion"]))
     return s

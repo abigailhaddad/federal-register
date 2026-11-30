@@ -318,3 +318,43 @@ def test_acronym_in_parentheses_does_not_count_toward_the_length():
     p = classify.Pick(include=True, topic=classify.TOPICS[0], centrality="main", says_what_it_does=True,
                       consequence=2, why=why, quote=why[:80].rsplit(" ", 1)[0])
     assert not any("longer than 25" in x for x in classify.check_pick(p, d))
+
+
+# A date Claude's sentence already gives isn't said again in the lead (2026-23732, fr-workforce, Nov 20)
+def test_lead_does_not_repeat_a_date_the_sentence_gives():
+    opm = [{"name": "Personnel Management Office", "id": 1, "parent_id": None}]
+    d = doc("2026-23732", "Rule", "Updates and Amendments to the Civil Service Rules", opm, action="Final rule.",
+            publication_date="2026-11-20", effective_on="2026-10-13")
+    s = lead(item(d, why="Confirms the rule removing or updating obsolete Civil Service Rules provisions took effect "
+                         "October 13, 2026, after four comments, none significant and adverse."))
+    assert "took effect October 13, 2026" in s and "It took effect" not in s and "Oct 13" not in s
+    assert lead(item(d, why="Removes obsolete Civil Service Rules provisions.")).endswith(" It took effect Oct 13, 2026.")
+    s = lead(item(dfr(), why="Cuts the committee's functions; comments are due December 17, 2026."))
+    assert s.endswith(" It takes effect Feb 1, 2027.") and "Comments are due" not in s
+
+
+# No comments_close_on in the API: the deadline comes from a DATES sentence that asks for comments, sets a deadline
+# right before the date, doesn't open on it, and is the only such date (2026-23620, FMCS Go.gov, Nov 20)
+@pytest.mark.parametrize("number,dates,shown", [
+    ("2026-23620", "DATES: This system of records will be effective without further notice on December 21, 2026 unless "
+     "otherwise revised pursuant to comments received. New routine uses will be effective on December 21, 2026. "
+     "Comments must be received on or before December 21, 2026.", "2026-12-21"),
+    ("2026-20838", "DATES: ATF encourages comments on this information collection. You may submit written comments "
+     "until midnight on December 14, 2026.", "2026-12-14"),
+    # an effective date with "unless ... comments" is not a deadline
+    ("2026-20827", "DATES: This modified system of records will go into effect without further notice on October 13, "
+     "2026, unless otherwise revised pursuant to comments received.", None),
+    # objections and hearing requests are not comments
+    ("2026-23667", "DATES: This rule is effective on November 20, 2026. Objections and requests for hearings must be "
+     "received on or before January 19, 2027.", None),
+    # two deadlines: left out
+    ("2026-21948", "DATES: Comments on the budget must be received on or before November 12, 2026. Written statements "
+     "must be received on or before November 30, 2026.", None),
+    ("2026-24107", "DATES: Comments may be submitted beginning November 30, 2026.", None),
+])
+def test_deadline_from_dates_when_the_api_has_none(number, dates, shown):
+    d = doc(number, "Notice", "T", NRC, publication_date="2026-09-20", full_text=dates + "\n\nADDRESSES: x")
+    c, note = facts.comment_deadline(d)
+    assert c == shown
+    if shown:
+        assert "used " + shown in note and f"comments due {render.when(shown, d)}" in render.facts_line(d, SENT)

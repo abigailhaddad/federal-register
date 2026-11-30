@@ -331,7 +331,48 @@ def comment_deadline(doc: dict) -> tuple[str | None, str | None]:
     if c and deadline_supported(doc, c) is False:
         return None, (f"comments_close_on {c} is not given as a comment or response deadline in the document's "
                       f"DATES text; deadline left out")
+    if not doc.get("comments_close_on"):
+        return deadline_from_dates(doc)
     return c, note
+
+
+# Words just before a date that make it a deadline ("received on or before December 21, 2026"; "until midnight on");
+# not "will go into effect without further notice on October 13, 2026, unless ... comments" (2026-20827)
+DEADLINE_RX = re.compile(r"\b(?:by|before|no later than|not later than|until|due|deadline|close[sd]?|received|"
+                         r"submitted|on or before)\b", re.I)
+
+
+# For a deadline taken from the DATES text, comments themselves: not objections, protests or hearing requests, which
+# pesticide tolerance rules and land notices give dates for and the email would mislabel "comments due".
+ASKS_COMMENT_RX = re.compile(r"\bcomment|\brespons|\binput\b|\bfeedback\b|\bviews\b|\bstatements?\b", re.I)
+
+
+def deadline_from_dates(doc: dict) -> tuple[str | None, str | None]:
+    """When the API has no comments_close_on: the date (month, day and year) of a DATES sentence that passes the
+    deadline_supported() test, says by/before/due..., doesn't open on the date, and falls on or after publication
+    (2026-23620: "Comments must be received on or before December 21, 2026", API field empty). Only when the DATES
+    text gives exactly one such date; two (comments and reply comments, say) are left out. The by/before/due words must
+    come right before the date."""
+    text, p = dates_text(doc), doc.get("publication_date") or ""
+    if not text or not re.search(r"\bDATES?:", doc.get("full_text") or ""):
+        return None, None
+    found, used = set(), {}
+    for m in DATE_RX.finditer(text):
+        try:
+            d = dt.date(int(m.group(3)), MONTHS.index(m.group(1)) + 1, int(m.group(2))).isoformat()
+        except ValueError:
+            continue
+        clause = _clause(text, m.start(), m.end())
+        before = text[max(0, m.start() - 45): m.start()]
+        if d >= p and ASKS_COMMENT_RX.search(clause) and DEADLINE_RX.search(before) and not OPENS_RX.search(before):
+            found.add(d)
+            used[d] = clause
+    if len(found) == 1:
+        d = found.pop()
+        return d, f"no comments_close_on in the API; used {d} from the document's DATES section"
+    if found:
+        return None, f"no comments_close_on in the API; DATES gives several deadlines ({', '.join(sorted(found))}); left out"
+    return None, None
 
 
 def _api_deadline(doc: dict) -> tuple[str | None, str | None]:
