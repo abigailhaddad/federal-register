@@ -12,8 +12,11 @@ these subjects. The screen does not read the full text.
 Routine or out-of-scope documents pass but go to the full list only, without a model call (FULL_LIST_ONLY):
 information collections, Sunshine Act meeting notices, Senior Executive Service performance review board lists,
 self-regulatory organization filings, and Privacy Act system of records and matching program notices (those are
-fr-privacy's; a FOIA and Privacy Act rule still goes to Claude). Patterns are case-insensitive.
+fr-privacy's; a FOIA and Privacy Act rule still goes to Claude). So do technical changes whose title or abstract says
+so (routine_reason: a change of address, nomenclature, "no substantive changes"). Patterns are case-insensitive.
 """
+import re
+
 
 FIELDS = ["title", "abstract", "action"]
 
@@ -94,6 +97,33 @@ FULL_LIST_ONLY = [
     r"^(?!.*Government in the Sunshine).*?(Sunshine Act)",
     r"^(?!.*(?:Freedom of Information|FOIA)).*?(Privacy Act|Matching Program|Systems? of Records)",
 ]
+
+# Technical changes: a rule that only updates an address, an office's or official's name, or nomenclature, and says
+# so in its title or abstract. They go to the full list only (routine_reason). Examples: the National Mediation
+# Board's "Change of Address; Technical Amendment" to its FOIA rules (2026-21851) and Commerce's "Nomenclature Change
+# Related to Assistant General Counsel Titles" ("without making any substantive changes", 2026-22463). Not the action
+# line's "technical amendments" alone: OGE uses it for rules that raise dollar thresholds (2026-21997), which go to
+# Claude. Technical changes these words miss are left to Claude (the pick prompt makes them 'passing').
+TECHNICAL = {
+    "title": [r"Change of Address", r"Address Change", r"Nomenclature", r"Technical Amendments?"],
+    "abstract": [r"nomenclature changes?", r"\b(?:no|without (?:making )?any) substantive changes?", r"non-?substantive",
+                 r"editorial in nature"],
+}
+_TECHNICAL = {f: [re.compile(p, re.I) for p in ps] for f, ps in TECHNICAL.items()}
+
+
+def routine_reason(doc: dict) -> str | None:
+    """The words of the title or abstract that mark a technical change (full list only), or None. Read by
+    screen.routine() before the FULL_LIST_ONLY title patterns; a title those match keeps their words in the full list."""
+    if any(re.search(p, doc.get("title") or "", re.I) for p in FULL_LIST_ONLY):
+        return None
+    for field, regs in _TECHNICAL.items():
+        text = " ".join((doc.get(field) or "").split())   # abstracts wrap mid-phrase
+        for rx in regs:
+            m = rx.search(text)
+            if m:
+                return m.group(0)
+    return None
 
 
 EXPLORE: dict[str, str] = {

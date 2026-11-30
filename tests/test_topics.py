@@ -40,6 +40,43 @@ def screen_in_topic(slug: str, fixture: Path) -> dict:
     return json.loads(r.stdout)
 
 
+ROUTINE_SCRIPT = """
+import json, sys
+from fr_ai import screen
+print(json.dumps({e["doc"]["document_number"]: screen.routine(e["doc"]) for e in json.load(open(sys.argv[1]))}))
+"""
+
+
+def test_transparency_technical_changes_go_to_the_full_list(tmp_path):
+    """Technical FOIA, records and ethics changes stay out of the fr-transparency email (Abigail, 2026-11-30): a
+    title or abstract that says so sends the rule to the full list without a model call. 2026-22463 (Commerce,
+    nomenclature) fails the screen, so this calls screen.routine() directly; Claude sees it only as an exploration
+    sample, where the pick prompt makes a technical change 'passing'. OGE's 'technical amendments' that raise gift
+    thresholds (2026-21997) or rename a component (2026-21059), and the FEC's dollar corrections (2026-22402), still
+    go to Claude."""
+    docs = json.loads((ROOT / "tests" / "fixtures" / "topics" / "fr-transparency.json").read_text())
+    # A title the FULL_LIST_ONLY patterns match keeps their words (OSC's 2026-01142 collection says "No substantive
+    # changes" in its abstract; the full list should still say 'Information Collection').
+    docs.append({"doc": {"document_number": "X-1", "title": "Agency Information Collection; Request for Public Comment",
+                         "abstract": "No substantive changes have been made to the form."}})
+    fixture = tmp_path / "docs.json"
+    fixture.write_text(json.dumps(docs))
+    env = {**os.environ, "FR_TOPIC": "fr-transparency", "PYTHONPATH": str(ROOT / "src")}
+    r = subprocess.run([sys.executable, "-c", ROUTINE_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
+                       check=True)
+    got = json.loads(r.stdout)
+    assert got["2026-21851"] == "Change of Address"            # NMB FOIA address update
+    assert got["2026-22463"] == "Nomenclature"                 # Commerce official's title, "without making any substantive changes"
+    assert got["2026-18353"] == "Technical Amendments"         # FMSHRC Sunshine Act office renamed
+    assert got["2026-17815"] == "Technical Amendments"         # FBI whistleblower rules conformed to a reorganization
+    assert got["X-1"] == "Information Collection" and got["2026-23203"] == "Information Collection"
+    for n in ("2026-21997", "2026-21059", "2026-22402", "2026-22165", "2026-19448"):
+        assert got[n] is None, n
+    c = config.load("fr-transparency")
+    assert "technical" in c["text"]["full_routine"] and "technical" in c["text"]["full_passing"]
+    assert "technical change is also 'passing'" in c["pick_system"]
+
+
 def test_the_new_topics():
     assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-pra", "fr-privacy", "fr-transparency", "fr-workforce"]
 

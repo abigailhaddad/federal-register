@@ -1,5 +1,5 @@
 # Prompts and settings for the weekly 'Government transparency and ethics in the Federal Register' email (fr-transparency).
-# Not on the weekly schedule yet (dispatch only, until Abigail approves it). By hand: `fr-ai --topic fr-transparency`.
+# On the weekly schedule. By hand: `fr-ai --topic fr-transparency`.
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_transparency.py.
@@ -51,7 +51,7 @@ text:
   comments_closed: comments closed {date}
   full_title: "# Full list, week of {week}"
   full_failed: "not in the email: Claude's answer failed the checks ({problems})"
-  full_passing: "not in the email: passing mention"
+  full_passing: "not in the email: passing mention or technical change"
   full_in_email: "in the email ({centrality})"
   full_declined: declined by Claude
   full_dropped: "dropped by the screen model: {reason}"
@@ -59,7 +59,7 @@ text:
   full_note: " Note: {note}."
   full_why: " Why: {why}"
   full_quote: ' Quote: "{quote}"'
-  full_routine: "not in the email: routine notice (title has '{match}')"
+  full_routine: "not in the email: routine or technical ('{match}')"
   full_repeat: "not in the email: published again; first published {date} ({number})"
 models:
   screen: claude-haiku-5-5
@@ -120,6 +120,11 @@ negatives: |
   estate tax; a Treasury rule on health plan price transparency; an HHS Office of Inspector General rule on
   anti-kickback safe harbors; an agency's line of succession that lists its inspector general; an Election
   Assistance Commission notice on voting system testing; an SEC rule on executive compensation disclosure.
+  Examples that are in scope but technical (centrality 'passing', full list only): a National Mediation Board rule
+  that updates its headquarters address in its FOIA rules and removes references to a position that no longer exists;
+  a Commerce Department rule that replaces an outdated official's title throughout its regulations without
+  substantive changes; a rule that renames the office that administers an agency's Sunshine Act or whistleblower
+  rules after a reorganization.
 screen_system: |
   You screen Federal Register documents for a weekly email. {scope} Say relevant=false only when the document plainly has nothing to do with this scope; when unsure, say true.
 pick_system: |
@@ -127,7 +132,7 @@ pick_system: |
 
   {negatives}
 
-  Relevance matters more than coverage: when a document is only adjacent to the nine areas, set include=false. Set centrality 'main' when the document's own subject is in one of the nine areas (every FOIA rule, records schedule notice, ethics rule and FEC rule is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice, name the agencies whose schedules are listed and the kinds of records they propose to destroy; for a records release determination, say how many pages or records are released and how many withheld. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
+  Relevance matters more than coverage: when a document is only adjacent to the nine areas, set include=false. Set centrality 'main' when the document's own subject is in one of the nine areas (every FOIA rule, records schedule notice, ethics rule and FEC rule is 'main'), 'substantial' when a distinct, significant part of it is, and 'passing' when the link is a mention or one minor provision (passing items are left out of the email). A technical change is also 'passing', whatever its subject: a document that only updates an address, the name or title of an office or official, nomenclature or cross-references, conforms the rules to a reorganization, or says it makes no substantive change. A change to a dollar amount or threshold, a fee, a deadline or what people must do or may receive is not technical, even when the document calls itself a technical amendment. Many notices share the same title, so the sentence carries what tells them apart: for a records schedule notice, name the agencies whose schedules are listed and the kinds of records they propose to destroy; for a records release determination, say how many pages or records are released and how many withheld. Write the sentence in plain words, as facts about what the document does, starting with a verb, without naming the issuing agency. The quote must be copied exactly from the document text given.
 screen_fields:
   relevant: True unless the document plainly has nothing to do with the scope
   reason: A few words on why
@@ -135,7 +140,8 @@ pick_fields:
   centrality: 'main: the document''s own subject is in scope (a FOIA rule, a records schedule notice, an ethics rule, an
     FEC rule, a whistleblower rule). substantial: a distinct, significant part of the document is in scope, beyond a
     mention (for example an agency''s rules of practice that rewrite its FOIA procedures). passing: the document is
-    about something else and the transparency or ethics link is one provision or a mention.'
+    about something else and the transparency or ethics link is one provision or a mention, or the document only makes
+    a technical change (an address, an office''s or official''s name, nomenclature, no substantive change).'
   says_what_it_does: False if the document text given is too thin to say concretely what it does (for example a bare meeting
     notice or a title-only listing).
   why: 'One plain sentence of at most 20 words saying what the document does, leading with the action and naming what
