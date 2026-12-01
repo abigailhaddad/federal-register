@@ -43,8 +43,8 @@ def test_build_with_fake_model(monkeypatch):
     assert all(b.index("**Notices**") < b.index(f") {t}  \n") for t in shown)
     assert "[explore]" in e["full_list"]
     # the limit of two is said in the email with its numbers, and each one left out says why in the full list
-    assert "Shown from documents found outside the usual keyword search: 2 of 10. The rest are in this week's full list." in b
-    assert e["full_list"].count("not in the email: found outside the usual search, past the 2 such documents") == 8
+    assert "8 more documents on this topic are not in the email; they are in this week's full list." in b
+    assert e["full_list"].count("left out of the email: over its limit for these") == 8
     assert m["explored_eligible"] == 10
     assert "- [main] [2026-1](" in e["full_list"] and "Rule: Export Controls on Advanced Computing Items (" in e["full_list"]
     assert "Written with Claude." in b

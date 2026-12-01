@@ -273,7 +273,8 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
             out.append(f"**{heading}**")
             out.extend(item_md(i, sent) for i in sec)
     if explored_total > len(extra):
-        out.append(TEXT["email_explored_more"].format(shown=len(extra), total=explored_total))
+        out.append((TEXT["email_explored_more_one"] if explored_total - len(extra) == 1
+                   else TEXT["email_explored_more"].format(more=explored_total - len(extra))))
     if unread:
         out.append(TEXT["email_unread"].format(n=unread))
     out.append("---\n" + footer(how_url(SLUG), REPO_URL, claude=any_claude))   # the --- line is this repo's own
