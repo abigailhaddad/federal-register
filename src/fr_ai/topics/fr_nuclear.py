@@ -5,8 +5,10 @@ agency's document whose title, abstract or action line is about reactors, nuclea
 fusion energy. The screen does not read the full text.
 
 Routine documents pass but go to the full list only, without a model call (FULL_LIST_ONLY): NRC's biweekly notices
-of license amendments, information collections, Sunshine Act and other meeting notices, performance review boards,
-Privacy Act notices, and anything about nuclear weapons. A notice with the same docket, type and title
+of license amendments, Sunshine Act and other meeting notices, performance review boards, Privacy Act notices, and
+anything about nuclear weapons. So do information collections that only extend, revise or reinstate an approved
+collection; a new collection (NRC's collection for its Sunset Rule, 2026-20354) goes to Claude (routine_reason, from
+info_collections.py). A notice with the same docket, type and title
 as one earlier the same week goes to the full list too (run.mark_repeats); one re-published in a later week is
 listed again, since each email stands alone. Patterns are case-insensitive.
 """
@@ -40,10 +42,13 @@ FULL_TEXT: list[tuple[str, str, int, bool]] = []
 
 # Routine or out-of-scope documents: they pass, but go to the full list only. Matched on the title.
 FULL_LIST_ONLY = [
-    r"Biweekly Notice", r"No Significant Hazards Consideration", r"Information Collection", r"Sunshine Act",
+    r"Biweekly Notice", r"No Significant Hazards Consideration", r"Sunshine Act",
     r"\bMeetings?\b", r"Performance Review Board", r"Advisory Committee on the Medical Uses", r"Privacy Act",
-    r"Submission for OMB Review", r"nuclear weapons?", r"\bSentinel\b", r"\bICBM\b", r"Stockpile",
+    r"nuclear weapons?", r"\bSentinel\b", r"\bICBM\b", r"Stockpile",
 ]
+
+# Information collections: renewals of approved ones go to the full list only; new ones go to Claude.
+from .info_collections import routine_reason  # noqa: E402,F401
 
 # Show a notice re-published within the same week once (same docket, type and title). Earlier weeks never count.
 SAME_WEEK_REPEATS = True

@@ -178,6 +178,59 @@ def test_records_schedule_notices_are_always_in_the_email():
     assert "with a sentence written by code" in got["full"]
 
 
+COLLECTIONS = {
+    # new collections: to Claude (routine() is None)
+    "fr-workforce": {"2026-19042": None, "2026-13443": None, "2026-21375": None, "2026-21378": None,
+                     "2026-21380": None, "2026-13804": None,
+                     # IHS reinstatement (0917-0028) whose summary calls it "a new information collection": fr-pra's
+                     # is_new() reads that as new, so it goes to Claude too
+                     "2026-23468": None,
+                     # renewals of approved collections: full list only, with the title's words
+                     "2026-22224": "Information Collection", "2026-21374": "Information Collection",
+                     "2026-24111": "Information Collection", "2026-23760": "Information Collection",
+                     "2026-23044": "Information Collection",
+                     "2026-22837": "Privacy Act of 1974", "2026-22813": "Performance Review Boards"},
+    "fr-nuclear": {"2026-20354": None, "2026-04527": None,
+                   "2026-02684": None,   # FEMA: "existing information collection in use without an OMB control number"
+                   "2026-21631": "Information Collection", "2026-24158": "Information Collection",
+                   "2026-21373": "Information Collection"},
+    "fr-transparency": {"2026-21765": None, "2026-04300": None,
+                        "2026-21229": "Information Collection", "2026-21262": "Information Collection",
+                        "2026-22672": "Information Collection", "2026-23203": "Information Collection",
+                        "2026-03910": "Submission for OMB Review"},
+    "fr-privacy": {"2026-22129": "Information Collection"},
+}
+
+
+@pytest.mark.parametrize("slug", sorted(COLLECTIONS))
+def test_new_information_collections_reach_claude(slug):
+    """An information collection notice went to the full list on its title alone, so a new OPM survey (the Annual
+    Employee Survey that replaced FEVS, 2026-19042) never reached Claude for fr-workforce, nor ICE's new FOIA request
+    form (2026-21765) for fr-transparency, nor NRC's Sunset Rule collection (2026-20354) for fr-nuclear (2026-12-01).
+    Now only a renewal of an approved collection (fr-pra's test) goes to the full list without a model call."""
+    fixture = ROOT / "tests" / "fixtures" / "topics" / f"{slug}.json"
+    env = {**os.environ, "FR_TOPIC": slug, "PYTHONPATH": str(ROOT / "src")}
+    r = subprocess.run([sys.executable, "-c", ROUTINE_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
+                       check=True)
+    got = json.loads(r.stdout)
+    want = COLLECTIONS[slug]
+    assert {n: got[n] for n in want} == want
+
+
+def test_a_new_collection_still_obeys_the_other_title_patterns(tmp_path):
+    """A new collection whose title also names something the topic leaves out (fr-transparency: Privacy Act notices,
+    which are fr-privacy's) still goes to the full list on that pattern."""
+    doc = {"document_number": "X-2", "type": "Notice", "abstract": "", "action": "",
+           "title": "Agency Information Collection Activities: Privacy Act Request Form",
+           "full_text": "OMB Control Number: 1234-NEW. Type of Review: New collection."}
+    fixture = tmp_path / "docs.json"
+    fixture.write_text(json.dumps([{"doc": doc}]))
+    env = {**os.environ, "FR_TOPIC": "fr-transparency", "PYTHONPATH": str(ROOT / "src")}
+    r = subprocess.run([sys.executable, "-c", ROUTINE_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
+                       check=True)
+    assert json.loads(r.stdout)["X-2"] == "Privacy Act"
+
+
 def test_the_new_topics():
     assert sorted(NEW) == ["fr-nuclear", "fr-permitting", "fr-pra", "fr-privacy", "fr-transparency", "fr-workforce"]
 

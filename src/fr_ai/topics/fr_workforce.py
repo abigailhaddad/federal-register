@@ -5,9 +5,11 @@ Federal Labor Relations Authority, the Office of Special Counsel and the Federal
 pass, plus any agency's document (the President's included) whose title, abstract or action line names a
 civil-service subject. The screen does not read the full text.
 
-Routine documents pass but go to the full list only, without a model call (FULL_LIST_ONLY): information collections
-(OPM's retirement and benefit forms), Privacy Act notices and matching programs, and Senior Executive Service
-performance review board membership lists. Patterns are case-insensitive.
+Routine documents pass but go to the full list only, without a model call (FULL_LIST_ONLY): Privacy Act notices and
+matching programs, and Senior Executive Service performance review board membership lists. So do information
+collections that only extend, revise or reinstate an approved collection (OPM's retirement and benefit forms); a new
+collection, such as OPM's Annual Employee Survey (2026-19042), goes to Claude (routine_reason, from
+info_collections.py). Patterns are case-insensitive.
 """
 
 FIELDS = ["title", "abstract", "action"]
@@ -50,10 +52,10 @@ RINS: list[str] = []
 FULL_TEXT: list[tuple[str, str, int, bool]] = []
 
 # Routine documents: they pass, but go to the full list only. Matched on the title.
-FULL_LIST_ONLY = [
-    r"Information Collection", r"Submission for (?:OMB )?Review", r"Proposals, Submissions, and Approvals",
-    r"Privacy Act of 1974", r"Matching Program", r"Performance Review Boards?",
-]
+FULL_LIST_ONLY = [r"Privacy Act of 1974", r"Matching Program", r"Performance Review Boards?"]
+
+# Information collections: renewals of approved ones go to the full list only; new ones go to Claude.
+from .info_collections import routine_reason  # noqa: E402,F401
 
 
 EXPLORE: dict[str, str] = {

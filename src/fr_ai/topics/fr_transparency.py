@@ -14,12 +14,15 @@ of Special Counsel, GAO and GPO always pass; any other agency's document passes 
 line names one of these subjects. The screen reads the full text only for the part headings and phrases in FULL_TEXT.
 
 Routine or out-of-scope documents pass but go to the full list only, without a model call (FULL_LIST_ONLY):
-information collections, Sunshine Act meeting notices, Senior Executive Service performance review board lists,
+information collections that only extend, revise or reinstate an approved collection (a new one, such as ICE's FOIA
+request form, 2026-21765, goes to Claude: info_collections.py), Sunshine Act meeting notices, Senior Executive Service performance review board lists,
 self-regulatory organization filings, and Privacy Act system of records and matching program notices (those are
 fr-privacy's; a FOIA and Privacy Act rule still goes to Claude). So do technical changes whose title or abstract says
 so (routine_reason: a change of address, nomenclature, "no substantive changes"). Patterns are case-insensitive.
 """
 import re
+
+from . import info_collections
 
 
 FIELDS = ["title", "abstract", "action"]
@@ -132,8 +135,7 @@ FULL_TEXT: list[tuple[str, str, int, bool]] = [
 
 # Routine or out-of-scope documents: they pass, but go to the full list only. Matched on the title.
 FULL_LIST_ONLY = [
-    r"Information Collection", r"Submission for (?:OMB )?Review", r"Proposals, Submissions, and Approvals",
-    r"Paperwork Reduction Act", r"Performance Review Boards?", r"Self-Regulatory Organizations",
+    r"Performance Review Boards?", r"Self-Regulatory Organizations",
     r"^(?!.*Government in the Sunshine).*?(Sunshine Act)",
     r"^(?!.*(?:Freedom of Information|FOIA)).*?(Privacy Act|Matching Program|Systems? of Records)",
     # GPO's Depository Library Council meeting notices (2026-02937, the only FDLP document of Jan-Nov 2026; GPO does
@@ -166,7 +168,10 @@ _GAO_NOMINATIONS = re.compile(r"\bNominations\b", re.I)
 def routine_reason(doc: dict) -> str | None:
     """The words of the title or abstract that mark a technical change (full list only), or None. Read by
     screen.routine() before the FULL_LIST_ONLY title patterns; a title those match keeps their words in the full list.
-    Also GAO's calls for nominations (the word 'Nominations')."""
+    Also GAO's calls for nominations (the word 'Nominations'). An information collection notice is routine only when
+    it renews an approved collection (info_collections.routine_reason); a new one goes to Claude."""
+    if info_collections.title_words(doc):
+        return info_collections.routine_reason(doc)
     if any(re.search(p, doc.get("title") or "", re.I) for p in FULL_LIST_ONLY):
         return None
     if "Government Accountability Office" in (doc.get("agency_names") or []):

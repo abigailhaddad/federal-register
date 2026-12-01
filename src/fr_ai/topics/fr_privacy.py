@@ -6,8 +6,9 @@ program notices, agencies' Privacy Act rules and exemptions, and Privacy Act gui
 does not read the full text, where the Privacy Act is cited in boilerplate (comment and docket privacy statements).
 
 No agency always passes. Routine documents pass but go to the full list only, without a model call
-(FULL_LIST_ONLY): information collections (some name a Privacy Act release form in the title), Sunshine Act and
-other meeting notices, and HIPAA documents. Repeats are not collapsed: several agencies give every system of records
+(FULL_LIST_ONLY): Sunshine Act and other meeting notices, and HIPAA documents. So do information collections (some
+name a Privacy Act release form in the title) that only extend, revise or reinstate an approved collection; a new
+collection goes to Claude (routine_reason, from info_collections.py). Repeats are not collapsed: several agencies give every system of records
 notice the same docket number and title, so docket and title don't identify a re-published notice here.
 Patterns are case-insensitive.
 """
@@ -28,10 +29,10 @@ RINS: list[str] = []
 FULL_TEXT: list[tuple[str, str, int, bool]] = []
 
 # Routine or out-of-scope documents: they pass, but go to the full list only. Matched on the title.
-FULL_LIST_ONLY = [
-    r"Information Collection", r"Submission for (?:OMB )?Review", r"Proposals, Submissions, and Approvals",
-    r"Paperwork Reduction Act", r"Sunshine Act", r"\bMeetings?\b", r"\bHIPAA\b",
-]
+FULL_LIST_ONLY = [r"Sunshine Act", r"\bMeetings?\b", r"\bHIPAA\b"]
+
+# Information collections: renewals of approved ones go to the full list only; new ones go to Claude.
+from .info_collections import routine_reason  # noqa: E402,F401
 
 
 EXPLORE: dict[str, str] = {
