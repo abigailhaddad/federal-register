@@ -78,3 +78,15 @@ def test_quote_survives_gpo_page_and_footnote_markers():
             "adjudicators and other personnel. Comments by January 19,\n-----------------------\n2027.")
     assert llm.quote_in("generative artificial intelligence, by agency adjudicators and other personnel", text)
     assert llm.quote_in("Comments by January 19, 2027", text, min_words=3)
+
+
+def test_quote_survives_gpo_double_backtick_quotation_marks():
+    # 2026-12-01: OPM's 2026-22837 raw text writes quotation marks as ``...''; Claude quotes them as "...", and the
+    # check threw the answer out, so the notice fell out of the email.
+    raw = ("Personnel Management (OPM) proposes to modify and republish in full a \nsystem of records previously titled "
+           "``OPM/Central-21, Federal Employee \nViewpoint Survey'' which will be renamed ``OPM/Central-21, Annual \n"
+           "Employee Survey.''")
+    q = ('and republish in full a system of records previously titled "OPM/Central-21, Federal Employee Viewpoint '
+         'Survey" which will be renamed "OPM/Central-21, Annual Employee')
+    assert llm.quote_in(q, raw)
+    assert not llm.quote_in(q.replace("Annual", "Yearly"), raw)

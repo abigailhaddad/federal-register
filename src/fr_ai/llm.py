@@ -99,6 +99,7 @@ def parse(model: str, output_cls, system: str, user: str, ledger: Ledger, purpos
 def norm(s: str) -> str:
     s = (s or "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = s.replace("—", "-").replace("–", "-").replace("­", "")
+    s = s.replace("``", '"').replace("''", '"')        # GPO raw text writes quotation marks as ``...'' (2026-22837)
     s = re.sub(r"\[\[Page \d+\]\]", " ", s)            # GPO page markers
     s = re.sub(r"\\\d+\\", "", s)                      # GPO footnote markers (\1\)
     s = re.sub(r"-{5,}", " ", s)                          # separator lines (a date split across a page)
