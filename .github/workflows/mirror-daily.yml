@@ -1,11 +1,11 @@
 # Daily: refresh this month's Federal Register documents (and last month's, in the first 10 days) on
 # huggingface.co/datasets/abigailhaddad/federal-register, then rebuild the checks tables.
 # Secret: HF_TOKEN (a Hugging Face write token).
+# The newsletter-cron Worker (abigailhaddad/topic-mail cron-trigger/) starts the run daily at 8:00 AM Eastern with a
+# dispatch (no inputs); the day's issue is on FederalRegister.gov by 6 a.m. Eastern. There is no GitHub schedule.
 name: Mirror (daily)
 
 on:
-  schedule:
-    - cron: "0 13 * * *"   # 13:00 UTC: the day's issue is on FederalRegister.gov by 6 a.m. Eastern
   workflow_dispatch:
     inputs:
       allow_shrink:

@@ -271,7 +271,7 @@ def test_schedule_runs_every_topic_each_in_its_own_job():
     doesn't cancel the others; SEND_ENABLED gates sends exactly as before; dispatches run the chosen topic only."""
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "fr-ai-weekly.yml").read_text())
     on = wf[True] if True in wf else wf["on"]   # PyYAML reads the key `on` as True
-    assert on["schedule"] == [{"cron": "0 14 * * 1"}]
+    assert list(on) == ["workflow_dispatch"]   # no GitHub schedule: only the Worker's dispatch starts the run
     job = wf["jobs"]["week"]
     assert job["env"]["TOPIC"] == "${{ matrix.topic }}"
     strat = job["strategy"]

@@ -10,16 +10,15 @@
 # Secrets: BUTTONDOWN_API_KEY (draft/send), ANTHROPIC_API_KEY, PREVIEW_TO (test-copy address, kept out of logs).
 # A scheduled run SENDS only when the repository variable SEND_ENABLED is "true"; otherwise it saves a draft.
 #
-# The schedule runs every topic in the week job's `topic` matrix below, one job each: each job builds its own email and sends
+# The scheduled run does every topic in the week job's `topic` matrix below, one job each: each job builds its own email and sends
 # it to its own Buttondown tag (the `tag` in its yaml; topic-mail refuses a missing tag). fail-fast is off, so one
 # topic failing doesn't stop the others; the run still ends red if any failed. SEND_ENABLED applies to all of them.
-# A dispatch runs the one topic chosen with the `topic` input; a dispatch with `scheduled` true (the newsletter-cron
-# Worker in abigailhaddad/topic-mail, which starts the scheduled run on time) is the scheduled run: every topic, sent.
+# A dispatch runs the one topic chosen with the `topic` input; a dispatch with `scheduled` true is the scheduled run:
+# every topic, sent. The newsletter-cron Worker in abigailhaddad/topic-mail starts it Mondays at 9:00 AM Eastern with that
+# dispatch, for the previous Monday-Sunday. There is no GitHub schedule.
 name: AI news in the Federal Register (weekly)
 
 on:
-  schedule:
-    - cron: "0 14 * * 1"   # Mondays 14:00 UTC, for the previous Monday-Sunday
   workflow_dispatch:
     inputs:
       topic:
@@ -90,7 +89,7 @@ jobs:
           GH_TOKEN="$GITHUB_TOKEN" gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n "$TOPIC-$RUN_ID" -D approved
           fr-ai --topic "$TOPIC" --week "$WEEK" --publish-example "approved/out/${WEEK}_$TOPIC.md"
       - name: Build the week
-        # send-mode turns the event and inputs into --mode/--example/--preview-to (and --open-issues on a schedule).
+        # send-mode turns the event and inputs into --mode/--example/--preview-to (and --open-issues on the scheduled run).
         # Exit 3 is a held send (no model: saved as a draft): the step fails, so nothing is committed and notify fires.
         if: ${{ !inputs.publish_example_from_run }}
         uses: abigailhaddad/topic-mail/.github/actions/send-mode@403906cd2f21644cdf8ec2ed8371ce395027fd9c
