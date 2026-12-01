@@ -13,7 +13,8 @@
 # The schedule runs every topic in the week job's `topic` matrix below, one job each: each job builds its own email and sends
 # it to its own Buttondown tag (the `tag` in its yaml; topic-mail refuses a missing tag). fail-fast is off, so one
 # topic failing doesn't stop the others; the run still ends red if any failed. SEND_ENABLED applies to all of them.
-# A dispatch runs the one topic chosen with the `topic` input.
+# A dispatch runs the one topic chosen with the `topic` input; a dispatch with `scheduled` true (the newsletter-cron
+# Worker in abigailhaddad/topic-mail, which starts the scheduled run on time) is the scheduled run: every topic, sent.
 name: AI news in the Federal Register (weekly)
 
 on:
@@ -41,6 +42,10 @@ on:
       publish_example_from_run:
         description: "Run id of an APPROVED example run: publish its email to posts/ for the hub, exactly as approved. Emails no one. Needs week."
         required: false
+      scheduled:
+        description: "Act as the scheduled run (used by the newsletter-cron Worker)"
+        type: boolean
+        default: false
 
 permissions:
   actions: read     # download an approved example run's artifact (publish_example_from_run)
@@ -55,9 +60,9 @@ jobs:
       fail-fast: false   # one topic failing must not cancel the others
       max-parallel: 1    # one topic at a time: the save step's pushes to main don't race
       matrix:
-        # Scheduled runs: every topic whose yaml doesn't say `scheduled: false` (the topic input's options also list those).
+        # Scheduled runs (and scheduled: true dispatches): every topic whose yaml doesn't say `scheduled: false` (the topic input's options also list those).
         # Dispatches: the chosen one.
-        topic: ${{ github.event_name == 'schedule' && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce", "fr-privacy", "fr-pra", "fr-transparency"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
+        topic: ${{ (github.event_name == 'schedule' || inputs.scheduled) && fromJSON('["fr-ai", "fr-permitting", "fr-nuclear", "fr-workforce", "fr-privacy", "fr-pra", "fr-transparency"]') || fromJSON(format('["{0}"]', inputs.topic || 'fr-ai')) }}
     env:
       BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -88,7 +93,7 @@ jobs:
         # send-mode turns the event and inputs into --mode/--example/--preview-to (and --open-issues on a schedule).
         # Exit 3 is a held send (no model: saved as a draft): the step fails, so nothing is committed and notify fires.
         if: ${{ !inputs.publish_example_from_run }}
-        uses: abigailhaddad/topic-mail/.github/actions/send-mode@7c65d3f1c9b25b140b2490a945640b1497d803ae
+        uses: abigailhaddad/topic-mail/.github/actions/send-mode@403906cd2f21644cdf8ec2ed8371ce395027fd9c
         env:
           WEEK: ${{ inputs.week }}
         with:
@@ -97,6 +102,7 @@ jobs:
           example: ${{ inputs.example }}
           mode: ${{ inputs.mode }}
           send-enabled: ${{ vars.SEND_ENABLED }}
+          scheduled: ${{ inputs.scheduled }}
           preview-to: ${{ secrets.PREVIEW_TO }}
           scheduled-args: --open-issues
       - name: Keep the email and log
@@ -129,12 +135,13 @@ jobs:
   notify:
     needs: week
     if: always()
-    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@7c65d3f1c9b25b140b2490a945640b1497d803ae
+    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@403906cd2f21644cdf8ec2ed8371ce395027fd9c
     permissions:
       issues: write
     with:
       result: ${{ needs.week.result }}
-      title: ${{ github.event_name == 'schedule' && 'Federal Register weekly scheduled run failed' || (inputs.topic != '' && inputs.topic != 'fr-ai') && format('{0} weekly run failed', inputs.topic) || 'AI news in the Federal Register weekly run failed' }}
+      scheduled: ${{ inputs.scheduled == true }}
+      title: ${{ (github.event_name == 'schedule' || inputs.scheduled) && 'Federal Register weekly scheduled run failed' || (inputs.topic != '' && inputs.topic != 'fr-ai') && format('{0} weekly run failed', inputs.topic) || 'AI news in the Federal Register weekly run failed' }}
       example: ${{ inputs.example == true }}
       mode: ${{ inputs.mode || '' }}
       test: ${{ inputs.publish_example_from_run != '' }}

@@ -278,7 +278,7 @@ def test_schedule_runs_every_topic_each_in_its_own_job():
     assert strat["fail-fast"] is False
     m = strat["matrix"]["topic"].replace(" ", "")
     sched = m.split("fromJSON('", 1)[1].split("')", 1)[0]
-    assert m.startswith("${{github.event_name=='schedule'&&fromJSON('")
+    assert m.startswith("${{(github.event_name=='schedule'||inputs.scheduled)&&fromJSON('")   # or the Worker's dispatch
     # a topic with `scheduled: false` in its yaml is dispatch-only (awaiting approval): listed as an option, not scheduled
     scheduled = [s for s in config.slugs() if config.load(s).get("scheduled", True)]
     assert sorted(json.loads(sched)) == scheduled and json.loads(sched)[0] == "fr-ai"
