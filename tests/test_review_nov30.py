@@ -237,9 +237,10 @@ def test_rule_effective_in_part():
 
 # 6. methods pages
 @pytest.mark.parametrize("slug", config.slugs())
-def test_methods_first_line_names_the_subject_line(slug):
+def test_methods_first_line_names_the_week(slug):
+    # until 2026-12-01 "the week named in the subject line"; subjects no longer carry a date
     first = (ROOT / "methods" / f"{slug}.md").read_text().splitlines()[0]
-    assert first.startswith("Federal Register documents published in the week named in the subject line ")
+    assert first.startswith("Federal Register documents published in the Monday-to-Sunday week before each email ")
 
 
 # 7. fr-privacy: the entry's title names the program or system Claude found; checked like the sentence

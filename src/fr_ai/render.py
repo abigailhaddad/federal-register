@@ -20,6 +20,7 @@ import datetime as dt
 import os
 import re
 
+from congress_common import subject as subject_line
 from topic_mail import footer, how_url
 
 from . import facts
@@ -80,10 +81,6 @@ def effective_in_part(doc: dict) -> bool:
     """The API's dates line gives the effective date with exceptions ("These rules are effective December 17, 2026,
     except for instruction 2 ..."): only part of the rule takes effect then (2026-23385)."""
     return bool(EXCEPT_RX.search(doc.get("dates") or ""))
-
-
-def week_label(start: dt.date) -> str:
-    return f"{start:%b} {start.day}"
 
 
 def deadline(doc: dict) -> str | None:
@@ -238,12 +235,24 @@ def lead_plain(item: dict) -> str:
                                title=esc(label(d, item["pick"])), link=link(d), why=sentence(item["pick"]["why"]))
 
 
+def emailed(items: list[dict], sent: dt.date) -> list[dict]:
+    """The main-tier items the email shows, the lead first."""
+    return sorted([i for i in items if centrality(i) != "passing"], key=lambda i: lead_key(i, sent))
+
+
+def top_text(items: list[dict], sent: dt.date) -> str | None:
+    """The top item as the reader sees it (lead_md), in plain text, or None when no item leads. The subject line is
+    written from this and checked against it (congress_common.subject), which keeps its dates out of the subject."""
+    full = emailed(items, sent)
+    return subject_line.plain(lead_md(full[0], sent)) if full else None
+
+
 def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str,
          explored: list[dict] | None = None) -> str:
     # Explored items (found by sampling outside the regex) sit in their normal section like any other item,
     # but never lead.
     explored = explored or []
-    full = sorted([i for i in items if centrality(i) != "passing"], key=lambda i: lead_key(i, sent))
+    full = emailed(items, sent)
     extra = [i for i in explored if centrality(i) != "passing"]
     # Passing mentions never appear in the email (house rule, 2026-11-28); they are in the full list only.
     out = []
@@ -263,5 +272,7 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
     return "\n\n".join(out) + "\n"
 
 
-def subject(start: dt.date) -> str:
-    return TEXT["subject"].format(topic=NAME, week=week_label(start))
+def subject(items: list[dict], sent: dt.date, use_model: bool = True, ask_fn=None) -> tuple[str, dict]:
+    """(the subject, how it was written): the readable name and a short, checked version of the top item, or the name
+    alone when no item leads (an email of explored items only). No date (2026-12-01)."""
+    return subject_line.write(NAME, top_text(items, sent), use_model=use_model, ask_fn=ask_fn)

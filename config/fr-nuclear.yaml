@@ -3,7 +3,7 @@
 # src/fr_ai/classify.py and llm.py load this file; edit here, not in the code.
 # {scope} and {negatives} in the system prompts are filled in from the keys of those names.
 # The regex screen is in src/fr_ai/topics/fr_nuclear.py.
-name: Nuclear energy in the Federal Register   # the readable name: start of the subject line ({topic} in text.subject)
+name: Nuclear energy in the Federal Register   # the readable name: start of the subject line (congress_common.subject)
 tag: Nuclear energy   # the Buttondown tag, exactly (shared with the Congress email on this issue); also posts/ front matter topic:
 patterns: fr_ai.topics.fr_nuclear
 lists_dir: lists/fr-nuclear
@@ -16,7 +16,6 @@ group_words:
 # Every word of the email and full list that isn't from the document or Claude. {placeholders} are filled by code.
 text:
   example_prefix: "[Example] "            # example drafts and test copies
-  subject: "{topic}: week of {week}"
   sections:                       # document type -> heading, in the order the email lists them
     Rule: Rules
     Proposed Rule: Proposed rules

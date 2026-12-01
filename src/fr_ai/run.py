@@ -31,6 +31,8 @@ from .screen import routine, screen, screen_text
 
 TOPIC = render.TAG   # the Buttondown tag: topic-mail sends to it, posts/ front matter records it
 patterns = topic_patterns()
+# the subject's one call costs well under a cent (congress_common/subject.yaml); with less of the cap left, no call
+SUBJECT_RESERVE_USD = 0.01
 LISTS = Path(_cfg().get("lists_dir", "lists"))   # each sent edition's full list; fr-ai: lists/
 # Optional in a topic's patterns module: look this many days back for an earlier document with the same docket,
 # type and title (a notice re-published every week); a repeat goes to the full list only.
@@ -248,7 +250,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
            "full_list": full_list(decisions, start)}
     if emailable or shown_explored:
         sent = eastern_today()
-        out["subject"] = render.subject(start)
+        # the subject (2026-12-01, no date): one cheap call (congress_common.subject), checked against the top item
+        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm and ledger.spent + SUBJECT_RESERVE_USD <= ledger.cap)
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
                                   llm.PICK_MODEL, explored=shown_explored)
     return out
@@ -269,8 +272,8 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
     subject = subject.removeprefix(render.TEXT["example_prefix"]).strip()
     if not subject.startswith(render.NAME) or not body.strip():
         raise SystemExit(f"{email_md} doesn't look like an {SLUG} email")
-    if f"week of {render.week_label(start)}" not in subject:
-        raise SystemExit(f"{email_md} is for another week ({subject})")
+    if not email_md.name.startswith(f"{start}_"):     # out/<week>_<slug>.md; the subject no longer names the week
+        raise SystemExit(f"{email_md} is for another week")
     full = email_md.with_name(email_md.name.replace(".md", ".full.md"))
     if full.exists():   # the approved run's full list goes with its edition
         (root / LISTS).mkdir(parents=True, exist_ok=True)

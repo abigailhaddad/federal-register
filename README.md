@@ -22,7 +22,7 @@ Real sends happen only when the repository variable `SEND_ENABLED` is `true`.
 
 ## Other topics
 
-The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). The weekly schedule runs every topic, each as its own job, so one failing doesn't stop the others; a dispatch runs the topic chosen with the workflow's `topic` input. Each topic sends to one Buttondown tag, the `tag` in its yaml, which the Congress email on the same issue shares (the edition key starts with the slug, so the two emails never collide); the subject line starts with its `name`.
+The same code runs other Federal Register topics, each from its own `config/<slug>.yaml` and screen module, picked with `fr-ai --topic <slug>` (default `fr-ai`). The weekly schedule runs every topic, each as its own job, so one failing doesn't stop the others; a dispatch runs the topic chosen with the workflow's `topic` input. Each topic sends to one Buttondown tag, the `tag` in its yaml, which the Congress email on the same issue shares (the edition key starts with the slug, so the two emails never collide); the subject line is its `name` and a short, checked version of the top item, with no date (congress-common `subject.py`).
 
 - Permitting reform in the Federal Register (tag `Permitting reform`): [`config/fr-permitting.yaml`](config/fr-permitting.yaml), [`src/fr_ai/topics/fr_permitting.py`](src/fr_ai/topics/fr_permitting.py), [methods](methods/fr-permitting.md)
 - Nuclear energy in the Federal Register (tag `Nuclear energy`): [`config/fr-nuclear.yaml`](config/fr-nuclear.yaml), [`src/fr_ai/topics/fr_nuclear.py`](src/fr_ai/topics/fr_nuclear.py), [methods](methods/fr-nuclear.md)
