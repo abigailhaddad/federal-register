@@ -3,8 +3,9 @@
 # fr-transparency).
 #
 # Stages: regex screen in code (src/fr_ai/patterns.py) -> claude-haiku-5-5 screen -> claude-sonnet-5-5 picks
-# and reasons, every quote checked word for word in code (src/fr_ai/classify.py). Hard cap per run:
-# FR_AI_WEEKLY_CAP_USD (default $2.00). Without ANTHROPIC_API_KEY the email lists regex candidates with
+# and reasons, every quote checked word for word in code (src/fr_ai/classify.py). Hard cap per run: weekly_cap_usd in
+# config/<slug>.yaml ($5.00; evidence there), or FR_AI_WEEKLY_CAP_USD. Reaching it exits 4 before anything is drafted
+# or sent, so the step fails and notify fires (no partial email). Without ANTHROPIC_API_KEY the email lists regex candidates with
 # code-written reasons and is never sent (a send becomes a draft).
 #
 # Secrets: BUTTONDOWN_API_KEY (draft/send), ANTHROPIC_API_KEY, PREVIEW_TO (test-copy address, kept out of logs).
@@ -90,7 +91,8 @@ jobs:
           fr-ai --topic "$TOPIC" --week "$WEEK" --publish-example "approved/out/${WEEK}_$TOPIC.md"
       - name: Build the week
         # send-mode turns the event and inputs into --mode/--example/--preview-to (and --open-issues on the scheduled run).
-        # Exit 3 is a held send (no model: saved as a draft): the step fails, so nothing is committed and notify fires.
+        # Exit 3 is a held send (no model: saved as a draft); exit 4 is a reached dollar cap (nothing drafted or sent). Either way
+        # the step fails, so nothing is committed and notify fires.
         if: ${{ !inputs.publish_example_from_run }}
         uses: abigailhaddad/topic-mail/.github/actions/send-mode@403906cd2f21644cdf8ec2ed8371ce395027fd9c
         env:

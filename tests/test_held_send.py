@@ -8,7 +8,7 @@ from fr_ai import run
 
 META = {k: 0 for k in ("week_start", "documents", "regex_passed", "screen_kept", "included", "included_by_code",
                        "explore_sampled", "control_sampled", "explored_in_scope", "passing")}
-META |= {"full_list_only": [], "quiet": False, "cost": {}, "cap_unreviewed": []}
+META |= {"full_list_only": [], "quiet": False, "cost": {}}
 EDITIONS = []
 
 
@@ -58,23 +58,26 @@ def _with_model(monkeypatch):
     monkeypatch.setattr(run, "LISTS", run.Path("lists"))
 
 
-def test_cap_on_main_documents_holds_the_send(monkeypatch, tmp_path, capsys):
-    sent = setup(monkeypatch, tmp_path, cap_unreviewed=["2026-1"])
+# A reached dollar cap (2026-12-01, Abigail): the email must not go out at all, not as a send, not as a draft, not
+# with a note. The run exits CAP_EXIT before anything is written, drafted, sent, posted or logged.
+def _cap(monkeypatch, tmp_path):
+    sent = setup(monkeypatch, tmp_path)
     _with_model(monkeypatch)
-    rc = run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")])
-    assert rc == 3 and sent == ["draft"] and "HELD" in capsys.readouterr().err
-    assert not (tmp_path / "posts").exists()
+    logged = []
+    monkeypatch.setattr(run.explore, "write_log", lambda *a, **k: logged.append(a))
+
+    def capped(start, use_llm, cap):
+        raise run.llm.CapReached("spent $4.990 of $5.00; next claude-sonnet-5-5 call could exceed the cap")
+    monkeypatch.setattr(run, "build", capped)
+    return sent, logged
 
 
-def test_cap_hold_on_a_quiet_week_still_fails(monkeypatch, tmp_path):
-    sent = setup(monkeypatch, tmp_path, cap_unreviewed=["2026-1"], quiet=True)
-    _with_model(monkeypatch)
-    assert run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")]) == 3
-    assert sent == []
-
-
-def test_cap_on_main_documents_does_not_block_a_draft(monkeypatch, tmp_path):
-    sent = setup(monkeypatch, tmp_path, cap_unreviewed=["2026-1"])
-    _with_model(monkeypatch)
-    assert run.main(["--week", "2026-11-16", "--mode", "draft", "--out", str(tmp_path / "out")]) == 0
-    assert sent == ["draft"]
+def test_cap_reached_fails_the_run_and_sends_nothing(monkeypatch, tmp_path, capsys):
+    for mode in ("send", "draft", "dry-run"):
+        sent, logged = _cap(monkeypatch, tmp_path)
+        rc = run.main(["--week", "2026-11-16", "--mode", mode, "--out", str(tmp_path / "out")])
+        assert rc == run.CAP_EXIT == 4, mode
+        assert sent == [] and logged == [], mode               # topic_mail.send never called; no log written
+        assert "dollar cap" in capsys.readouterr().err
+    assert not (tmp_path / "posts").exists() and not (tmp_path / "lists").exists()   # no post, no edition list
+    assert not (tmp_path / "out").exists()                                             # no email file either

@@ -140,11 +140,9 @@ def excerpt(doc: dict, hits: list[dict], budget: int = 18000, first: int = 6000)
 def screen_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
     user = (header(doc) + "\n\nWhy the code screen passed it:\n" + hits_text(hits) +
             "\n\nStart of the document text:\n" + excerpt(doc, hits, budget=2500, first=2500))
-    try:
-        r = llm.parse(llm.SCREEN_MODEL, Screen, SCREEN_SYSTEM, user, ledger, f"screen {doc['document_number']}",
-                      max_tokens=1500, effort="low")
-    except llm.CapReached as exc:
-        return {"status": "cap", "relevant": True, "reason": str(exc)}
+    # llm.CapReached is not caught: a reached cap stops the run (run.main), it never degrades the email
+    r = llm.parse(llm.SCREEN_MODEL, Screen, SCREEN_SYSTEM, user, ledger, f"screen {doc['document_number']}",
+                  max_tokens=1500, effort="low")
     if r is None:  # refusal: keep it, the picker decides
         return {"status": "refused", "relevant": True, "reason": "screen model declined; passed on"}
     return {"status": "ok", "relevant": r.relevant, "reason": r.reason}
@@ -251,9 +249,9 @@ def pick_doc(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
 def listed(doc: dict, r: dict) -> dict:
     """A document the topic always lists (its listed_facts() gives facts) gets a code-written line, source 'list',
     when Claude's answer can't go in the email: too thin, a passing mention, declined, refused or failed the checks.
-    Not when the dollar cap stopped Claude (run.py holds that send)."""
+    (A reached dollar cap never gets here: it stops the run.)"""
     f = LISTED(doc) if LISTED else None
-    if f is None or r["status"] == "cap" or (r["include"] and r.get("centrality") != "passing" and r["source"] == "claude"):
+    if f is None or (r["include"] and r.get("centrality") != "passing" and r["source"] == "claude"):
         return r
     T = _C["text"]
     if f.get("n") and f.get("agencies") and f.get("date"):
@@ -274,11 +272,8 @@ def _pick(doc: dict, hits: list[dict], ledger: llm.Ledger) -> dict:
     user, problems = base, []
     from . import facts
     for attempt in range(3):
-        try:
-            p = llm.parse(llm.PICK_MODEL, Pick, PICK_SYSTEM, user, ledger, f"pick {doc['document_number']}",
-                          max_tokens=4000, effort="medium")
-        except llm.CapReached as exc:
-            return fallback(doc, hits, "cap", [str(exc)])
+        p = llm.parse(llm.PICK_MODEL, Pick, PICK_SYSTEM, user, ledger, f"pick {doc['document_number']}",
+                      max_tokens=4000, effort="medium")   # llm.CapReached stops the run (run.main)
         if p is None:
             return fallback(doc, hits, "refused", ["model declined"])
         if not p.include:

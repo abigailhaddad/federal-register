@@ -2,8 +2,9 @@
 
 Models: claude-haiku-5-5 screens the regex candidates (cheap, generous); claude-sonnet-5-5 decides and explains.
 Every call is priced from the usage the API returns and added to a ledger; before a call, its worst case
-(input estimate plus max_tokens of output) is checked against the cap, and the call is skipped if it could go
-over. Skipped documents are still listed, with the code-only reason, so a hit cap never hides a document.
+(input estimate plus max_tokens of output) is checked against the cap. If it could go over, CapReached is raised and
+the whole run stops (run.main exits 4 before anything is drafted or sent): the email never goes out with documents
+Claude didn't judge (Abigail, 2026-12-01). The cap is set well above real spend so this should not happen.
 """
 from __future__ import annotations
 
@@ -50,6 +51,8 @@ class Ledger:
         self.spent += cost
         self.calls.append({"model": model, "purpose": purpose, "tier": self.tier, "input_tokens": inp, "output_tokens": out,
                            "usd": round(cost, 5)})
+        if self.spent > self.cap:   # the running tally: a call that cost more than its estimate still stops the run
+            raise CapReached(f"spent ${self.spent:.3f}, over the ${self.cap:.2f} cap")
 
     def summary(self) -> dict:
         by = {}

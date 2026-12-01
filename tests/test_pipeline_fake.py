@@ -48,15 +48,35 @@ def test_build_with_fake_model(monkeypatch):
     assert tiers == ["control", "explore", "main"] and all(r["in_scope"] == "true" for r in e["log"])
 
 
-def test_cap_falls_on_exploration_first(monkeypatch):
-    monkeypatch.setattr(llm, "parse", lambda *a, **k: (_ for _ in ()).throw(llm.CapReached("cap")) if a[4].spent > 0.003 else fake_parse(*a, **k))
-    e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS])
-    main = [r for r in e["decisions"] if r["tier"] == "main"][0]
-    assert main["pick"]["source"] == "claude"   # the main candidate was classified before the cap hit
-    assert e["meta"]["cap_unreviewed"] == []    # a cap that falls only on exploration doesn't hold the send
+def _fake_client(monkeypatch, in_tokens=1000, out_tokens=200):
+    """The real llm.parse (its up-front worst-case check and the ledger's running tally), with a fake API client."""
+    def answer(model, max_tokens, system, messages, output_config, output_format, **kw):
+        r = fake_parse(model, output_format, system, messages[0]["content"], llm.Ledger(1e9), "", max_tokens, "")
+        return SimpleNamespace(model=model, usage=SimpleNamespace(input_tokens=in_tokens, output_tokens=out_tokens),
+                               stop_reason="end_turn", parsed_output=r)
+    monkeypatch.setattr(llm, "client", lambda: SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(parse=answer))))
 
 
-def test_cap_on_a_main_document_is_recorded(monkeypatch):
-    monkeypatch.setattr(llm, "parse", lambda *a, **k: (_ for _ in ()).throw(llm.CapReached("cap")))
-    e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS])
-    assert e["meta"]["cap_unreviewed"] == ["2026-1"]
+def test_cap_on_any_tier_stops_the_build(monkeypatch):
+    """Any reached cap raises out of build, on the main tier or exploration: no email is built from part of the week
+    (it used to fall on exploration and send anyway, or hold a draft with documents Claude never judged)."""
+    _fake_client(monkeypatch)
+    e = run.build(dt.date(2026, 11, 16), True, 5.0, [dict(x) for x in DOCS])   # the real cap: the week fits
+    assert e["body"] and 0 < e["meta"]["cost"]["spent_usd"] < 5.0
+    for cap in (0.0001, 0.02, e["meta"]["cost"]["spent_usd"] - 0.0001):   # before the first call, mid-run, at the end
+        try:
+            run.build(dt.date(2026, 11, 16), True, cap, [dict(x) for x in DOCS])
+        except llm.CapReached:
+            continue
+        raise AssertionError(f"cap {cap} did not stop the build")
+
+
+def test_running_tally_over_the_cap_stops_the_build(monkeypatch):
+    """A call that costs more than its up-front estimate (here 1M output tokens) trips the running tally."""
+    _fake_client(monkeypatch, out_tokens=1_000_000)
+    try:
+        run.build(dt.date(2026, 11, 16), True, 0.5, [dict(x) for x in DOCS])
+    except llm.CapReached as exc:
+        assert "over the $0.50 cap" in str(exc)
+        return
+    raise AssertionError("running tally not enforced")

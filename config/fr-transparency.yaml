@@ -103,7 +103,12 @@ prices_per_million_tokens:
   claude-sonnet-5-5:
     input: 2.0
     output: 10.0
-weekly_cap_usd: 2.0
+# Per-run dollar cap (was 2.0). Reaching it fails the run with nothing drafted or sent (run.py, CAP_EXIT).
+# Evidence (2026-12-01): every fr-ai-weekly Actions log to date (39 runs, 45 topic jobs, weeks of 2026-11-16 and
+# 2026-11-23 only). This topic's largest ledger spend: $0.0936 (run 46575778284 (scheduled), week of 2026-11-23; 2 runs). Largest of any topic: $0.2161
+# (fr-nuclear); at $4/$20 per million tokens for Sonnet instead of the $2/$10 below it would be $0.43. 5.0 is
+# over 10x either, for heavier weeks than the two seen so far.
+weekly_cap_usd: 5.0
 topics:
 - FOIA and public access to records
 - Open government and government data

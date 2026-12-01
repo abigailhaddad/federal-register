@@ -31,8 +31,10 @@ from .screen import routine, screen, screen_text
 
 TOPIC = render.TAG   # the Buttondown tag: topic-mail sends to it, posts/ front matter records it
 patterns = topic_patterns()
-# the subject's one call costs well under a cent (congress_common/subject.yaml); with less of the cap left, no call
+# the subject's one call costs well under a cent (congress_common/subject.yaml); with less of the cap left, the run
+# stops like any other reached cap (llm.CapReached)
 SUBJECT_RESERVE_USD = 0.01
+CAP_EXIT = 4   # a reached dollar cap: nothing drafted or sent, the run fails (3 is a held send, a saved draft)
 LISTS = Path(_cfg().get("lists_dir", "lists"))   # each sent edition's full list; fr-ai: lists/
 # Optional in a topic's patterns module: look this many days back for an earlier document with the same docket,
 # type and title (a notice re-published every week); a repeat goes to the full list only.
@@ -209,7 +211,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     sampled = explore.sample([d for d in docs if d["document_number"] not in in_main], start.isoformat())
     ledger = llm.Ledger(cap)
     decisions, items, explored = [], [], []
-    for c in cands + sampled:   # main tier first, so a reached cap falls on exploration
+    for c in cands + sampled:   # llm.CapReached (any tier) propagates: the run stops, nothing is sent
         ledger.tier = c["tier"]
         rec = classify_one(c, use_llm, ledger)
         _, note = facts.comment_deadline(c["doc"])
@@ -239,10 +241,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             "control_sampled": sum(1 for c in sampled if c["tier"] == "control"),
             "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
-            "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored),
-            # main-tier documents Claude never judged because the dollar cap was reached: a scheduled send is held
-            "cap_unreviewed": [r["document_number"] for r in decisions if r["tier"] == "main" and
-                               ((r.get("screen") or {}).get("status") == "cap" or (r.get("pick") or {}).get("status") == "cap")]}
+            "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored)}
     if any(c.get("routine") for c in cands) or any(c.get("repeat_of") for c in cands):   # topics with these rules
         meta["full_list_only_routine"] = sum(1 for c in cands if c.get("routine"))
         meta["full_list_only_repeat"] = sum(1 for c in cands if c.get("repeat_of"))
@@ -251,7 +250,9 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     if emailable or shown_explored:
         sent = eastern_today()
         # the subject (2026-12-01, no date): one cheap call (congress_common.subject), checked against the top item
-        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm and ledger.spent + SUBJECT_RESERVE_USD <= ledger.cap)
+        if use_llm and ledger.spent + SUBJECT_RESERVE_USD > ledger.cap:
+            raise llm.CapReached(f"spent ${ledger.spent:.3f} of ${ledger.cap:.2f}; no room for the subject call")
+        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm)
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
                                   llm.PICK_MODEL, explored=shown_explored)
     return out
@@ -315,7 +316,13 @@ def main(argv=None) -> int:
     use_llm = not a.no_llm and bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
     if not use_llm and not a.no_llm:
         print("ANTHROPIC_API_KEY is not set: listing regex candidates with code-written reasons", file=sys.stderr)
-    e = build(start, use_llm, a.cap)
+    try:
+        e = build(start, use_llm, a.cap)
+    except llm.CapReached as exc:   # before any file, draft, send, post or log: the run fails and notify fires
+        print(f"FAILED: the dollar cap for this run was reached ({exc}). Nothing was drafted or sent. "
+              f"Raise weekly_cap_usd in config/{SLUG}.yaml (or FR_AI_WEEKLY_CAP_USD) if this week is genuinely "
+              f"bigger, then rerun.", file=sys.stderr)
+        return CAP_EXIT
     a.out.mkdir(parents=True, exist_ok=True)
     stem = a.out / f"{start}_{SLUG}"
     stem.with_suffix(".json").write_text(json.dumps({"meta": e["meta"], "decisions": e["decisions"]}, indent=1,
@@ -333,13 +340,7 @@ def main(argv=None) -> int:
         print(json.dumps({"proposals": [t for t, _ in props]}))
         if a.open_issues:
             print(json.dumps({"issues_opened": explore.open_issues(props)}))
-    cap_held = a.mode == "send" and bool(e["meta"]["cap_unreviewed"])
-    if cap_held:
-        print(f"the dollar cap was reached before Claude judged: {', '.join(e['meta']['cap_unreviewed'])}", file=sys.stderr)
     if e["meta"]["quiet"]:
-        if cap_held:
-            print("HELD: nothing to send, but documents went unjudged; failing the run", file=sys.stderr)
-            return 3
         return 0
     stem.with_suffix(".md").write_text(e["subject"] + "\n\n" + e["body"])
     if e["meta"]["full_list_only"]:
@@ -347,7 +348,7 @@ def main(argv=None) -> int:
               f"{', '.join(e['meta']['full_list_only'])}", file=sys.stderr)
     mode = a.mode
     # a held send saves a draft and then fails the run, so someone notices
-    held = mode == "send" and (not use_llm or cap_held)
+    held = mode == "send" and not use_llm
     if held:
         print("NOT SENDING without the model's judgment on every document: saving a draft instead", file=sys.stderr)
         mode = "draft"

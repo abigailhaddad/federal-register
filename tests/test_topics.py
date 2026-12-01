@@ -139,11 +139,10 @@ thin = {"status": "ok", "include": True, "topic": "Other", "why": "Opens comment
         "consequence": 2, "centrality": "passing", "problems": [], "source": "claude"}
 good = dict(thin, centrality="main", why="Lists schedules from the Central Intelligence Agency and others.")
 failed = dict(thin, status="failed checks", source="code", problems=["names not in the document: ['CIA']"])
-cap = dict(failed, status="cap")
 bare = dict(d, full_text=d["full_text"].split("Schedules Pending")[0])
 r = classify.listed(d, thin)
 out = {"excerpt": classify.excerpt(d, hits), "thin": r, "good": classify.listed(d, good),
-       "failed": classify.listed(d, failed), "cap": classify.listed(d, cap),
+       "failed": classify.listed(d, failed),
        "bare": classify.listed(bare, thin), "other": classify.listed(docs["2026-22165"], thin),
        "full": run.full_list([{"tier": "main", "document_number": "2026-23931", "type": "Notice", "title": "t",
                                "html_url": "u", "agency": "x", "pick": r}], run.dt.date(2026, 11, 23))}
@@ -174,7 +173,6 @@ def test_records_schedule_notices_are_always_in_the_email():
         assert (p["include"], p["centrality"], p["source"], p["why"]) == (True, "main", "list", line), k
         assert p["quote"] == "We must receive responses on the schedules listed in this notice by January 8, 2027"
     assert got["good"]["source"] == "claude" and got["good"]["why"].startswith("Lists schedules from the Central")
-    assert got["cap"]["status"] == "cap"                       # a cap-stopped document still holds the send
     assert got["bare"]["why"] == "Lists proposed records schedules from federal agencies, open for public comment."
     assert got["other"]["centrality"] == "passing"             # only records schedule notices are always listed
     assert "with a sentence written by code" in got["full"]
