@@ -132,3 +132,26 @@ def test_other_topics_keep_the_document_title():
     d = {"document_number": "2026-1", "title": "Export Controls on Advanced Computing Items", "html_url": "u"}
     assert render.head(d) == "[2026-1](u) Export Controls on Advanced Computing Items"
     assert run.SAME_KEY is None
+
+
+def test_renewals_in_nih_acf_and_sba_formats_are_routine():
+    """Renewals whose control number the existing-collection test didn't read went to Claude with no sign either way
+    (2026-12-01): NIH's "0925-0778: Expiration Date 09/30/2026, Revision", ACF's "Office of Management and Budget #:
+    0970-0114", SBA's "PRA Number: 3245-0188". Weeks of Sep 28 to Nov 23, 2026: every notice this changed."""
+    want = {
+        "2026-19806": "0925-0778: Expiration Date 09/ 30/2026, Revision",
+        "2026-19804": "0925-0766--09/30/2026 Revision",
+        "2026-21904": "0925-0698, REVISION",
+        "2026-21703": "Office of Management and Budget #: 0970-0114",   # "an extension without changes"
+        "2026-22610": "Office of Management and Budget #: 0970-0278",   # "proposes to revise two existing instruments"
+        "2026-22520": "PRA Number: 3245-0188",                          # "plans to revise ... Form 413"
+    }
+    assert {n: fr_pra.routine_reason(DOCS[n]) for n in want} == want
+
+
+def test_new_collections_in_those_formats_still_go_to_claude():
+    """The other direction: ACF's new evaluation that cites an approved survey (0970-0536) and SBA's new generic
+    clearance ("PRA Number: To be assigned") still go to Claude, as does a made-up ACF notice with a new number."""
+    assert fr_pra.routine_reason(DOCS["2026-22551"]) is None
+    assert fr_pra.routine_reason(DOCS["2026-21752"]) is None
+    assert fr_pra.routine_reason(notice("[Office of Management and Budget #: 0970-New] Proposed Information Collection")) is None

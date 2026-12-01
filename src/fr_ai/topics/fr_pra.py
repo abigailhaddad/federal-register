@@ -64,7 +64,12 @@ RENEWAL_TYPE = re.compile(r"revis|extens|reinstat|renew", re.I)
 EXISTING = re.compile(r"Type of (?:Request|Review|Information Collection(?: Request)?|Submission|Collection)\s*[:.]?\s*(?:Regular(?: submission)?[,;-]*\s*)?(?:Revision|Extension|Reinstatement|Renewal|Extending|Revising|Reinstating)[^\n.;]{0,60}|"
                       r"[-—]{2}\s*(?:Revision|Extension|Reinstatement)\s*[-—]{2}|request(?:ing|s)? (?:a )?(?:\d|three)-year extension|proposed extension[^.\n]{0,40}|"
                       r"reinstatement with change|currently approved (?:information )?collection|previously approved (?:information )?collection|"
-                      r"(?:OMB|Control|Clearance)[^\n]{0,40}?\b\d{4}-\s?\d{4}\b", re.I)
+                      r"(?:OMB|Control|Clearance)[^\n]{0,40}?\b\d{4}-\s?\d{4}\b|"
+                      # ACF's "Office of Management and Budget #: 0970-0114", SBA's "PRA Number: 3245-0188"
+                      r"(?:Office of Management and Budget|PRA) (?:#|Number|No\.?)\s*:?\s*\d{4}-\s?\d{4}\b|"
+                      # NIH's "0925-0778: Expiration Date 09/30/2026, Revision", "0925-0766--09/30/2026 Revision",
+                      # "0925-0698, REVISION"
+                      r"\b\d{4}-\d{4}(?::\s*Expiration Date [\d/ ]+|--[\d/]+|,)\s*,?\s*(?:Revision|Extension|Reinstatement)\b", re.I)
 
 
 def _flat(s: str | None) -> str:
