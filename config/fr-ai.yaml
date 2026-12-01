@@ -111,8 +111,9 @@ prices_per_million_tokens:
 # Per-run dollar cap (was 2.0). Reaching it fails the run with nothing drafted or sent (run.py, CAP_EXIT).
 # Evidence (2026-12-01): every fr-ai-weekly Actions log to date (39 runs, 45 topic jobs, weeks of 2026-11-16 and
 # 2026-11-23 only). This topic's largest ledger spend: $0.2136 (run 46148080617, week of 2026-11-16; 25 runs). Largest of any topic: $0.2161
-# (fr-nuclear); at $4/$20 per million tokens for Sonnet instead of the $2/$10 below it would be $0.43. 5.0 is
-# over 10x either, for heavier weeks than the two seen so far.
+# (fr-nuclear). The prices above are Anthropic's list prices (claude-api pricing table: Sonnet 5.5 $2/$10, Haiku 5.5
+# $0.10/$0.50 per million tokens; tests/test_prices.py pins them). 5.0 is over 20x that, for heavier weeks than the
+# two seen so far.
 weekly_cap_usd: 5.0
 topics:
 - AI and machine learning
