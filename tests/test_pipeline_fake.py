@@ -89,4 +89,4 @@ def test_running_tally_over_the_cap_stops_the_build(monkeypatch):
 def test_no_limit_note_when_nothing_was_left_out(monkeypatch):
     monkeypatch.setattr(llm, "parse", fake_parse)
     e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS[:1]])
-    assert "Shown from documents" not in e["body"] and "Not read by Claude" not in e["body"]
+    assert "more document" not in e["body"] and "not in the email" not in e["body"]

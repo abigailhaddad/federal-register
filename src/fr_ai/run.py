@@ -171,8 +171,6 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
                                              number=r["repeat_of"]["document_number"])
         elif r.get("companion_of"):
             status = T["full_companion"].format(number=r["companion_of"]["document_number"])
-        elif sc.get("status") == "cap" or p.get("status") == "cap":
-            status = T["full_cap"]
         elif r.get("explored_not_shown"):
             status = T["full_explored_cut"].format(limit=r["explored_not_shown"])
         elif r.get("full_list_only"):
@@ -265,8 +263,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             raise llm.CapReached(f"spent ${ledger.spent:.3f} of ${ledger.cap:.2f}; no room for the subject call")
         out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm)
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
-                                  llm.PICK_MODEL, explored=shown_explored, explored_total=len(eligible_explored),
-                                  unread=len(meta["cap_unreviewed"]))
+                                  llm.PICK_MODEL, explored=shown_explored, explored_total=len(eligible_explored))
     return out
 
 
