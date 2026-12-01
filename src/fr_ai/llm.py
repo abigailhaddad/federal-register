@@ -115,8 +115,9 @@ def numbers(s: str) -> set[str]:
 
 # 2026-11-30: dollar rounding for every Federal Data Stories email. Under $10 million: millions with one decimal, ".0"
 # dropped ($4.7 million, $5 million); $10 million to under $1 billion: whole millions ($136 million from $135.6
-# million); $1 billion and up: billions with at most two decimals ($1.53 billion). Half-up on the decimal value, so
-# $9.95 million is $10 million, $999.5 million is $1 billion and $1.005 billion is $1.01 billion.
+# million); $1 billion and up: billions with one decimal, ".0" dropped ($1.5 billion from $1.53 billion, $40 billion;
+# 2026-12-01). Half-up on the decimal value, so $9.95 million is $10 million, $999.5 million is $1 billion and
+# $1.05 billion is $1.1 billion.
 def _q(d: Decimal, places: int) -> Decimal:
     return d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 
@@ -135,11 +136,11 @@ def round_money_parts(x: float) -> tuple[str, str, str]:
     m0 = _q(a / Decimal(10**6), 0)
     if m0 < 1000:
         return ("-" if x < 0 else ""), _plain(m0), "M"
-    return ("-" if x < 0 else ""), _plain(_q(a / Decimal(10**9), 2)), "B"
+    return ("-" if x < 0 else ""), _plain(_q(a / Decimal(10**9), 1)), "B"
 
 
 def round_money(x: float) -> str:
-    """$315,700,000 -> '$316 million'; 1,534,000,000 -> '$1.53 billion'."""
+    """$315,700,000 -> '$316 million'; 1,534,000,000 -> '$1.5 billion'."""
     sign, n, u = round_money_parts(x)
     return f"{sign}${n} {'million' if u == 'M' else 'billion'}"
 

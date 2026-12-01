@@ -155,7 +155,7 @@ pick_fields:
   why: 'One plain sentence of at most 20 words saying what the document does, leading with the action: ''Ends the rule
     that employees spend a year in a grade before promotion''; ''Lets agencies place employees on paid leave while their
     jobs are eliminated''. Say what it does, not why it matters. Don''t repeat the title, and don''t name the issuing agency
-    (the email already does). Use only names and numbers that appear in the document. Round dollar amounts of $10 million or more to the nearest million (''$315,700,000'' becomes ''$316 million'', ''$135.6 million'' becomes ''$136 million''); from $1 billion use billions with at most two decimals (''$1,534,000,000'' becomes ''$1.53 billion''); under $10 million keep one decimal (''$4,712,000'' becomes ''$4.7 million''). No advice, no hype, no he/she.'
+    (the email already does). Use only names and numbers that appear in the document. Round dollar amounts of $10 million or more to the nearest million (''$315,700,000'' becomes ''$316 million'', ''$135.6 million'' becomes ''$136 million''); from $1 billion use billions with one decimal (''$1,534,000,000'' becomes ''$1.5 billion'', never ''$1.53 billion''); under $10 million keep one decimal (''$4,712,000'' becomes ''$4.7 million''). No advice, no hype, no he/she.'
   quote: 8 to 30 consecutive words copied exactly from the document text above that support the sentence. Copy character for
     character; do not paraphrase or join separate passages.
   consequence: '3: binding rule, executive order or major new requirement or program; 2: proposal, guidance, open comment
