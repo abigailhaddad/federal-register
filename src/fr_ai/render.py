@@ -248,7 +248,11 @@ def top_text(items: list[dict], sent: dt.date) -> str | None:
 
 
 def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, model: str,
-         explored: list[dict] | None = None) -> str:
+         explored: list[dict] | None = None, explored_total: int = 0, unread: int = 0) -> str:
+    """The email. `explored` is what is shown of the documents found outside the keyword search, `explored_total`
+    how many qualified before the limit (patterns.EMAIL_MAX_EXPLORED); `unread` how many documents the keyword
+    search found that Claude never judged because the cost cap was reached. Each limit that leaves documents out
+    is said in the email with its numbers."""
     # Explored items (found by sampling outside the regex) sit in their normal section like any other item,
     # but never lead.
     explored = explored or []
@@ -268,6 +272,10 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
             sec.sort(key=lambda i: lead_key(i, sent))
             out.append(f"**{heading}**")
             out.extend(item_md(i, sent) for i in sec)
+    if explored_total > len(extra):
+        out.append(TEXT["email_explored_more"].format(shown=len(extra), total=explored_total))
+    if unread:
+        out.append(TEXT["email_unread"].format(n=unread))
     out.append("---\n" + footer(how_url(SLUG), REPO_URL, claude=any_claude))   # the --- line is this repo's own
     return "\n\n".join(out) + "\n"
 

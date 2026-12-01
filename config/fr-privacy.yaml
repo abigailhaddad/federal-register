@@ -72,6 +72,11 @@ text:
   full_declined: declined by Claude
   full_dropped: "dropped by the screen model: {reason}"
   full_unclassified: not classified
+  full_explored_cut: "not in the email: found outside the usual search, past the {limit} such documents the email shows"
+  full_cap: "not read by Claude: the weekly cost limit was reached"
+  # in the email, after the last section, whenever a limit kept qualifying documents out (rendered from the counts)
+  email_explored_more: "Shown from documents found outside the usual keyword search: {shown} of {total}. The rest are in this week's full list."
+  email_unread: "Not read by Claude this week because the cost limit was reached: {n} of the documents the keyword search found. They are in this week's full list."
   full_note: " Note: {note}."
   full_why: " Why: {why}"
   full_quote: ' Quote: "{quote}"'

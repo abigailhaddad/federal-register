@@ -42,6 +42,10 @@ def test_build_with_fake_model(monkeypatch):
     assert len(shown) == 2                                   # two explored items, in the Notices section
     assert all(b.index("**Notices**") < b.index(f") {t}  \n") for t in shown)
     assert "[explore]" in e["full_list"]
+    # the limit of two is said in the email with its numbers, and each one left out says why in the full list
+    assert "Shown from documents found outside the usual keyword search: 2 of 10. The rest are in this week's full list." in b
+    assert e["full_list"].count("not in the email: found outside the usual search, past the 2 such documents") == 8
+    assert m["explored_eligible"] == 10
     assert "- [main] [2026-1](" in e["full_list"] and "Rule: Export Controls on Advanced Computing Items (" in e["full_list"]
     assert "Written with Claude." in b
     tiers = sorted({r["tier"] for r in e["log"]})
@@ -80,3 +84,9 @@ def test_running_tally_over_the_cap_stops_the_build(monkeypatch):
         assert "over the $0.50 cap" in str(exc)
         return
     raise AssertionError("running tally not enforced")
+
+
+def test_no_limit_note_when_nothing_was_left_out(monkeypatch):
+    monkeypatch.setattr(llm, "parse", fake_parse)
+    e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS[:1]])
+    assert "Shown from documents" not in e["body"] and "Not read by Claude" not in e["body"]

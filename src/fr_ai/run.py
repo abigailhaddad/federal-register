@@ -171,6 +171,10 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
                                              number=r["repeat_of"]["document_number"])
         elif r.get("companion_of"):
             status = T["full_companion"].format(number=r["companion_of"]["document_number"])
+        elif sc.get("status") == "cap" or p.get("status") == "cap":
+            status = T["full_cap"]
+        elif r.get("explored_not_shown"):
+            status = T["full_explored_cut"].format(limit=r["explored_not_shown"])
         elif r.get("full_list_only"):
             status = T["full_failed"].format(problems="; ".join(p.get("problems") or []))
         elif p.get("include") and p.get("centrality") == "passing":
@@ -226,7 +230,13 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             (items if c["tier"] == "main" else explored).append({"doc": c["doc"], "pick": p, "tier": c["tier"],
                                                                  "companion": c.get("companion")})
     explored.sort(key=lambda i: (-i["pick"]["consequence"], i["doc"]["document_number"]))
-    shown_explored = [i for i in explored if i["pick"].get("centrality") != "passing"][:patterns.EMAIL_MAX_EXPLORED]
+    eligible_explored = [i for i in explored if i["pick"].get("centrality") != "passing"]
+    shown_explored = eligible_explored[:patterns.EMAIL_MAX_EXPLORED]
+    # past the limit: the email says how many were left out, and the full list says why each one was
+    cut = {i["doc"]["document_number"] for i in eligible_explored[patterns.EMAIL_MAX_EXPLORED:]}
+    for r in decisions:
+        if r["tier"] != "main" and r["document_number"] in cut:
+            r["explored_not_shown"] = patterns.EMAIL_MAX_EXPLORED
     emailable = [i for i in items if i["pick"].get("centrality") != "passing"]   # passing mentions: full list only
     log = [explore.log_row(start.isoformat(), r, r["tier"], r["broad_terms"]) for r in decisions]
     meta = {"topic": TOPIC, "week_start": start.isoformat(), "week_end": (start + dt.timedelta(days=6)).isoformat(),
@@ -239,7 +249,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             "passing": sum(1 for i in items if i["pick"].get("centrality") == "passing"),
             "explore_sampled": sum(1 for c in sampled if c["tier"] == "explore"),
             "control_sampled": sum(1 for c in sampled if c["tier"] == "control"),
-            "explored_in_scope": len(explored), "explored_in_email": len(shown_explored),
+            "explored_in_scope": len(explored), "explored_eligible": len(eligible_explored),
+            "explored_in_email": len(shown_explored),
             "documents_without_text": sum(1 for d in docs if not d.get("full_text")),
             "llm": use_llm, "cost": ledger.summary(), "quiet": not (emailable or shown_explored)}
     if any(c.get("routine") for c in cands) or any(c.get("repeat_of") for c in cands):   # topics with these rules
@@ -254,7 +265,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             raise llm.CapReached(f"spent ${ledger.spent:.3f} of ${ledger.cap:.2f}; no room for the subject call")
         out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm)
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
-                                  llm.PICK_MODEL, explored=shown_explored)
+                                  llm.PICK_MODEL, explored=shown_explored, explored_total=len(eligible_explored),
+                                  unread=len(meta["cap_unreviewed"]))
     return out
 
 
