@@ -373,14 +373,28 @@ def today_et() -> dt.date:
     return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date()
 
 
+def count_mismatches(check: dict) -> list[str]:
+    """Days where the rows we hold differ from the API's facet count or its per-day query count, or where the issue
+    table of contents lists a document the API has on that day but the listing didn't return."""
+    return [f"{d['date']}: rows {d['rows']}, facet {d['facet_count']}, query {d['query_count']}"
+            + (f", missing from listing {d['toc_missing_from_listing']}" if d["toc_missing_from_listing"] else "")
+            for d in check["days"] if not d["ok"]]
+
+
 def cmd_daily(dry: bool) -> int:
+    """Uploads each month, then fails (exit 1, so the workflow opens an issue) when any day's rows don't match the
+    API's count. Upload first: a short day is still better than a stale month, and the next run retries it."""
     today = today_et()
     todo = [(today.year, today.month)]
     if today.day <= 10:
         p = today.replace(day=1) - dt.timedelta(days=1)
         todo.insert(0, (p.year, p.month))
+    bad = []
     for y, m in todo:
-        run_month(y, m, today, dry)
+        bad += count_mismatches(run_month(y, m, today, dry))
+    if bad:
+        print("days whose rows don't match the API's count:\n  " + "\n  ".join(bad), file=sys.stderr)
+        return 1
     return 0
 
 
@@ -464,8 +478,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "month":
         y, m = map(int, a.month.split("-"))
-        run_month(y, m, today_et(), a.dry)
-        return 0
+        bad = count_mismatches(run_month(y, m, today_et(), a.dry))
+        if bad:
+            print("days whose rows don't match the API's count:\n  " + "\n  ".join(bad), file=sys.stderr)
+        return 1 if bad else 0
     if a.cmd == "daily":
         return cmd_daily(a.dry)
     if a.cmd == "backfill":

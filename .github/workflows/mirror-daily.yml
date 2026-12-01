@@ -36,8 +36,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[test]"
       - run: pytest -q
+      # exits 1 after uploading when a day's rows don't match the API's count, so the issue step below fires
       - run: fr-mirror daily
-      - run: fr-mirror summary
+      - if: always()
+        run: fr-mirror summary
       - name: Open or comment on issue on failure
         if: failure()
         env:

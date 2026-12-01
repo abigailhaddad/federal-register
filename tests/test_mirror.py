@@ -86,3 +86,19 @@ def test_shrink_guard_edges():
     import pytest
     with pytest.raises(mirror.ShrinkError):
         mirror.check_shrink("2026-11", 79, 100)
+
+
+def test_daily_fails_when_a_day_is_short(monkeypatch):
+    """The daily job uploads, then exits 1 when a day's rows differ from the API's count (2026-12-01 audit)."""
+    day = dt.date(2026, 11, 20)
+    docs = [dict(DOC, document_number=f"2026-2373{i}") for i in range(3)]
+    monkeypatch.setattr(mirror, "today_et", lambda: day)
+    monkeypatch.setattr(mirror, "download", lambda path: None)
+    monkeypatch.setattr(api, "daily_counts", lambda a, b: {d.isoformat(): (3 if d == day else 0)
+                                                            for d in (a + dt.timedelta(i) for i in range((b - a).days + 1))})
+    monkeypatch.setattr(api, "issue_toc", lambda d: None)
+    monkeypatch.setattr(api, "raw_text", lambda url: ("text", "ok"))
+    monkeypatch.setattr(api, "documents_on", lambda d: (docs[:2], 3) if d == day else ([], 0))   # listing short by one
+    assert mirror.cmd_daily(dry=True) == 1
+    monkeypatch.setattr(api, "documents_on", lambda d: (docs, 3) if d == day else ([], 0))
+    assert mirror.cmd_daily(dry=True) == 0
