@@ -68,3 +68,9 @@ def test_the_whole_build_writes_the_subject_from_its_lead(monkeypatch):
     assert e["subject"] == "AI news in the Federal Register: BIS rule revises advanced computing export controls"
     assert seen == [e["meta"]["subject"]["top"]] and seen[0].startswith("The Bureau of Industry and Security issued a rule")
     assert "It takes effect Dec 18." in seen[0]                       # the lead as shown, dates and all
+
+
+def test_fallback_drops_the_agency_frame_and_has_no_ellipsis():
+    s, how = render.subject([BIS], SENT, use_model=False)
+    assert "…" not in s and " issued " not in s and how["how"] == "fallback: the top item's own words"
+    assert s == "AI news in the Federal Register: Addressing Remote Access to Advanced Semiconductors"
