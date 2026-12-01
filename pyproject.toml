@@ -11,7 +11,7 @@ dependencies = [
     "pydantic>=2.7",
     "pyyaml>=6",
     "topic-mail @ git+https://github.com/abigailhaddad/topic-mail@403906c",
-    "congress-common @ git+https://github.com/abigailhaddad/congress-common@acc8011fffc684955fa3035648dee9229e63b616",   # subject.py: the subject line
+    "congress-common @ git+https://github.com/abigailhaddad/congress-common@4bdff593d34df91a8bbe248f82450d98c8f1ff72",   # subject.py: the subject line
 ]
 
 [project.optional-dependencies]
