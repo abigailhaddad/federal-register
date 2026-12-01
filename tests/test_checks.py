@@ -90,3 +90,42 @@ def test_quote_survives_gpo_double_backtick_quotation_marks():
          'Survey" which will be renamed "OPM/Central-21, Annual Employee')
     assert llm.quote_in(q, raw)
     assert not llm.quote_in(q.replace("Annual", "Yearly"), raw)
+
+
+# 2026-23865 (NRC, week of 2026-11-23): Claude's quote was thrown out three times. The raw text, verbatim from
+# https://www.federalregister.gov/documents/full_text/text/2026/11/24/2026-23865.txt (whitespace as GPO wraps it):
+RAW_23865 = ("approving the direct transfer of control of NRC license number SUB-\n1011, (Docket No. 40-9086) from "
+             "International Isotopes Fluoride \nProducts, Inc. (IIFP) to HALEU Energy Fuel, Inc. (HALEU). IIFP holds \n"
+             "the license to a depleted uranium deconversion and fluorine processing \nventure.\n"
+             "sell assets related to its depleted uranium deconversion and fluorine \nprocessing venture--including "
+             "license SUB-1011--to HALEU, a wholly \nowned Nano Nuclear Energy, Inc. subsidiary")
+
+
+def test_quote_survives_gpo_double_hyphen_dash():
+    # GPO writes an em dash as "--"; Claude writes "—" (or "--", or " - ")
+    for dash in ("—", "--", " — ", " - "):
+        q = f"fluorine processing venture{dash}including license SUB-1011{dash}to HALEU, a wholly owned"
+        assert llm.quote_in(q, RAW_23865), dash
+    assert not llm.quote_in("fluorine processing venture—including license SUB-1012—to HALEU", RAW_23865)
+
+
+def test_quote_survives_real_hyphen_at_gpo_line_end():
+    # "SUB-\n1011" is a real hyphen at a line end, not a word split by the line
+    assert llm.quote_in("approving the direct transfer of control of NRC license number SUB-1011, (Docket No. 40-9086)",
+                        RAW_23865)
+    # a word split across a line still matches when quoted whole
+    assert llm.quote_in("proposes to modify the regulation governing federal records",
+                        "proposes to modify the regu-\nlation governing federal records")
+    assert not llm.quote_in("approving the direct transfer of control of NRC license number SUB-1012", RAW_23865)
+
+
+def test_rejected_quote_is_named_in_the_problem():
+    # the full list and the run log must show the quote that was checked, not only the code fallback's
+    from types import SimpleNamespace
+    doc = {"document_number": "2026-23865", "title": "International Isotopes Fluorine Products, Inc.; Consideration",
+           "abstract": "", "full_text": RAW_23865, "agencies": [{"name": "Nuclear Regulatory Commission"}],
+           "agency_names": ["Nuclear Regulatory Commission"]}
+    p = SimpleNamespace(quote="IIFP holds the license to a uranium enrichment venture in Ohio", why="Considers a transfer.",
+                        name="")
+    probs = classify.check_pick(p, doc)
+    assert any(x.startswith("quote not found word for word") and "uranium enrichment venture in Ohio" in x for x in probs)

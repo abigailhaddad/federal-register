@@ -210,7 +210,9 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
         problems.append(f"names the issuing agency ({named[0]}) at the start; start with a verb instead")
     source = "\n".join([doc.get("full_text") or "", doc.get("title") or "", doc.get("abstract") or ""])
     if not llm.quote_in(p.quote, source):   # the quote: from the document itself, never the one it corrects
-        problems.append("quote not found word for word in the document")
+        # the rejected quote goes in the message, so the run log and the full list show what was checked (2026-23865:
+        # the full list showed only the code fallback's quote, and Claude's three rejected quotes were lost)
+        problems.append(f"quote not found word for word in the document: \"{' '.join(p.quote.split())}\"")
     if len(p.quote.split()) > 45:
         problems.append("quote longer than 45 words")
     source += "\n" + "\n".join(corrected_lines(doc))   # a correction's sentence names the program it corrects

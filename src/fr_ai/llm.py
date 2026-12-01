@@ -96,21 +96,29 @@ def parse(model: str, output_cls, system: str, user: str, ledger: Ledger, purpos
 
 # ---------- text checks ----------
 
-def norm(s: str) -> str:
+def norm(s: str, join_line_hyphens: bool = True) -> str:
     s = (s or "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    s = s.replace("—", "-").replace("–", "-").replace("­", "")
+    s = s.replace("–", "-").replace("­", "")
     s = s.replace("``", '"').replace("''", '"')        # GPO raw text writes quotation marks as ``...'' (2026-22837)
     s = re.sub(r"\[\[Page \d+\]\]", " ", s)            # GPO page markers
     s = re.sub(r"\\\d+\\", "", s)                      # GPO footnote markers (\1\)
     s = re.sub(r"-{5,}", " ", s)                          # separator lines (a date split across a page)
-    s = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", s)   # words hyphenated across a line break in GPO text
+    # A dash between words: GPO writes an em dash as "--" ("venture--including", 2026-23865); a quote may have "—",
+    # "--" or a spaced " - ". All become one " -- ".
+    s = re.sub(r"\s*(?:—|-{2,4})\s*|\s+-\s+", " -- ", s)
+    # words hyphenated across a line break in GPO text; or, without joining, a real hyphen that ends a line
+    s = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2" if join_line_hyphens else r"\1-\2", s)
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
 def quote_in(quote: str, text: str, min_words: int = 6) -> bool:
-    """True when the quote appears word for word in the text (case, quotes, dashes and whitespace normalized)."""
+    """True when the quote appears word for word in the text (case, quotes, dashes and whitespace normalized).
+    A hyphen at the end of a GPO line is either a word split by the line ("regu-\\nlation") or a real hyphen
+    ("SUB-\\n1011", 2026-23865), so the text is tried both ways."""
     q = norm(quote).strip(' ."\'…;:,')
-    return len(q.split()) >= min_words and q in norm(text)
+    if len(q.split()) < min_words:
+        return False
+    return q in norm(text) or q in norm(text, join_line_hyphens=False)
 
 
 def numbers(s: str) -> set[str]:
