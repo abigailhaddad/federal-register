@@ -1192,5 +1192,730 @@
    ],
    "full_text": null
   }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-21647",
+   "publication_date": "2026-10-23",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; Renewal of a New Information Collection Request: Request for Revocation of Authority Granted",
+   "abstract": "In accordance with the Paperwork Reduction Act of 1995, FMCSA announces its plan to submit the Information Collection Request (ICR) described below to the Office of Management and Budget (OMB) for review and approval. FMCSA requests approval to renew the previously approved ICR now titled \"Request for Revocation of Authority Granted,\" OMB Control No. 2126-0018. This ICR allows certain transportation industry registrants, such as motor carriers, freight forwarders, and property brokers, to request the voluntary revocation of all or part of their operating authority registration utilizing Form OCE-46.",
+   "action": "Notice and request for comments.",
+   "dates": "Comments on this notice must be received on or before November 23, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Federal Motor Carrier Safety Administration",
+     "name": "Federal Motor Carrier Safety Administration",
+     "id": 181,
+     "url": "https://www.federalregister.gov/agencies/federal-motor-carrier-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/181",
+     "parent_id": 492,
+     "slug": "federal-motor-carrier-safety-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Docket No. FMCSA-2026-1090"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "FMCSA",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-10-23",
+       "updated_at": "2026-11-24T00:01:44.134-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/FMCSA-2026-1090-0002",
+       "allow_late_comments": false,
+       "id": "FMCSA-2026-1090-0002",
+       "comment_end_date": "2026-11-24",
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "FMCSA-2026-1090",
+     "title": "Agency Information Collection Activities; Renewal of an Approved Information Collection: Request for Revocation of Authority Granted"
+    }
+   ],
+   "comments_close_on": "2026-11-23",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66911",
+   "volume": 91,
+   "start_page": 66911,
+   "end_page": 66912,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Request for Revocation of Authority Granted",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21647/agency-information-collection-activities-renewal-of-a-new-information-collection-request-request-for",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-23/pdf/2026-21647.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/23/2026-21647.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/23/2026-21647.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/23/2026-21647.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21647?publication_date=2026-10-23",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21647.pdf?1792673110",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Transportation Department",
+    "Federal Motor Carrier Safety Administration"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 204 (Friday, October 23, 2026)]\n[Notices]\n[Pages 66911-66912]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-21647]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF TRANSPORTATION\n\nFederal Motor Carrier Safety Administration\n\n[Docket No. FMCSA-2026-1090]\n\n\nAgency Information Collection Activities; Renewal of a New \nInformation Collection Request: Request for Revocation of Authority \nGranted\n\nAGENCY: Federal Motor Carrier Safety Administration (FMCSA), Department \nof Transportation (DOT).\n\nACTION: Notice and request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In accordance with the Paperwork Reduction Act of 1995, FMCSA \nannounces its plan to submit the Information Collection Request (ICR) \ndescribed below to the Office of Management and Budget (OMB) for review \nand approval. FMCSA requests approval to renew the previously approved \nICR now titled ``Request for Revocation of Authority Granted,'' OMB \nControl No. 2126-0018. This ICR allows certain transportation industry \nregistrants, such as motor carriers, freight forwarders, and property \nbrokers, to request the voluntary revocation of all or part of their \noperating authority registration utilizing Form OCE-46.\n\nDATES: Comments on this notice must be received on or before November \n23, 2026.\n\nADDRESSES: Written comments and recommendations for the proposed \ninformation collection should be submitted within 30 days of \npublication of this notice to www.reginfo.gov/public/do/PRAMain. Find \nthis information collection by selecting ``Currently under 30-day \nReview--Open\n\n[[Page 66912]]\n\nfor Public Comments'' or by using the search function.\n\nFOR FURTHER INFORMATION CONTACT: Mr. Jeffrey Secrist, Office of \nRegistration, Chief, Registration Division, DOT, FMCSA, 1200 New Jersey \nAvenue SE, Washington, DC 20590-0001; (202) 385-2367; \n[email protected].\n\nSUPPLEMENTARY INFORMATION: \n    Title: Request for Revocation of Authority Granted.\n    OMB Control Number: 2126-0018.\n    Type of Request: Renewal of a currently approved information \ncollection.\n    Respondents: For-hire motor carriers, freight forwarders, and \nproperty brokers.\n    Estimated Number of Respondents: 5,711.\n    Estimated Time per Response: 15 minutes.\n    Expiration Date: December 31, 2026.\n    Frequency of Response: Other (as needed).\n    Estimated Total Annual Burden: 1,428 hours.\n\nBackground\n\n    FMCSA registers for-hire motor carriers of regulated commodities \nunder 49 U.S.C. 13902, surface freight forwarders under 49 U.S.C. \n13903, and property brokers under 49 U.S.C. 13904. Each registration is \neffective from the date specified under 49 U.S.C. 13905 (c). Subsection \n(d) of 49 U.S.C. 13905 also provides that on application of the \nregistrant, the Secretary may amend or revoke a registration, and hence \nthe registrant's operating authority.\n    Form OCE-46 allows these registrants to apply voluntarily for \nrevocation of their operating authority or parts thereof. If the \nregistrant fails to maintain evidence of the required level of \ninsurance coverage on file with FMCSA, its operating authority will be \nrevoked involuntarily. Although the effect of both types of revocation \nis the same, some registrants prefer to request voluntary revocation. \nFor various business reasons, a registrant may request revocation of \nsome part, but not all, of its operating authority. This information \ncollection, which supports the DOT Strategic Goal of Safety, reflects \nmodified estimates of burden hours and costs. For respondents, the \nprogram adjustment has resulted in decreased total burden hours and a \ndecrease in respondent costs. The burden hour decrease is due to an \nestimated decrease in the number of annual filings of Form OCE-46 from \n8,699 to 5,711 per year, resulting in a decrease of 2,988 responses and \n747 burden hours. The estimated annual labor cost for industry \nresulting from submitting Form OCE-46 is $51,422, a decrease of \n$15,765. The total annual non-labor respondent cost has decreased by \n$8,177. This decrease is due to the decrease in the number of \nrespondents. While the online submission option exists, FMCSA still \nestimates that approximately 1,517 respondents (approximately 27 \npercent of the total number of respondents) will continue to file the \nform by mail, which incurs notarization and postage fees. For the \nFederal Government, the program costs have decreased by $14,513 due to \nthe decrease in the number of forms received by FMCSA.\n    On May 14, 2026, FMCSA published a Federal Register notice allowing \nfor a 60-day comment period on this ICR (91 FR 27483). The comment \nperiod closed on July 13, 2026 and no comments were received.\n    Public Comments Invited: You are asked to comment on any aspect of \nthis information collection, including: (1) whether the proposed \ncollection is necessary for the performance of FMCSA's functions; (2) \nthe accuracy of the estimated burden; (3) ways for FMCSA to enhance the \nquality, usefulness, and clarity of the collected information; and (4) \nways that the burden could be minimized without reducing the quality of \nthe collected information.\n\n    Issued under the authority of 49 CFR 1.87.\nJonathan Mueller,\nActing Associate Administrator, Office of Research and Registration.\n[FR Doc. 2026-21647 Filed 10-22-26; 8:45 am]\nBILLING CODE 4910-EX-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-21707",
+   "publication_date": "2026-10-23",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Information Collection; Improving Customer Experience (OMB Circular A-11, Section 280 Implementation)",
+   "abstract": "The National Science Foundation (NSF) has submitted the following information collection requirement to OMB for review and clearance under the Paperwork Reduction Act of 1995. This is the second notice for public comment; the first was published in the Federal Register, and no comments were received. NSF is forwarding the proposed submission to the Office of Management and Budget (OMB) for clearance simultaneously with the publication of this second notice.",
+   "action": "Notice; request for comment.",
+   "dates": "Written comments and recommendations for the proposed information collection should be sent within 30 days of publication of this notice to www.reginfo.gov/public/do/PRAmain. Find this particular information collection by selecting \"Currently under 30-day Review-- Open for Public Comments\" or by using the search function.",
+   "agencies": [
+    {
+     "raw_name": "NATIONAL SCIENCE FOUNDATION",
+     "name": "National Science Foundation",
+     "id": 366,
+     "url": "https://www.federalregister.gov/agencies/national-science-foundation",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/366",
+     "parent_id": null,
+     "slug": "national-science-foundation"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "NSF",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-10-23",
+       "updated_at": "2026-10-23T09:00:30.602-04:00",
+       "comment_url": "https://www.regulations.gov/commenton/NSF_FRDOC_0001-3643",
+       "allow_late_comments": false,
+       "id": "NSF_FRDOC_0001-3643",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "NSF_FRDOC_0001",
+     "title": "Recently Posted NSF Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66873",
+   "volume": 91,
+   "start_page": 66873,
+   "end_page": 66874,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Improving Customer Experience (OMB Circular A11, Section 280 Implementation)",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21707/information-collection-improving-customer-experience-omb-circular-a-11-section-280-implementation",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-23/pdf/2026-21707.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/23/2026-21707.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/23/2026-21707.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/23/2026-21707.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21707?publication_date=2026-10-23",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21707.pdf?1792673116",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "National Science Foundation"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 204 (Friday, October 23, 2026)]\n[Notices]\n[Pages 66873-66874]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-21707]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nNATIONAL SCIENCE FOUNDATION\n\n\nInformation Collection; Improving Customer Experience (OMB \nCircular A-11, Section 280 Implementation)\n\nAGENCY: National Science Foundation.\n\nACTION: Notice; request for comment.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The National Science Foundation (NSF) has submitted the \nfollowing information collection requirement to OMB for review and \nclearance under the Paperwork Reduction Act of 1995. This is the second \nnotice for public comment; the first was published in the Federal \nRegister, and no comments were received. NSF is forwarding the proposed \nsubmission to the Office of Management and Budget (OMB) for clearance \nsimultaneously with the publication of this second notice.\n\nDATES: Written comments and recommendations for the proposed \ninformation collection should be sent within 30 days of publication of \nthis notice to www.reginfo.gov/public/do/PRAmain. Find this particular \ninformation collection by selecting ``Currently under 30-day Review--\nOpen for Public Comments'' or by using the search function.\n\nFOR FURTHER INFORMATION CONTACT: Suzanne H. Plimpton, Reports Clearance \nOfficer, National Science Foundation, 401 Dulany Street, Alexandria, VA \n22314, or send email to [email protected]. Individuals who use a \ntelecommunications device for the deaf (TDD) may call the Federal \nInformation Relay Service (FIRS) at 1-800-877-8339, which is accessible \n24 hours a day, 7 days a week, 365 days a year (including federal \nholidays).\n    Copies of the submission may be obtained by calling 703-292-7556.\n\nSUPPLEMENTARY INFORMATION: NSF may not conduct or sponsor a collection \nof information unless the collection of information displays a \ncurrently valid OMB control number and the agency informs potential \npersons who are to respond to the collection of information that such \npersons are not required to respond to the collection of information \nunless it displays a currently valid OMB control number.\n    Title: Improving Customer Experience (OMB Circular A-11, Section \n280 Implementation).\n    OMB Clearance Number: 3145-0254.\n    Abstract: A modern, streamlined and responsive customer experience \nmeans raising government-wide customer experience to the average of the \nprivate sector service industry; developing indicators for high-impact \nFederal programs to monitor progress towards excellent customer \nexperience and mature digital services; and providing the structure \n(including increasing transparency) and resources to ensure customer \nexperience is a focal point for agency leadership.\n    This proposed information collection activity provides a means to \ngarner customer and stakeholder feedback in an efficient, timely manner \nin accordance with the Administration's commitment to improving \ncustomer service delivery as discussed in Section 280 of OMB Circular \nA-11 at https://www.performance.gov/cx/a11-280.pdf.\n    As discussed in OMB guidance, agencies should identify their \nhighest-impact customer journeys (using customer volume, annual program \ncost, and/or knowledge of customer priority as weighting factors) and \nselect touchpoints/transactions within those journeys to collect \nfeedback.\n    These results will be used to improve the delivery of Federal \nservices and programs. It will also provide government-wide data on \ncustomer experience that can be displayed on www.performance.gov to \nhelp build transparency and accountability of Federal programs to the \ncustomers they serve.\n    As a general matter, these information collections will not result \nin any new system of records containing privacy information and will \nnot ask questions of a sensitive nature, such as sexual behavior and \nattitudes, religious beliefs, and other matters that are commonly \nconsidered private.\n    NSF will only submit collections if they meet the following \ncriteria.\n     The collections are voluntary;\n     The collections are low-burden for respondents (based on \nconsiderations of total burden hours or burden-hours per respondent) \nand are low-cost for both the respondents and the Federal Government;\n     The collections are non-controversial and do not raise \nissues of concern to other Federal agencies;\n     Any collection is targeted to the solicitation of opinions \nfrom respondents who have experience with the program or may have \nexperience with the program in the near future;\n     Personally identifiable information (PII) is collected \nonly to the extent necessary and is not retained;\n     Information gathered is intended to be used for general \nservice improvement and program management purposes\n     Upon agreement between OMB and the agency all or a subset \nof information may be released as part of A-11, Section 280 \nrequirements only on performance.gov. Summaries of customer research \nand user testing activities may be included in public-facing customer \njourney maps or summaries.\n     Additional release of data must be done coordinated with \nOMB.\n    These collections will allow for ongoing, collaborative and \nactionable communications between the Agency, its customers and \nstakeholders, and OMB as it monitors agency compliance on Section 280. \nThese responses will inform efforts to improve or maintain the quality \nof service offered to the public. If this information is not collected, \nvital feedback from customers and stakeholders on services will be \nunavailable.\n    Current Action: Renewal of a Collection of Information.\n    Type of Review: Regular.\n    Affected Public: Individuals and Households, Businesses and \nOrganizations, State, Local or Tribal Government.\n    Estimated Number of Respondents: Below is a preliminary estimate of \nthe aggregate burden hours for this new collection. NSF will provide \nrefined estimates of burden in subsequent notices.\n    Average Expected Annual Number of Activities: Approximately five \ntypes of customer experience activities such as feedback surveys, focus \ngroups, user testing, and interviews.\n    Average Number of Respondents per Activity: 1 response per \nrespondent per activity.\n    Annual Responses: 2,001,550.\n    Average Minutes per Response: 2 minutes-60 minutes, dependent upon \nactivity.\n    Burden Hours: NSF requests approximately 101,125 burden hours.\n    Request for Comments: Comments submitted in response to this notice \nwill be summarized and/or included in the request for OMB approval. \nComments are invited on: (a) Whether the collection of information is \nnecessary for the proper performance of the functions of the agency, \nincluding whether the information shall have practical utility; (b) the \naccuracy of the agency's estimate of the burden of the collection of \ninformation; (c) ways to enhance the quality, utility, and clarity\n\n[[Page 66874]]\n\nof the information to be collected; (d) ways to minimize the burden of \nthe collection of information on respondents, including through the use \nof automated collection techniques or other forms of information \ntechnology; and (e) estimates of capital or start-up costs and costs of \noperation, maintenance, and purchase of services to provide \ninformation.\n    Burden means the total time, effort, or financial resources \nexpended by persons to generate, maintain, retain, disclose or provide \ninformation to or for a Federal agency. This includes the time needed \nto review instructions; to develop, acquire, install and utilize \ntechnology and systems for the purpose of collecting, validating and \nverifying information, processing and maintaining information, and \ndisclosing and providing information; to train personnel and to be able \nto respond to a collection of information, to search data sources, to \ncomplete and review the collection of information; and to transmit or \notherwise disclose the information.\n\n    Dated: October 21, 2026.\nSuzanne H. Plimpton,\nReports Clearance Officer, National Science Foundation.\n[FR Doc. 2026-21707 Filed 10-22-26; 8:45 am]\nBILLING CODE 7555-01-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23042",
+   "publication_date": "2026-11-12",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Information Collection Being Submitted for Review and Approval to Office of Management and Budget",
+   "abstract": "As part of its continuing effort to reduce paperwork burdens, as required by the Paperwork Reduction Act (PRA) of 1995, the Federal Communications Commission (FCC or the Commission) invites the general public and other Federal Agencies to take this opportunity to comment on the following information collection. Pursuant to the Small Business Paperwork Relief Act of 2002, the FCC seeks specific comment on how it can further reduce the information collection burden for small business concerns with fewer than 25 employees.",
+   "action": "Notice; request for comments.",
+   "dates": "Written comments and recommendations for the proposed information collection should be submitted on or before December 14, 2026.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL COMMUNICATIONS COMMISSION",
+     "name": "Federal Communications Commission",
+     "id": 161,
+     "url": "https://www.federalregister.gov/agencies/federal-communications-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/161",
+     "parent_id": null,
+     "slug": "federal-communications-commission"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "OMB 3060-0678",
+    "FR ID 376960"
+   ],
+   "dockets": [],
+   "comments_close_on": "2026-12-14",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 72870",
+   "volume": 91,
+   "start_page": 72870,
+   "end_page": 72872,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/12/2026-23042/information-collection-being-submitted-for-review-and-approval-to-office-of-management-and-budget",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/pdf/2026-23042.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/12/2026-23042.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/12/2026-23042.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/12/2026-23042.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23042?publication_date=2026-11-12",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23042.pdf?1794318325",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Federal Communications Commission"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 217 (Thursday, November 12, 2026)]\n[Notices]\n[Pages 72870-72872]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23042]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nFEDERAL COMMUNICATIONS COMMISSION\n\n[OMB 3060-0678; FR ID 376960]\n\n\nInformation Collection Being Submitted for Review and Approval to \nOffice of Management and Budget\n\nAGENCY: Federal Communications Commission.\n\n[[Page 72871]]\n\n\nACTION: Notice; request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: As part of its continuing effort to reduce paperwork burdens, \nas required by the Paperwork Reduction Act (PRA) of 1995, the Federal \nCommunications Commission (FCC or the Commission) invites the general \npublic and other Federal Agencies to take this opportunity to comment \non the following information collection. Pursuant to the Small Business \nPaperwork Relief Act of 2002, the FCC seeks specific comment on how it \ncan further reduce the information collection burden for small business \nconcerns with fewer than 25 employees.\n\nDATES: Written comments and recommendations for the proposed \ninformation collection should be submitted on or before December 14, \n2026.\n\nADDRESSES: Comments should be sent to www.reginfo.gov/public/do/PRAMain. Find this particular information collection by selecting \n``Currently under 30-day Review--Open for Public Comments'' or by using \nthe search function. Your comment must be submitted into \nwww.reginfo.gov per the above instructions for it to be considered. In \naddition to submitting in www.reginfo.gov also send a copy of your \ncomment on the proposed information collection to Cathy Williams, FCC, \nvia email to [email protected] and to [email protected]. Include in the \ncomments the OMB control number as shown in the SUPPLEMENTARY \nINFORMATION below.\n\nFOR FURTHER INFORMATION CONTACT: For additional information or copies \nof the information collection, contact Cathy Williams at (202) 418-\n2918. To view a copy of this information collection request (ICR) \nsubmitted to OMB: (1) go to the web page http://www.reginfo.gov/public/do/PRAMain, (2) look for the section of the web page called ``Currently \nUnder Review,'' (3) click on the downward-pointing arrow in the \n``Select Agency'' box below the ``Currently Under Review'' heading, (4) \nselect ``Federal Communications Commission'' from the list of agencies \npresented in the ``Select Agency'' box, (5) click the ``Submit'' button \nto the right of the ``Select Agency'' box, (6) when the list of FCC \nICRs currently under review appears, look for the Title of this ICR and \nthen click on the ICR Reference Number. A copy of the FCC submission to \nOMB will be displayed.\n\nSUPPLEMENTARY INFORMATION: The Commission may not conduct or sponsor a \ncollection of information unless it displays a currently valid Office \nof Management and Budget (OMB) control number. No person shall be \nsubject to any penalty for failing to comply with a collection of \ninformation subject to the PRA that does not display a valid OMB \ncontrol number.\n    As part of its continuing effort to reduce paperwork burdens, as \nrequired by the Paperwork Reduction Act (PRA) of 1995 (44 U.S.C. 3501-\n3520), the FCC invited the general public and other Federal Agencies to \ntake this opportunity to comment on the following information \ncollection. Comments are requested concerning: (a) Whether the proposed \ncollection of information is necessary for the proper performance of \nthe functions of the Commission, including whether the information \nshall have practical utility; (b) the accuracy of the Commission's \nburden estimates; (c) ways to enhance the quality, utility, and clarity \nof the information collected; and (d) ways to minimize the burden of \nthe collection of information on the respondents, including the use of \nautomated collection techniques or other forms of information \ntechnology. Pursuant to the Small Business Paperwork Relief Act of \n2002, Public Law 107-198, see 44 U.S.C. 3506(c)(4), the FCC seeks \nspecific comment on how it might ``further reduce the information \ncollection burden for small business concerns with fewer than 25 \nemployees.''\n    OMB Control No.: 3060-0678.\n    Title: Part 25 of the Federal Communications Commission's Rules \nGoverning the Licensing of, and Spectrum Usage by Commercial Earth \nStations and Space Station.\n    Form Nos.: FCC Form 312, FCC Form 312-EZ, FCC Form 312-R and \nSchedules A, B and S.\n    Type of Review: Revision of a currently approved information \ncollection.\n    Respondents: Business or other for-profit entities and not-for-\nprofit institutions.\n    Number of Respondents and Responses: 4,171 respondents; 4,223 \nresponses.\n    Estimated Time per Response: 0.5-78 hours per response.\n    Frequency of Response: On occasion, one time, and annual reporting \nrequirements; third-party disclosure requirements; recordkeeping \nrequirement.\n    Obligation to Respond: Required to obtain or retain benefits. The \nCommission has statutory authority for the information collection \nrequirements under 47 U.S.C. 154, 301, 302, 303, 307, 309, 310, 319, \n332, 605, and 721.\n    Total Annual Burden: 37,129 hours.\n    Annual Cost Burden: $7,159,040.\n    Needs and Uses: On August 8, 2025, the Commission released a Second \nReport and Order, FCC 25-48, IB Docket Nos. 22-411 and 22-271, titled \n``Expediting Initial Processing of Satellite and Earth Station \nApplications; Space Innovation.'' In this Second Report and Order, the \nCommission streamlines, simplifies, and modernizes the processing of \nspace and earth station applications. Specifically, the Second Report \nand Order: (1) adopts a new process by which earth station operators \nmay receive a baseline license without identifying a specific satellite \npoint of communication, and adopts a procedure by which earth station \napplicants can easily add or remove identified points of communication; \n(2) expands the list of license modifications that do not require prior \nauthorization; (3) eliminates the requirement to retain paper copies of \napplications; (4) changes the default ex parte status of all space \nstation and earth station applications from ``restricted'' to ``permit-\nbut-disclose;'' (5) adopts expanded timeframes to file license renewal \napplications for earth stations and replacement applications for non-\ngeostationary orbit (NGSO) space stations; (6) provides non-U.S. \nlicensed market access grantees the ability to receive the equivalent \nof a grant of special temporary authority; and (7) adopts a 30-day shot \nclock for earth station renewal applications.\n    The relevant rules for purposes of this revised information \ncollection are Sec. Sec.  25.110(e), 25.117(i), 25.118(a)(3), \n25.118(b)(1), 25.118(b)(2), 25.118(b)(3), 25.118(e)(4), 25.118(h), and \n25.137(h).\n    On May 1, 2026, the Commission released a Report and Order, FCC 26-\n26, SB Docket No. 25-157, titled ``Modernizing Spectrum Sharing for \nSatellite Broadband.'' In this Report and Order the Commission replaced \nthe Equivalent Power Flux Density (EPFD) framework with modern, \nperformance-based geostationary orbit (GSO) protection criteria that \ntake account of the improved spectrum sharing possibilities that modern \nsatellite technology has brought, including through use of adaptive \ncoding and modulation (ACM). As relevant to this information \ncollection, a non-geostationary orbit (NGSO) FSS applicant must either \ncertify that it has completed a coordination agreement with any \noperational co-frequency GSO satellite network, or submit for \nCommission approval a compatibility showing which demonstrates by use \nof a degraded throughput methodology that it will not cause \nunacceptable interference to any such system with which coordination \nhas not been completed.\n\n[[Page 72872]]\n\n    The relevant rules for purposes of this revised information \ncollection are Sec. Sec.  25.146(a)(3) and 25.289(a)(2).\n    The new information collection requirements in this collection \nremove previously required information collections that are no longer \nconsidered necessary. In addition, the new information is required to \nensure that applicants are meeting the Commission's rules when they \nmodify their systems without prior approval from the Commission. In \naddition, the information is required to ensure that the public and the \nCommission are provided with accurate information about the operations \nof a system. amended the registration and verification requirements for \nindividual users.\n\nFederal Communications Commission.\nMarlene Dortch,\nSecretary, Office of the Secretary.\n[FR Doc. 2026-23042 Filed 11-10-26; 8:45 am]\nBILLING CODE 6712-01-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23192",
+   "publication_date": "2026-11-13",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; Electronic Logbook for the Commercial Shrimp Fishery in the Gulf of America",
+   "abstract": "The Department of Commerce, in accordance with the Paperwork Reduction Act of 1995 (PRA), invites the general public and other Federal agencies to comment on proposed, and continuing information collections, which helps us assess the impact of our information collection requirements and minimize the public's reporting burden. The purpose of this notice is to allow for 60 days of public comment preceding submission of the collection to OMB.",
+   "action": "Notice of information collection, request for comment.",
+   "dates": "To ensure consideration, comments regarding this proposed information collection must be received on or before January 12, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF COMMERCE",
+     "name": "Commerce Department",
+     "id": 54,
+     "url": "https://www.federalregister.gov/agencies/commerce-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+     "parent_id": null,
+     "slug": "commerce-department"
+    },
+    {
+     "raw_name": "National Oceanic and Atmospheric Administration",
+     "name": "National Oceanic and Atmospheric Administration",
+     "id": 361,
+     "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+     "parent_id": 54,
+     "slug": "national-oceanic-and-atmospheric-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2027-01-12",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 73213",
+   "volume": 91,
+   "start_page": 73213,
+   "end_page": 73214,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Electronic Logbook for the Commercial Shrimp Fishery in the Gulf of America",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/13/2026-23192/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-omb-for",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-13/pdf/2026-23192.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/13/2026-23192.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/13/2026-23192.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/13/2026-23192.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23192?publication_date=2026-11-13",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23192.pdf?1794491122",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Commerce Department",
+    "National Oceanic and Atmospheric Administration"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 218 (Friday, November 13, 2026)]\n[Notices]\n[Pages 73213-73214]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23192]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF COMMERCE\n\nNational Oceanic and Atmospheric Administration\n\n\nAgency Information Collection Activities; Submission to the \nOffice of Management and Budget (OMB) for Review and Approval; Comment \nRequest; Electronic Logbook for the Commercial Shrimp Fishery in the \nGulf of America\n\nAGENCY: National Oceanic & Atmospheric Administration (NOAA), Commerce.\n\nACTION: Notice of information collection, request for comment.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The Department of Commerce, in accordance with the Paperwork \nReduction Act of 1995 (PRA), invites the general public and other \nFederal agencies to comment on proposed, and continuing information \ncollections, which helps us assess the impact of our information \ncollection requirements and minimize the public's reporting burden. The \npurpose of this notice is to allow for 60 days of public comment \npreceding submission of the collection to OMB.\n\nDATES: To ensure consideration, comments regarding this proposed \ninformation collection must be received on or before January 12, 2027.\n\nADDRESSES: Interested persons are invited to submit written comments to \nAdrienne Thomas, NOAA PRA Officer, at [email protected]. Please \nreference OMB Control Number 0648-0543 in the subject line of your \ncomments. All comments received are\n\n[[Page 73214]]\n\npart of the public record and will generally be posted on https://www.regulations.gov without change. Do not submit Confidential Business \nInformation or otherwise sensitive or protected information.\n\nFOR FURTHER INFORMATION CONTACT: Requests for additional information or \nspecific questions related to collection activities should be directed \nto Rebecca Smith, National Marine Fisheries Service, Southeast \nFisheries Science Center, Fisheries Statistics Division, 4700 Avenue U, \nGalveston, TX 77551, 409-210-1817, or [email protected].\n\nSUPPLEMENTARY INFORMATION:\n\nI. Abstract\n\n    This request is for extension of a current information collection. \nThe Magnuson-Stevens Fishery Conservation and Management Act (Magnuson-\nStevens Act) authorizes the Gulf Fishery Management Council (Council) \nto prepare and amend fishery management plans for any fishery in waters \nunder its jurisdiction. NMFS manages the commercial shrimp fishery in \nFederal waters of the Gulf of America (Gulf) under the Fishery \nManagement Plan for the Shrimp Fishery of the Gulf. The electronic \nlogbook (ELB) regulations for the Gulf shrimp fishery may be found at \n50 CFR 622.51(a)(2).\n    As of October 1, 2026, there are approximately 1,171 valid or \nrenewable Federal permits to commercially harvest shrimp from the \nexclusive economic zone (EEZ) in the Gulf. Monitoring shrimp vessels, \noperating together with many other fishing vessels of differing sizes, \ngears types used, and fishing capabilities, is made even more \nchallenging by seasonal variability in shrimp abundance and price, and \nthe broad geographic distribution of the fleet. ELBs provide a precise \nmeans of estimating the amount of shrimp fishing effort. Using ELBs to \nestimate fishing effort serves an important role to help estimate \nbycatch in the Gulf shrimp fleet.\n\nII. Method of Collection\n\n    The ELB unit automatically collects fishing effort data and \nrequires manual removal and swapping of the memory cards to be mailed \nto the NMFS Galveston Laboratory twice per year. The current ELB unit \nonce transmitted these data via a cellular phone connection activated \nwhen the vessel is within non-roaming cellular range. However, since \nthe 3G cellular technology discontinued in 2020, the manual collection \nof memory cards is the new collection method. NMFS, the shrimp industry \nand Council are developing a 3-part plan to phase out, test and \nimplement a modernized replacement device that will automatically \ncollect fishing effort data and transmit those data via a cellular \nphone connection activated when the vessel is within non-roaming \ncellular range.\n\nIII. Data\n\n    OMB Control Number: 0648-0543.\n    Form Number(s): None.\n    Type of Review: Regular submission--extension of a current \ninformation collection.\n    Affected Public: Individuals or households; Business or other for-\nprofit organizations.\n    Estimated Number of Respondents: 1,171.\n    Estimated Time per Response: 3 hours.\n    Estimated Total Annual Burden Hours: 3,513 hours.\n    Estimated Total Annual Cost to Public: $0 in recordkeeping or \nreporting costs.\n    Respondent's Obligation: Mandatory.\n    Legal Authority: Magnuson-Stevens Fishery Conservation and \nManagement Act, Fishing Regulation 50 CFR 622.51(a)(2).\n\nIV. Request for Comments\n\n    We are soliciting public comments to permit the Department/Bureau \nto: (a) Evaluate whether the proposed information collection is \nnecessary for the proper functions of the Department, including whether \nthe information will have practical utility; (b) Evaluate the accuracy \nof our estimate of the time and cost burden for this proposed \ncollection, including the validity of the methodology and assumptions \nused; (c) Evaluate ways to enhance the quality, utility, and clarity of \nthe information to be collected; and (d) Minimize the reporting burden \non those who are to respond, including the use of automated collection \ntechniques or other forms of information technology.\n    Comments that you submit in response to this notice are a matter of \npublic record. We will include or summarize each comment in our request \nto OMB to approve this information collection request. Before including \nyour address, phone number, email address, or other personal \nidentifying information in your comment, you should be aware that your \nentire comment--including your personal identifying information--may be \nmade publicly available at any time. While you may ask us in your \ncomment to withhold your personal identifying information from public \nreview, we cannot guarantee that we will be able to do so.\n\nSheleen Dumas,\nDepartmental PRA Compliance Officer, Office of the Under Secretary for \nEconomic Affairs, Commerce Department.\n[FR Doc. 2026-23192 Filed 11-12-26; 8:45 am]\nBILLING CODE 3510-22-P"
+  }
+ },
+ {
+  "expect": "routine",
+  "doc": {
+   "document_number": "2026-23468",
+   "publication_date": "2026-11-18",
+   "type": "Notice",
+   "subtype": null,
+   "title": "30-Day Proposed Information Collection: Addendum to Declaration for Federal Employment (OF 306), Indian Health Service, Child Care and Indian Child Care Worker Positions",
+   "abstract": "In compliance with the Paperwork Reduction Act of 1995, the Indian Health Service (IHS) invites the general public to take this opportunity to comment on a new information collection titled, \"Addendum to Declaration for Federal Employment (OF 306), Indian Health Service, Child Care and Indian Child Care Worker Positions,\" Office of Management and Budget (OMB), Control Number 0917-0028. The purpose of this notice is to announce the IHS's intent to submit this information collection to OMB and to allow 30 days for public comment to be sent directly to OMB. A copy of the supporting statement is available at www.regulations.gov (see Docket ID IHS_FRDOC_0001-0293).",
+   "action": "Notice and request for comments.",
+   "dates": "December 18, 2026. Any comments regarding this information collection are best assured of having full effect if received within 30 days of the date of this publication.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Indian Health Service",
+     "name": "Indian Health Service",
+     "id": 237,
+     "url": "https://www.federalregister.gov/agencies/indian-health-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/237",
+     "parent_id": 221,
+     "slug": "indian-health-service"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "IHS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-18",
+       "updated_at": "2026-11-18T09:05:45.833-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/IHS_FRDOC_0001-0563",
+       "allow_late_comments": false,
+       "id": "IHS_FRDOC_0001-0563",
+       "comment_end_date": null,
+       "regulations_dot_gov_open_for_comment": false
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "IHS_FRDOC_0001",
+     "title": "Recently Posted IHS Rules and Notices."
+    }
+   ],
+   "comments_close_on": null,
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 74178",
+   "volume": 91,
+   "start_page": 74178,
+   "end_page": 74179,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Addendum to Declaration for Federal Employment, Indian Health Service, Child Care and Indian Child Care Worker Positions",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23468/30-day-proposed-information-collection-addendum-to-declaration-for-federal-employment-of-306-indian",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-18/pdf/2026-23468.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/18/2026-23468.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/18/2026-23468.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/18/2026-23468.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23468?publication_date=2026-11-18",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23468.pdf?1794923119",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Indian Health Service"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 221 (Wednesday, November 18, 2026)]\n[Notices]\n[Pages 74178-74179]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23468]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF HEALTH AND HUMAN SERVICES\n\nIndian Health Service\n\n\n30-Day Proposed Information Collection: Addendum to Declaration \nfor Federal Employment (OF 306), Indian Health Service, Child Care and \nIndian Child Care Worker Positions\n\nAGENCY: Indian Health Service, HHS.\n\nACTION: Notice and request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In compliance with the Paperwork Reduction Act of 1995, the \nIndian Health Service (IHS) invites the general public to take this \nopportunity to comment on a new information collection titled, \n``Addendum to Declaration for Federal Employment (OF 306), Indian \nHealth Service, Child Care and Indian Child Care Worker Positions,'' \nOffice of Management and Budget (OMB), Control Number 0917-0028. The \npurpose of this notice is to announce the IHS's intent to submit this \ninformation collection to OMB and to allow 30 days for public comment \nto be sent directly to OMB. A copy of the supporting statement is \navailable at www.regulations.gov (see Docket ID IHS_FRDOC_0001-0293).\n\nDATES: December 18, 2026. Any comments regarding this information \ncollection are best assured of having full effect if received within 30 \ndays of the date of this publication.\n\n[[Page 74179]]\n\n\nFOR FURTHER INFORMATION CONTACT: Randolph Beasley, Director, Division \nof Personnel Security and Eligibility, by one of the following methods:\n     Mail: Indian Health Service, HQ 5600 Fishers Ln 6NEH03, \nRockville, MD 20852.\n     Phone: 301-204-6488.\n     Email: [email protected].\n\nSUPPLEMENTARY INFORMATION: The IHS is submitting the proposed \ninformation collection to OMB for review, as required by section \n3507(a)(1)(D) of the Paperwork Reduction Act of 1995. This notice is \nsoliciting comments from members of the public and affected agencies as \nrequired by 44 U.S.C. 3506(c)(2)(A) concerning the proposed collection \nof information to: (1) Evaluate whether the proposed collection of \ninformation is necessary for the proper performance of the functions of \nthe agency, including whether the information will have practical \nutility; (2) Evaluate the accuracy of the agency's estimate of the \nburden of the proposed collection of information; (3) Enhance the \nquality, utility, and clarity of the information to be collected; and \n(4) Minimize the burden of the collection of information on those who \nare to respond; including through the use of appropriate automated \ncollection techniques of other forms of information technology, e.g., \npermitting electronic submission of responses.\n    The Agency's 60-day notice (90 FR 41585) soliciting comments on the \ninformation collection was published in the Federal Register on August \n26, 2025. No comments were received.\n    Title of Proposal: Addendum to Declaration for Federal Employment \n(OF 306), Indian Health Service, Child Care and Indian Child Care \nWorker Positions.\n    Type of Information Collection Request: Reinstatement, without \nrevision, of information collection, 0917-0028, Addendum to Declaration \nfor Federal Employment (OF 306), Indian Health Service, Child Care and \nIndian Child Care Worker Positions. There are no program changes or \nadjustments in burden hours.\n    OMB Control Number: 0917-0028.\n    Need and Use of Information Collection: This is a request for \napproval of the collection of information as required by section 408 of \nthe Indian Child Protection and Family Violence Prevention Act, Public \nLaw (Pub. L.) 101-630, 104 Stat. 4544, 4551, codified as amended at 25 \nUnited States Code (U.S.C.) Sec.  3207; the Crime Control Act of 1990, \nPub. L. 101-647, title II, subtitle E, section 231, 104 Stat. 4789, \n4808, codified as amended at 34 U.S.C. 20351 (formerly codified at 42 \nU.S.C. 13041, which was transferred to 34 U.S.C. 20351); and 42 CFR \npart 136, subpart K.\n    The IHS is required to compile a list of all authorized positions \nwithin the IHS where the duties and responsibilities involve regular \ncontact with, or control over, Indian children; and to conduct an \ninvestigation of the character of each individual who is employed, or \nis being considered for employment, in a position having regular \ncontact with, or control over, Indian children. 25 U.S.C. 3207(a)(1) \nand (2). Section 3207(a)(3) of Title 25 requires regulations \nprescribing the minimum standards of character for individuals \nappointed to positions involving regular contact with, or control over, \nIndian children, and section 3207(b) provides that such standards shall \nensure that no such individuals have been found guilty of, or entered a \nplea of nolo contendere or guilty to, any felonious offense, or any two \nor more misdemeanor offenses, under Federal, State, or Tribal law \ninvolving crimes of violence; sexual assault, molestation, \nexploitation, contact or prostitution; crimes against persons; or \noffenses committed against children.\n    In addition, 34 U.S.C. 20351 requires each agency of the Federal \nGovernment, and every facility operated by the Federal Government (or \noperated under contract with the Federal Government), that hires (or \ncontracts for hire) individuals involved with the provision of child \ncare services to children under the age of 18 to assure that all \nexisting and newly hired employees undergo a criminal history \nbackground check. The background investigation is to be initiated \nthrough the personnel program of the applicable Federal agency. 34 \nU.S.C. 20351(b)(1)(C). The statute requires employment applications for \nindividuals who are seeking work for an agency of the Federal \nGovernment, or for a facility or program operated by (or through \ncontract with) the Federal Government, in positions involved with the \nprovision of child care services to children under the age of 18, to \ncontain a question asking whether the individual has ever been arrested \nfor or charged with a crime involving a child, and if so, requiring a \ndescription of the disposition of the arrest or charge. 34 U.S.C. \n20351(d)(1).\n    Status of the Proposed Information Collection:\n    Form(s): Addendum to Declaration for Federal Employment (OF 306), \nIndian Health Service, Child Care and Indian Child Care Worker \nPositions.\n    Agency Form Numbers: OF 306.\n    Members of Affected Public: Individuals and households.\n    The table below provides: Type of data collection instrument, \nEstimated number of respondents, Number of responses per respondent, \nAnnual number of responses, Average burden hour per response, and Total \nannual burden hour(s).\n\n----------------------------------------------------------------------------------------------------------------\n                                                                                                   Total annual\n                                                     Number of       Number of    Average burden      burden\n          Data collection instrument(s)             respondents    responses per   per response    responses (in\n                                                                    respondent      (in hours)        hours)\n----------------------------------------------------------------------------------------------------------------\nAddendum to Declaration for Federal Employment             3,000               1           12/60             600\n (OF 306), Indian Health Service, Child Care and\n Indian Child Care Worker Positions (OMB 0917-\n 0028)..........................................\n                                                 ---------------------------------------------------------------\n    Total.......................................           3,000  ..............  ..............             600\n----------------------------------------------------------------------------------------------------------------\n\n    There are no direct costs to respondents to report.\n\nMark Cruz,\nDirector, Indian Health Service.\n[FR Doc. 2026-23468 Filed 11-17-26; 8:45 am]\nBILLING CODE 4166-14-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-24026",
+   "publication_date": "2026-11-27",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: Proposed Collection; Comment Request",
+   "abstract": "The Centers for Medicare & Medicaid Services (CMS) is announcing an opportunity for the public to comment on CMS' intention to collect information from the public. Under the Paperwork Reduction Act of 1995 (PRA), federal agencies are required to publish notice in the Federal Register concerning each proposed collection of information (including each proposed extension or reinstatement of an existing collection of information) and to allow 60 days for public comment on the proposed action. Interested persons are invited to send comments regarding our burden estimates or any other aspect of this collection of information, including the necessity and utility of the proposed information collection for the proper performance of the agency's functions, the accuracy of the estimated burden, ways to enhance the quality, utility, and clarity of the information to be collected, and the use of automated collection techniques or other forms of information technology to minimize the information collection burden.",
+   "action": "Notice.",
+   "dates": "Comments must be received by January 25, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Centers for Medicare & Medicaid Services",
+     "name": "Centers for Medicare & Medicaid Services",
+     "id": 45,
+     "url": "https://www.federalregister.gov/agencies/centers-for-medicare-medicaid-services",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/45",
+     "parent_id": 221,
+     "slug": "centers-for-medicare-medicaid-services"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [
+    "Document Identifier: CMS-10993, CMS-R-262, CMS-10549, CMS-102, CMS-10995"
+   ],
+   "dockets": [
+    {
+     "supporting_documents": [],
+     "agency_name": "CMS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-30",
+       "updated_at": "2026-11-30T10:56:20.914-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/CMS-2026-4225-0001",
+       "allow_late_comments": false,
+       "id": "CMS-2026-4225-0001",
+       "comment_end_date": "2027-01-26",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "CMS-2026-4225",
+     "title": "CMS Plan Benefit Package (PBP) and Formulary CY 2028 (CMS-R-262)"
+    },
+    {
+     "supporting_documents": [],
+     "agency_name": "CMS",
+     "documents": [
+      {
+       "comment_count": 0,
+       "comment_start_date": "2026-11-27",
+       "updated_at": "2026-11-30T10:56:21.253-05:00",
+       "comment_url": "https://www.regulations.gov/commenton/CMS-2026-4226-0001",
+       "allow_late_comments": false,
+       "id": "CMS-2026-4226-0001",
+       "comment_end_date": "2027-01-26",
+       "regulations_dot_gov_open_for_comment": true
+      }
+     ],
+     "supporting_documents_count": 0,
+     "id": "CMS-2026-4226",
+     "title": "Generic Clearance for Questionnaire Testing and Methodological Research for the Medicare Current Beneficiary Survey (MCBS) (CMS-10549)"
+    }
+   ],
+   "comments_close_on": "2027-01-25",
+   "comment_url": "http://www.regulations.gov/commenton/CMS-2026-4226-0001",
+   "regulations_dot_gov_url": "http://www.regulations.gov/commenton/CMS-2026-4226-0001",
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 76774",
+   "volume": 91,
+   "start_page": 76774,
+   "end_page": 76776,
+   "page_length": 3,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": null,
+   "toc_doc": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/27/2026-24026/agency-information-collection-activities-proposed-collection-comment-request",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-27/pdf/2026-24026.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/27/2026-24026.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/27/2026-24026.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/27/2026-24026.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-24026?publication_date=2026-11-27",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-24026.pdf?1795614310",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Centers for Medicare & Medicaid Services"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 227 (Friday, November 27, 2026)]\n[Notices]\n[Pages 76774-76776]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-24026]\n\n\n=======================================================================\n-----------------------------------------------------------------------\n\nDEPARTMENT OF HEALTH AND HUMAN SERVICES\n\nCenters for Medicare & Medicaid Services\n\n[Document Identifier: CMS-10993, CMS-R-262, CMS-10549, CMS-102, CMS-\n10995]\n\n\nAgency Information Collection Activities: Proposed Collection; \nComment Request\n\nAGENCY: Centers for Medicare & Medicaid Services, Health and Human \nServices (HHS).\n\nACTION: Notice.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The Centers for Medicare & Medicaid Services (CMS) is \nannouncing an opportunity for the public to comment on CMS' intention \nto collect information from the public. Under the Paperwork Reduction \nAct of 1995 (PRA), federal agencies are required to publish notice in \nthe Federal Register concerning each proposed collection of information \n(including each proposed extension or reinstatement of an existing \ncollection of information) and to allow 60 days for public comment on \nthe proposed action. Interested persons are invited to send comments \nregarding our burden estimates or any other aspect of this collection \nof information, including the necessity and utility of the proposed \ninformation collection for the proper performance of the agency's \nfunctions, the accuracy of the estimated burden, ways to enhance the \nquality, utility, and clarity of the information to be collected, and \nthe use of automated collection techniques or other forms of \ninformation technology to minimize the information collection burden.\n\nDATES: Comments must be received by January 25, 2027.\n\nADDRESSES: When commenting, please reference the document identifier or \nOMB control number. To be assured consideration, comments and \nrecommendations must be submitted in any one of the following ways:\n    1. Electronically. You may send your comments electronically to \nhttp://www.regulations.gov. Follow the instructions for ``Comment or \nSubmission'' or ``More Search Options'' to find the information \ncollection document(s) that are accepting comments.\n    2. By regular mail. You may mail written comments to the following \naddress: CMS, Office of Strategic Operations and Regulatory Affairs, \nDivision of Regulations Development, Attention: Document Identifier: \n__/OMB Control Number: __, Room C4-26-05, 7500 Security Boulevard, \nBaltimore, Maryland 21244-1850.\n    To obtain copies of a supporting statement and any related forms \nfor the proposed collection(s) summarized in this notice, please access \nthe CMS PRA website by copying and pasting the following web address \ninto your web browser: https://www.cms.gov/Regulations-and-Guidance/Legislation/PaperworkReductionActof1995/PRA-Listing.\n\nFOR FURTHER INFORMATION CONTACT: William N. Parham at (410) 786-4669.\n\nSUPPLEMENTARY INFORMATION:\n\nContents\n\n    This notice sets out a summary of the use and burden associated \nwith the following information collections. More detailed information \ncan be found in each collection's supporting statement and associated \nmaterials (see ADDRESSES).\n    Under the PRA (44 U.S.C. 3501-3520), federal agencies must obtain \napproval from the Office of Management and Budget (OMB) for each \ncollection of information they conduct or sponsor. The term \n``collection of information'' is defined in 44 U.S.C. 3502(3) and 5 CFR \n1320.3(c) and includes agency requests or requirements that members of \nthe public submit reports, keep records, or provide information to a \nthird party. Section 3506(c)(2)(A) of the PRA requires federal agencies \nto publish a 60-day notice in the Federal Register concerning each \nproposed collection of information, including each proposed extension \nor reinstatement of an existing collection of information, before \nsubmitting the collection to OMB for approval. To comply with this \nrequirement, CMS is publishing this notice.\n\nInformation Collection\n\n    1. Type of Information Collection Request: Extension of a currently \napproved collection; Title of Information Collection: QHP Issuers Best \nPractices for Plan Year 2027 Agent and Broker Oversight; Use: Section \n1312(e) of The Patient Protection and Affordable Care Act directs the \nSecretary of the Department of Health and Human Services (HHS) to \nestablish procedures under which a State may permit agents and brokers \n(ABs) to enroll qualified individuals and employers into qualified \nhealth plans (QHPs) offered through an Exchange and to enable these ABs \nto assist individuals in applying for advance payments of the premium \ntax credit and cost sharing reductions. The authority to collect \ninformation from QHP issuers pertaining to ABs and associated \nenrollments comes from 45 CFR\n\n[[Page 76775]]\n\n155.220(c)(5), which states that ``HHS or its designee may periodically \nmonitor and audit an agent, broker, or web-broker under this subpart to \nassess its compliance with the applicable requirements of this \nsection.'' Further authority for collection of this information comes \nfrom Sec. Sec.  156.705 and 156.715, which describe QHP issuer \nmaintenance of records and compliance review requirements. This is a \nvoluntary information collection. This information collection \nspecifically details what information CMS recommends that QHP issuers \nshould collect and maintain on a regular basis. This information \ncollection focuses on the burden on issuers that undergo HHS compliance \nreviews pursuant to Sec.  156.715(a), performed to ensure ongoing \ncompliance with Exchange standards applicable to issuers offering QHPs \nin the FFEs. Form Number: CMS-10993 (OMB control number: 0938-1500); \nFrequency: Annually; Affected Public: Private Sector, State, Business, \nand Not-for Profits; Number of Respondents: 9,499; Number of Responses: \n9,499; Total Annual Hours: 124,789. (For questions regarding this \ncollection, contact Rebecca Zimmermann at 301-492-4396.)\n    2. Type of Information Collection Request: Revision of a currently \napproved collection; Title of Information Collection: CMS Plan Benefit \nPackage (PBP) and Formulary CY 2028; Use: CMS requires that MA and PDP \norganizations submit a completed PBP and formulary as part of the \nannual bidding process. During this process, organizations prepare \ntheir proposed plan benefit packages for the upcoming contract year and \nsubmit them to CMS for review and approval. CMS uses this data to \nreview and approve the benefit packages that the plans will offer to \nMedicare beneficiaries. This allows CMS to review the benefit packages \nin a consistent way across all submitted bids during with incredibly \ntight timeframes. This data is also used to populate data on Medicare \nPlan Finder, which allows beneficiaries to access and compare Medicare \nAdvantage and Prescription Drug plans. Form Number: CMS-R-262 (OMB \ncontrol number: 0938-0763); Frequency: Annually; Affected Public: \nPrivate Sector, State, Business, and Not-for Profits; Number of \nRespondents: 732; Number of Responses: 7,745; Total Annual Hours: \n42,550. (For questions regarding this collection, contact Raven \nRobinson at 667-414-0090 or [email protected].)\n    3. Type of Information Collection Request: Extension without change \nof a currently approved collection; Title of Information Collection: \nGeneric Clearance for Questionnaire Testing and Methodological Research \nfor the Medicare Current Beneficiary Survey (MCBS); Use: The purpose of \nthis OMB clearance package is to extend the approval of the current \ngeneric clearance for the Medicare Current Beneficiary Survey (MCBS). \nThe MCBS Questionnaire Testing and Methodological Research encompasses \ndevelopment and testing of MCBS questionnaires, instrumentation, and \ndata collection protocols, as well as a mechanism for conducting \nmethodological experiments. The current clearance includes six types of \npotential research activities: (1) cognitive interviewing, (2) focus \ngroups, (3) usability testing, (4a) field testing within the MCBS \nproduction environment, (4b) field testing as a separate data \ncollection effort outside of the MCBS production environment, (5) \nrespondent debriefings, and (6) research about incentives. The MCBS is \na continuous, multipurpose survey of a nationally representative sample \nof aged, disabled, and institutionalized Medicare beneficiaries. The \nMCBS, which is sponsored by the Centers for Medicare & Medicaid \nServices (CMS), is the only comprehensive source of information on the \nhealth status, health care use and expenditures, health insurance \ncoverage, and socioeconomic and demographic characteristics of the \nentire spectrum of Medicare beneficiaries. The core of the MCBS is a \nseries of interviews with a stratified random sample of the Medicare \npopulation, including aged and disabled enrollees, residing in the \ncommunity or in institutions. Questions are asked about enrollees' \npatterns of health care use, charges, insurance coverage, and payments \nover time. Respondents are asked about their sources of health care \ncoverage and payment, their demographic characteristics, their health \nand work history, and their family living circumstances. In addition to \ncollecting information through the core questionnaire, the MCBS \ncollects information on special topics.; Form Number: CMS-10549 (OMB \ncontrol number: 0938-1275); Frequency: Occasionally; Affected Public: \nIndividuals or Households; Number of Respondents: 11,655; Number of \nResponses: 11,655; Total Annual Hours: 3,947. (For questions regarding \nthis collection, contact William Long at 410-786-7927.)\n    4. Type of Information Collection Request: Revision of a currently \napproved collection; Title of Information Collection: CLIA Budget \nWorkload Reports; Use: The Clinical Laboratory Improvement Amendments \nof 1988 (CLIA), Public Law 100-578 were enacted on October 31, 1988. \nProvisions of this law mandated by Congress require entities (with few \nexceptions) that test human specimens be subject to Federal regulation \nand have in effect a certificate issued by the Department of Health and \nHuman Services. CLIA mandates that fees must be paid by each laboratory \nto obtain or renew a certificate and for the cost of compliance \ndetermination if applicable. The certificate issuance fees will be set \nby CMS at levels sufficient to recover the full costs of administering \nthe operational provisions of CLIA, including approval and monitoring \nof proficiency testing programs and accrediting bodies and implementing \nFederal requirements. Fees will also be collected by CMS to cover the \ncosts of inspecting non-accredited laboratories and validating \naccrediting laboratories based on the lab's volume and scope of \ntesting. Currently, CMS contracts with 50 State agencies to conduct \nsurveys of all participating health care facilities. As part of their \ncontract, CMS reimburses the State agencies for the reasonable cost of \nconducting surveys. This information collection gathers the information \nnecessary to reimburse State agencies for a reasonable cost. Form \nNumber: CMS-102 (OMB control number: 0938-0599); Frequency: Yearly, \nquarterly, and semi-annually; Affected Public: State, Local, or Tribal \nGovernments; Number of Respondents: 50; Total Annual Responses: 50; \nTotal Annual Hours: 25.5. (For policy questions regarding this \ncollection contact Eric Powell at 312-886-0791.)\n    5. Type of Information Collection Request: New collection (Request \nfor a new OMB control number); Title of Information Collection: CMS \nProvider Enrollment Requirement for Providers and Suppliers to Maintain \nSignage; Use: To bill the Medicare program for services and items they \nfurnish to Medicare beneficiaries, providers and suppliers must first \nenroll in Medicare. CMS over the years has updated its provider \nenrollment regulations to strengthen the enrollment process and address \nvarious payment safeguard vulnerabilities that have arisen. CMS did so \nagain in the Calendar Year (CY) 2027 Home Health Prospective Payment \nSystem (HH PPS) final rule, published in the Federal Register (FR) on \nNovember 9, 2026 (91 FR 72022). This rule finalized several important \nprovider enrollment enhancements. One involved requiring providers and \nsuppliers to maintain a permanent\n\n[[Page 76776]]\n\nvisible sign in plain view posting their normal hours of operation; if \nthe provider's or supplier's place of business is located within a \nbuilding complex, the sign must be visible at the main entrance of the \nbuilding (or the hours can be posted at the entrance of the supplier). \nForm Number: CMS- 10995; OMB control number: 0938-New); Frequency: \nAnnually; Affected Public: Business and not-for profit institutions; \nNumber of Respondents: 66,667; Total Annual Responses: 66,667; Total \nAnnual Hours: 333,333. (For policy questions regarding this collection \ncontact Alisha Sanders at (443) 827-6187.)\n\nWilliam N. Parham, III,\nDirector, Division of Information Collections and Regulatory Impacts, \nOffice of Strategic Operations and Regulatory Affairs.\n[FR Doc. 2026-24026 Filed 11-25-26; 8:45 am]\nBILLING CODE 4120-01-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23506",
+   "publication_date": "2026-11-18",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities; Submission for OMB Review; American Time Use Survey (ATUS) Super Intelligence (SI) Questions",
+   "abstract": "The Department of Labor (DOL) is submitting this Bureau of Labor Statistics (BLS)-sponsored information collection request (ICR) to the Office of Management and Budget (OMB) for review and approval in accordance with the Paperwork Reduction Act of 1995 (PRA). Public comments on the ICR are invited.",
+   "action": "Notice of availability; request for comments.",
+   "dates": "The OMB will consider all written comments that the agency receives on or before December 18, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF LABOR",
+     "name": "Labor Department",
+     "id": 271,
+     "url": "https://www.federalregister.gov/agencies/labor-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/271",
+     "parent_id": null,
+     "slug": "labor-department"
+    },
+    {
+     "raw_name": "Bureau of Labor Statistics",
+     "name": "Labor Statistics Bureau",
+     "id": 272,
+     "url": "https://www.federalregister.gov/agencies/labor-statistics-bureau",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/272",
+     "parent_id": 271,
+     "slug": "labor-statistics-bureau"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2026-12-18",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 74206",
+   "volume": 91,
+   "start_page": 74206,
+   "end_page": 74206,
+   "page_length": 1,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "American Time Use Survey Super Intelligence Questions",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/18/2026-23506/agency-information-collection-activities-submission-for-omb-review-american-time-use-survey-atus",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-18/pdf/2026-23506.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/18/2026-23506.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/18/2026-23506.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/18/2026-23506.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23506?publication_date=2026-11-18",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23506.pdf?1794923134",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Labor Department",
+    "Labor Statistics Bureau"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 221 (Wednesday, November 18, 2026)]\n[Notices]\n[Page 74206]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23506]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF LABOR\n\nBureau of Labor Statistics\n\n\nAgency Information Collection Activities; Submission for OMB \nReview; American Time Use Survey (ATUS) Super Intelligence (SI) \nQuestions\n\nACTION: Notice of availability; request for comments.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The Department of Labor (DOL) is submitting this Bureau of \nLabor Statistics (BLS)-sponsored information collection request (ICR) \nto the Office of Management and Budget (OMB) for review and approval in \naccordance with the Paperwork Reduction Act of 1995 (PRA). Public \ncomments on the ICR are invited.\n\nDATES: The OMB will consider all written comments that the agency \nreceives on or before December 18, 2026.\n\nADDRESSES: Written comments and recommendations for the proposed \ninformation collection should be sent within 30 days of publication of \nthis notice to www.reginfo.gov/public/do/PRAMain. Find this particular \ninformation collection by selecting ``Currently under 30-day Review--\nOpen for Public Comments'' or by using the search function.\n    Comments are invited on: (1) whether the collection of information \nis necessary for the proper performance of the functions of the \nDepartment, including whether the information will have practical \nutility; (2) the accuracy of the agency's estimates of the burden and \ncost of the collection of information, including the validity of the \nmethodology and assumptions used; (3) ways to enhance the quality, \nutility and clarity of the information collection; and (4) ways to \nminimize the burden of the collection of information on those who are \nto respond, including the use of automated collection techniques or \nother forms of information technology.\n\nFOR FURTHER INFORMATION CONTACT: Nicole Bouchet by telephone at 202-\n693-0213, or by email at [email protected].\n\nSUPPLEMENTARY INFORMATION: The ATUS SI questions will measure \nindividuals' familiarity, use, and experiences with SI tools, and allow \nBLS to link SI use to the detailed, activity-based time diary \ninformation collected in the American Time Use Survey, OMB Control \nNumber 1220-0175. The new items respond to the growing policy and \nresearch interest in understanding the role of SI in daily life and in \nthe workforce. Cognitive testing was conducted using question wording \nthat referred to ``Artificial Intelligence (AI)''. Following Executive \nOrder 14434, terminology was updated to SI. For additional substantive \ninformation about this ICR, see the related notice published in the \nFederal Register on July 10, 2026 (91 FRN 42775).\n    This information collection is subject to the PRA. A Federal agency \ngenerally cannot conduct or sponsor a collection of information, and \nthe public is generally not required to respond to an information \ncollection, unless the OMB approves it and displays a currently valid \nOMB Control Number. In addition, notwithstanding any other provisions \nof law, no person shall generally be subject to penalty for failing to \ncomply with a collection of information that does not display a valid \nOMB Control Number. See 5 CFR 1320.5(a) and 1320.6.\n    Agency: DOL-BLS.\n    Title of Collection: American Time Use Survey (ATUS) Super \nIntelligence (SI) Questions.\n    OMB Control Number: 1220-0NEW.\n    Affected Public: Individuals or Households.\n    Total Estimated Number of Respondents: 7,672.\n    Total Estimated Number of Responses: 7,672.\n    Total Estimated Annual Time Burden: 256 hours.\n    Total Estimated Annual Other Costs Burden: $0.\n\n(Authority: 44 U.S.C. 3507(a)(1)(D))\n\nNicole Bouchet,\nSenior PRA Analyst.\n[FR Doc. 2026-23506 Filed 11-17-26; 8:45 am]\nBILLING CODE 4510-24-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-21704",
+   "publication_date": "2026-10-23",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: Proposed Information Collection; Submission for OMB Review; Applications for Licensing or Registration To Issue Payment Stablecoins Under the GENIUS Act",
+   "abstract": "The OCC, as part of its continuing effort to reduce paperwork and respondent burden, invites comment on a new information collection, as required by the Paperwork Reduction Act of 1995 (PRA). In accordance with the requirements of the PRA, the OCC may not conduct or sponsor, and the respondent is not required to respond to, an information collection unless it displays a currently valid Office of Management and Budget (OMB) control number. The OCC is proposing a new information collection to comply with the Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act or the Act) requirement for entities seeking to issue payment stablecoins in the United States, titled \"Applications for Licensing or Registration to Issue Payment Stablecoins Under the GENIUS Act.\" The OCC is seeking a new OMB control number for this information collection and is giving notice that it has sent the collection to OMB for review.",
+   "action": "Notice and request for comment.",
+   "dates": "Comments must be received by November 23, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF THE TREASURY",
+     "name": "Treasury Department",
+     "id": 497,
+     "url": "https://www.federalregister.gov/agencies/treasury-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/497",
+     "parent_id": null,
+     "slug": "treasury-department"
+    },
+    {
+     "raw_name": "Office of the Comptroller of the Currency",
+     "name": "Comptroller of the Currency",
+     "id": 80,
+     "url": "https://www.federalregister.gov/agencies/comptroller-of-the-currency",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/80",
+     "parent_id": 497,
+     "slug": "comptroller-of-the-currency"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2026-11-23",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 66939",
+   "volume": 91,
+   "start_page": 66939,
+   "end_page": 66942,
+   "page_length": 4,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Applications for Licensing or Registration to Issue Payment Stablecoins under the GENIUS Act",
+   "html_url": "https://www.federalregister.gov/documents/2026/10/23/2026-21704/agency-information-collection-activities-proposed-information-collection-submission-for-omb-review",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-23/pdf/2026-21704.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/23/2026-21704.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/10/23/2026-21704.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/23/2026-21704.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-21704?publication_date=2026-10-23",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-21704.pdf?1792673116",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Treasury Department",
+    "Comptroller of the Currency"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 204 (Friday, October 23, 2026)]\n[Notices]\n[Pages 66939-66942]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-21704]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF THE TREASURY\n\nOffice of the Comptroller of the Currency\n\n\nAgency Information Collection Activities: Proposed Information \nCollection; Submission for OMB Review; Applications for Licensing or \nRegistration To Issue Payment Stablecoins Under the GENIUS Act\n\nAGENCY: Office of the Comptroller of the Currency (OCC), Treasury.\n\nACTION: Notice and request for comment.\n\n-----------------------------------------------------------------------\n\nSUMMARY: The OCC, as part of its continuing effort to reduce paperwork \nand respondent burden, invites comment on a new information collection, \nas required by the Paperwork Reduction Act of 1995 (PRA). In accordance \nwith the requirements of the PRA, the OCC may not conduct or sponsor, \nand the respondent is not required to respond to, an information \ncollection unless it displays a currently valid Office of Management \nand Budget (OMB) control number. The OCC is proposing a new information \ncollection to comply with the Guiding and Establishing National \nInnovation for U.S. Stablecoins Act (GENIUS Act or the Act) requirement \nfor entities seeking to issue payment stablecoins in the United States, \ntitled ``Applications for Licensing or Registration to Issue Payment \nStablecoins Under the GENIUS Act.'' The OCC is seeking a new OMB \ncontrol number for this information collection and is giving notice \nthat it has sent the collection to OMB for review.\n\nDATES: Comments must be received by November 23, 2026.\n\nADDRESSES: Commenters are encouraged to submit comments by email, if \npossible. You may submit comments by any of the following methods:\n     Email: [email protected].\n     Mail: Chief Counsel's Office, Attention: Comment \nProcessing, Office of the Comptroller of the Currency, Attention: 1557-\nNEW, 400 7th Street SW, Suite 1E-216, Washington, DC 20219.\n     Hand Delivery/Courier: 400 7th Street SW, Suite 1E-216, \nWashington, DC 20219.\n     Fax: (571) 293-4835.\n    Instructions: You must include ``OCC'' as the agency name and \n``1557-NEW'' in your comment. In general, the OCC will publish comments \non www.reginfo.gov without change, including any business or personal \ninformation provided, such as name and address information, email \naddresses, or phone numbers. Comments received, including attachments \nand other supporting materials, are part of the public record and \nsubject to public disclosure. Do not include any information in your \ncomment or supporting materials that you consider confidential or \ninappropriate for public disclosure.\n    Written comments and recommendations for the proposed information \ncollection should also be sent within 30 days of publication of this \nnotice to www.reginfo.gov/public/do/PRAMain. You can find this \ninformation collection by selecting ``Currently under 30-day Review--\nOpen for Public Comments'' or by using the search function.\n    You may review comments and other related materials that pertain to \nthis information collection following the close of the 30-day comment \nperiod for this notice by the method set forth in the next bullet.\n     Viewing Comments Electronically: Go to www.reginfo.gov. \nHover over the ``Information Collection Review'' tab and click on \n``Information Collection Review'' from the drop-down menu. From the \n``Currently under Review'' drop-down menu, select ``Department of the \nTreasury'' and then click ``submit.'' This information collection can \nbe located by searching OMB control number ``1557-NEW'' or \n``Applications for Licensing or Registration to Issue Payment \nStablecoins Under the GENIUS Act.'' Upon finding the appropriate \ninformation collection, click on the related ``ICR Reference Number.'' \nOn the next screen, select ``View Supporting Statement and Other \nDocuments'' and then click on the link to any comment listed at the \nbottom of the screen.\n    For assistance in navigating www.reginfo.gov, please contact the \nRegulatory Information Service Center at (202) 482-7340.\n\nFOR FURTHER INFORMATION CONTACT: Shaquita Merritt, Clearance Officer, \n(202) 649-5490, Chief Counsel's Office, Office of the Comptroller of \nthe Currency, 400 7th Street SW, Washington, DC 20219. If you are deaf, \nhard of hearing, or have a speech disability, please dial 7-1-1 to \naccess telecommunications relay services.\n\nSUPPLEMENTARY INFORMATION: Under the PRA (44 U.S.C. 3501 et seq.), \nFederal agencies must obtain approval from the OMB for each collection \nof information that they conduct or sponsor. ``Collection of \ninformation'' is defined in 44 U.S.C. 3502(3) and 5 CFR 1320.3(c) to \ninclude agency requests or requirements that members of the public \nsubmit reports, keep records, or provide information to a third party. \nThe OCC asks the OMB to approve the collection of information in this \nnotice.\n    Title: Applications for Licensing or Registration to Issue Payment \nStablecoins Under the GENIUS Act.\n    OMB Control No.: 1557-NEW.\n    Type of Review: Regular.\n    Affected Public: Businesses or other for-profit.\n    Description: The GENIUS Act \\1\\ was enacted on July 18, 2025. The \nAct will be effective on January 18, 2026. The Act establishes a \nregulatory framework for payment stablecoin activities. On\n\n[[Page 66940]]\n\nMarch 2, 2026, the OCC issued a proposed rule that would implement \nrequirements of the Act with respect to the issuance of payment \nstablecoins and certain related activities by entities subject to the \nOCC's jurisdiction (the proposed rule).\\2\\ The Act generally prohibits \nany person other than a permitted payment stablecoin issuer (PPSI) from \nissuing payment stablecoins in the United States. Further, the Act \nprohibits a foreign payment stablecoin issuer from offering, selling, \nor otherwise making available in the United States a payment stablecoin \nunless, among other conditions, the foreign payment stablecoin issuer \nis registered with the OCC.\n---------------------------------------------------------------------------\n\n    \\1\\ 12 U.S.C. 5901 et seq.\n    \\2\\ Implementing the Guiding and Establishing National \nInnovation for US Stablecoins Act for the Issuance of Stablecoins by \nEntities Subject to the Jurisdiction of the Office of the \nComptroller of the Currency, 91 FR 10202 (March 02, 2026).\n---------------------------------------------------------------------------\n\n    The proposed rule set out the process by which entities may seek \nOCC approval to become a PPSI or for foreign payment stablecoin issuers \nto register with the OCC. The final rule related to the proposed rule \n(final rule) is published elsewhere in this issue of the Federal \nRegister.\\3\\ The OCC is now proposing a new information collection \nwhich includes the application forms which these entities will complete \nand submit to the OCC.\n---------------------------------------------------------------------------\n\n    \\3\\ See the final rule titled Implementing the Guiding and \nEstablishing National Innovation for US Stablecoins Act for the \nIssuance of Stablecoins by Entities Subject to the Jurisdiction of \nthe Office of the Comptroller of the Currency published elsewhere in \nthis issue of the Federal Register.\n---------------------------------------------------------------------------\n\n    Twelve CFR 15.30(b)(1) of the final rule outlines the information \nrequired for approval of PPSIs. Twelve CFR 15.30(d) outlines the \nfactors against which the OCC will evaluate substantially complete \napplications. These are:\n    (1) The ability of the applicant (or in the case of an applicant \nthat is an insured national bank, Federal savings association or \ninsured Federal branch, the subsidiary of the applicant), based on \nfinancial condition and resources, to meet the requirements for issuing \npayment stablecoins under subpart B of 12 CFR part 15;\n    (2) Whether any officer or director of the applicant has been \nconvicted of a felony offense involving insider trading, embezzlement, \ncybercrime, money laundering, financing of terrorism, or financial \nfraud;\n    (3) The competence, experience, and integrity of the officers, \ndirectors, and principal shareholders of the applicant, its \nsubsidiaries, and parent companies, including:\n    (i) The record of those officers, directors, and principal \nshareholders of compliance with laws and regulations; and\n    (ii) The ability of those officers, directors, and principal \nshareholders to fulfill any commitments or conditions imposed by the \nOCC in connection with the application filed under this section or any \nprior application;\n    (4) Whether the applicant's redemption policy meets the standards \nunder 12 CFR 15.12; and\n    (5) The ability of the applicant (or in the case of an applicant \nthat is an insured national bank, Federal savings association, or \ninsured Federal branch, the subsidiary of the applicant) to conduct its \nproposed activities in a safe and sound manner, including whether the \napplicant's proposed structure adequately addresses run risks and \nadequately ensures the ability to redeem payment stablecoins.\n    The application must include an overview of the applicant, a \ndetailed business plan, and information to assess the above factors, \nincluding proposed activities and their permissibility; reserve policy \nand requirements; redemption policy and requirements; and risk \nmanagement policy and program, and certification that any filing or \nsupporting material submitted to the OCC contains no material \nmisrepresentations or omissions. In addition, the application must \ninclude (or the applicant must ensure each director, executive officer, \nand principal shareholder also submits the information prescribed in \nthe Interagency Biographical and Financial Report,\\4\\ available at \nwww.occ.gov).\n---------------------------------------------------------------------------\n\n    \\4\\ Covered by OMB Control Number 1557-0014.\n---------------------------------------------------------------------------\n\n    Twelve CFR 15.32(b)(1) of the final rule outlines the information \nrequired for approval of foreign payment stablecoin issuers. Twelve CFR \n15.32(d) outlines the factors against which the OCC will evaluate \napplications for registration. These are:\n    (1) The Secretary of the Treasury's determination that the foreign \npayment stablecoin issuer is subject to a regulatory and supervisory \nregime comparable to the GENIUS Act with respect to payment stablecoins \nunder section 18 of the GENIUS Act (12 U.S.C. 5916);\n    (2) The financial and managerial resources of the United States \noperations of the foreign payment stablecoin issuer;\n    (3) Whether the foreign payment stablecoin issuer will provide \nadequate information to the OCC to determine compliance with the GENIUS \nAct and 12 CFR part 15;\n    (4) Whether the foreign payment stablecoin issuer presents a risk \nto the financial stability of the United States, including risks \nrelating to ensuring timely redemption for United States customers;\n    (5) Whether the foreign payment stablecoin issuer presents illicit \nfinance risks to the United States; and\n    (6) The ability of the applicant to conduct its proposed activities \nin a safe and sound manner, including whether the applicant's proposed \nstructure adequately addresses run risks and adequately ensures the \nability to redeem payment stablecoins.\n    The application must include an overview of the applicant, a \ndetailed business plan, and information to assess the above factors, \nincluding evidence that the Secretary of the Treasury has determined \nthat the applicant is subject to regulatory supervisory regime \ncomparable to the GENIUS Act with respect to payment stablecoins, under \nsection 18 of the GENIUS Act (12 U.S.C. 5916), a certification that the \napplicant will make available to the OCC all information that the OCC \ndeems necessary to determine and enforce compliance with the GENIUS \nAct, the applicant's consent to United States jurisdiction relating to \nenforcement of the GENIUS Act and 12 CFR part 15, and certification \nthat any filing or supporting material submitted to the OCC contains no \nmaterial misrepresentations or omissions.\n\nEstimated Burden\n\n    Estimated Frequency of Response: On occasion.\n    Estimated Number of Respondents: 40.\\5\\\n---------------------------------------------------------------------------\n\n    \\5\\ Number of respondents has been updated to reflect economic \nanalysis data.\n---------------------------------------------------------------------------\n\n    Estimated Total Annual Responses: 40.\n    Estimated Total Annual Burden: 4,915 hours.\n    Comments: On July 27, 2026, the OCC published a 60-day notice for \nthis information collection, (91 FR 47032). The OCC received two \ncomments. One of these comments reiterated recommendations made in \nresponse to the proposed rule. In particular, the comment recommended \nthat the OCC (1) differentiate between insured depository institution \n(IDI) and non-IDI applicants, (2) publish and solicit comment on \npermitted payment stablecoin issuer applications, and (3) require \nforeign payment stablecoin issuers seeking to register with the OCC to \nbe subject to home-country capital requirements consistent with those \nimposed on permitted payment stablecoin issuers. These\n\n[[Page 66941]]\n\nrecommendations are addressed in detail in the OCC's final rule.\n    The second comment expressed general support for the proposed \napplication process and criteria but included certain recommendations. \nFirst, the commenter stated that the OCC should conduct a forward-\nlooking review in light of the short time period between finalization \nof the OCC's final rule and the effective date of the GENIUS Act. In \nparticular, the commenter stated that the OCC should evaluate whether \nthe application presents a credible and detailed pathway to compliance \nby the effective date of the Act, rather than requiring an applicant to \ncomplete any operational changes necessary to achieve compliance with \nthe Act before evaluating the application. The OCC will consider the \napplicant's plan for compliance and may include conditions, as \nappropriate, to ensure that a permitted payment stablecoin issuer does \nnot commence business as a permitted payment stablecoin issuer until it \nis in compliance with all applicable portions of the GENIUS Act. The \nOCC will also consider requests for waiver under section 5 of the \nGENIUS Act, as appropriate.\n    Relatedly, the commenter recommended distinguishing what \nconstitutes a substantially complete application (i.e., what \ninformation is sufficient to evaluate the application under 12 CFR part \n15) from an applicant being demonstrably ready. The OCC will evaluate \nan application under the factors detailed in 12 CFR part 15 and may \nimpose conditions, as appropriate, to ensure that the applicant is \noperationally ready before it commences business as a permitted payment \nstablecoin issuer. The OCC notes that, in certain circumstances, \ndetailed information about the issuer's operational processes may be \nnecessary to ensure the applicant's ability to conduct its proposed \nactivities in a safe and sound manner, consistent with 12 CFR \n15.30(d)(5).\n    The commenter also recommended providing transition relief and \nguidance for applications pending on the Act's effective date. The OCC \nwill consider requests for waiver under section 5(f) of the GENIUS Act.\n    The commenter recommended that safety and soundness assessments of \npermitted payment stablecoin issuers should remain consistent with the \nOCC's final rule concerning unsafe and unsound practices. The commenter \nalso stated that an application should not be held incomplete merely \nbecause the OCC seeks additional documentation or process enhancements \nafter receiving information sufficient to evaluate the statutory \nfactors. The GENIUS Act expressly permits the OCC to evaluate, as part \nof the application process, any other factors established by the OCC \nnecessary to ensure the safety and soundness of a permitted payment \nstablecoin issuer. The OCC has implemented this provision in Sec.  \n15.30(d)(5).\n    The commenter also included several technical recommendations. \nFirst, the commenter recommended against relying solely on standardized \nfields and required fields in favor of using a common evidentiary \nbaseline while allowing narrative space in the application. The \nquestions in the application are not intended to limit the applicant's \npresentation. Supporting information for all relevant factors, setting \nforth the basis for applicant's conclusions, should accompany the \napplication.\n    Next, the commenter recommended that the OCC expressly state that \nthe application process under 12 CFR part 15 is the controlling filing \nfor OCC approval to issue payment stablecoins and conduct directly \nsupporting activities. The OCC confirms that the application process \nunder 12 CFR part 15 is the only application process required to issue \npayment stablecoins under the GENIUS Act. An issuer may, however, need \nto apply pursuant to other regulations to engage in certain activities. \nFor example, an applicant that seeks to issue payment stablecoins as an \nuninsured national bank would need to separately apply for a national \nbank charter under 12 CFR part 5 and apply to be a permitted payment \nstablecoin issuer under 12 CFR part 15.\n    Next, the commenter stated that an applicant should be able to seek \napproval to issue more than one payment stablecoin brand through a \nsingle entity. An applicant may apply to issue more than one brand of \npayment stablecoin out of a single entity. The OCC will evaluate \nwhether such a proposal is consistent with the GENIUS Act, including \nwith respect to safety and soundness and the protections afforded to \nstablecoin holders. Certain issuers may wish to apply to use multiple \nspecial purpose vehicle (SPV) issuers to better protect stablecoin \nholders. The OCC will ensure that the application process for such \nbusiness models is not unduly burdensome.\n    Finally, the commenter stated that applicants should be able to \nincorporate current information held by the OCC by reference. The \napplication form collects information that the OCC needs to evaluate \nrequests for approval as a permitted payment stablecoin issuer. Efforts \nto reduce burden will be considered.\n    The commenter also stated that the OCC should use tailored \napplicant schedules to ensure that applications contain pertinent \ninformation and that outcomes are consistent. The proposed forms have \nbeen tailored with this goal in mind.\n    The commenter further stated that the information collection should \nnot establish substantive standards separate from the regulation. It \ndoes not do so. The OCC will review applications in accordance with the \nfactors under 12 CFR 15.30.\n    The commenter also requested that the OCC condition the required \ncertification that the supporting materials contain no material \nmisrepresentations or omissions on a reasonable inquiry with respect to \ninformation that the applicant knows or reasonably should know. \nConsistent with the final rule an applicant must certify that any \nfiling or supporting material submitted to the OCC contains no material \nmisrepresentations or omissions. This requirement is similar to the \ncertification requirements in other licensing forms that the OCC uses, \nand the OCC does not believe that it is necessary to further qualify \nthe certification.\n    The commenter stated that the OCC should preserve the ability of a \npermitted payment stablecoin issuer to issue multiple payment \nstablecoin brands and to deploy a brand across multiple networks. In \nparticular, the commenter stated that an application should not be \nrequired for each brand or technical deployment. An issuer may issue \nthe same brand across multiple blockchains without a separate \napplication. Similarly, the final rule does not preclude an issuer from \nissuing multiple separate brands of payment stablecoin. To the extent \nthat a particular business model necessitates the use of multiple SPV \nissuers, the OCC will endeavor to minimize the burden of seeking out a \nnew license for each SPV.\n    The commenter also stated that, for multi-affiliate issuance \nstructures, the application should recognize that regulated affiliates \nmay need separate issuance and redemption structures to comply with \nlocal law and may need to rebalance reserves so that liquidity is \npositioned where redemption requests are expected. The OCC will \nevaluate any proposed multi-affiliate issuance model on its terms to \ndetermine compliance with the GENIUS Act. The OCC does not believe that \nany changes to the application forms are necessary to facilitate such \nan evaluation.\n\n[[Page 66942]]\n\n    The commenter requested that the OCC apply heightened scrutiny to \nconsortium and multi-parent applicants. The OCC will evaluate each \napplication based on the facts particular to that application.\n    The commenter stated that the OCC should ensure that there is a \nclear registration process under section 18(c) of the Act. The final \nrule, in conjunction with this information collection, and ongoing \ncoordination with the Department of the Treasury, will help to provide \nsuch a clear pathway.\n    The commenter also stated that the OCC and other primary Federal \npayment stablecoin regulators should coordinate on application \nstandards. The agencies have coordinated and will continue to do so.\n    Finally, the commenter addressed the OCC's burden estimates. The \ncommenter stated that the OCC's estimate of burden materially \nunderstated the work necessary to prepare a complete application. The \ncommenter did not provide an alternative estimate. In addition, the \ncommenter noted that existing businesses may face additional burdens \nand that the OCC should consider using its waiver authority under \nsection 5(f) of the GENIUS Act. The OCC will use its waiver authority, \nas appropriate.\n    Comments continue to be invited on:\n    (a) Whether the collection of information is necessary for the \nproper performance of the functions of the OCC, including whether the \ninformation has practical utility;\n    (b) The accuracy of the OCC's estimate of the burden of the \ncollection of information;\n    (c) Ways to enhance the quality, utility, and clarity of the \ninformation to be collected;\n    (d) Ways to minimize the burden of the collection on respondents, \nincluding through the use of automated collection techniques or other \nforms of information technology; and\n    (e) Estimates of capital or start-up costs and costs of operation, \nmaintenance, and purchase of services to provide information.\n\nSarah E. Turney,\nAssistant Director, Office of the Comptroller of the Currency.\n[FR Doc. 2026-21704 Filed 10-22-26; 8:45 am]\nBILLING CODE 4810-33-P"
+  }
+ },
+ {
+  "expect": "email",
+  "doc": {
+   "document_number": "2026-23221",
+   "publication_date": "2026-11-16",
+   "type": "Notice",
+   "subtype": null,
+   "title": "Agency Information Collection Activities: Proposed Collection: Public Comment Request; Information Collection Request Title: Rural Residency Planning and Development Program Annual Performance Report-NEW",
+   "abstract": "In compliance with the requirement for opportunity for public comment on proposed data collection projects of the Paperwork Reduction Act of 1995, HRSA announces plans to submit an Information Collection Request (ICR), described below, to the Office of Management and Budget (OMB). Prior to submitting the ICR to OMB, HRSA seeks comments from the public regarding the burden estimate, below, or any other aspect of the ICR.",
+   "action": "Notice.",
+   "dates": "Comments on this ICR should be received no later than January 15, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Health Resources and Services Administration",
+     "name": "Health Resources and Services Administration",
+     "id": 222,
+     "url": "https://www.federalregister.gov/agencies/health-resources-and-services-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/222",
+     "parent_id": 221,
+     "slug": "health-resources-and-services-administration"
+    }
+   ],
+   "cfr_references": [],
+   "regulation_id_numbers": [],
+   "docket_ids": [],
+   "dockets": [],
+   "comments_close_on": "2027-01-15",
+   "comment_url": null,
+   "regulations_dot_gov_url": null,
+   "effective_on": null,
+   "signing_date": null,
+   "significant": null,
+   "citation": "91 FR 73608",
+   "volume": 91,
+   "start_page": 73608,
+   "end_page": 73609,
+   "page_length": 2,
+   "executive_order_number": null,
+   "executive_order_notes": null,
+   "presidential_document_number": null,
+   "proclamation_number": null,
+   "correction_of": null,
+   "corrections": [],
+   "topics": [],
+   "toc_subject": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+   "toc_doc": "Rural Residency Planning and Development Program Annual Performance ReportNew",
+   "html_url": "https://www.federalregister.gov/documents/2026/11/16/2026-23221/agency-information-collection-activities-proposed-collection-public-comment-request-information",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-16/pdf/2026-23221.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/16/2026-23221.txt",
+   "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/16/2026-23221.xml",
+   "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/16/2026-23221.html",
+   "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23221?publication_date=2026-11-16",
+   "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23221.pdf?1794577514",
+   "disposition_notes": null,
+   "not_received_for_publication": null,
+   "agency_names": [
+    "Health and Human Services Department",
+    "Health Resources and Services Administration"
+   ],
+   "full_text": "[Federal Register Volume 91, Number 219 (Monday, November 16, 2026)]\n[Notices]\n[Pages 73608-73609]\nFrom the Federal Register Online via the Government Publishing Office [www.gpo.gov]\n[FR Doc No: 2026-23221]\n\n\n-----------------------------------------------------------------------\n\nDEPARTMENT OF HEALTH AND HUMAN SERVICES\n\nHealth Resources and Services Administration\n\n\nAgency Information Collection Activities: Proposed Collection: \nPublic Comment Request; Information Collection Request Title: Rural \nResidency Planning and Development Program Annual Performance Report--\nNEW\n\nAGENCY: Health Resources and Services Administration (HRSA), Department \nof Health and Human Services.\n\nACTION: Notice.\n\n-----------------------------------------------------------------------\n\nSUMMARY: In compliance with the requirement for opportunity for public \ncomment on proposed data collection projects of the Paperwork Reduction \nAct of 1995, HRSA announces plans to submit an Information Collection \nRequest (ICR), described below, to the Office of Management and Budget \n(OMB). Prior to submitting the ICR to OMB, HRSA seeks comments from the \npublic regarding the burden estimate, below, or any other aspect of the \nICR.\n\nDATES: Comments on this ICR should be received no later than January \n15, 2027.\n\nADDRESSES: Submit your comments to [email protected] or mail the HRSA \nInformation Collection Clearance Officer, Room 13N82, 5600 Fishers \nLane, Rockville, Maryland 20857.\n\nFOR FURTHER INFORMATION CONTACT: To request more information on the \nproposed project or to obtain a copy of the data collection plans and \ndraft instruments, email [email protected] or call Samantha Miller, \nthe HRSA Information Collection Clearance Officer, at (301) 443-9094.\n\nSUPPLEMENTARY INFORMATION: When submitting comments or requesting \ninformation, please include the ICR title for reference.\n    Information Collection Request Title: Rural Residency Planning and \nDevelopment Program Annual Performance Report, OMB No. 0906-xxxx--New.\n    Abstract: The Rural Residency Planning and Development (RRPD) \nprogram is authorized under 42 U.S.C. 912(b)(5) (Sec.  711(b)(5)) of \nthe Social Security Act to improve and expand access to health care in \nrural areas by developing new sustainable rural residency programs. \nUnder the program, start-up funding is provided to grant recipients to \ncreate accredited rural residency programs in a qualifying medical \nspecialty. These residency programs are then sustained long-term \nthrough viable and stable funding mechanisms. This data collection will \nbe an annual progress report for performance measurement and evaluation \nto demonstrate how funding addresses physician workforce shortages and \nchallenges faced by rural communities. Prior data collection for this \nprogram was collected under Bureau of Health Workforce Performance Data \nCollection, OMB No. 0906-0086. The proposed changes are an effort to \nreduce grantee burden, increase relevant measure collection, to be \nresponsive to RRPD Program needs, and to improve clarity of reporting \nfor respondents. This will strategically align data collection for the \nRRPD program with other current Federal Office of Rural Health Policy \nprogram data and systems efforts.\n    Need and Proposed Use of the Information: The purpose of the \nproposed data collection is to assess RRPD awardees' progress toward \nmeeting RRPD goals. Additionally, HRSA will be able to monitor and \nassess the impact of the RRPD program and identify improvements made by \nRRPD awardees. RRPD grantees will submit annual reports to HRSA on \nperformance measures covering the following topic areas: (1) capacity/\norganizational information, (2) workforce training, (3) access/\npopulation demographics, (4) sustainability, (5) program \ncharacteristics, (6) position description, (7) individual \ncharacteristics, (8) training site set up, (9) trainees by discipline/\nexperiential characteristics, (10) course development and enhancement, \n(11) course trainees by discipline, and (12) faculty development.\n    Likely Respondents: Respondents will be the RRPD award recipients.\n    Burden Statement: Burden in this context means the time expended by \npersons to generate, maintain, retain, disclose, or provide the \ninformation requested. This includes the time needed to review \ninstructions; to develop, acquire, install, and utilize technology and \nsystems for the purpose of collecting, validating, and verifying \ninformation, processing and maintaining information, and disclosing and \nproviding information; to train personnel and to be able to respond to \na collection of information; to search data sources; to complete and \nreview the collection of information; and to transmit or otherwise \ndisclose the information. The total annual burden hours estimated for \nthis ICR are summarized in the table below.\n\n[[Page 73609]]\n\n\n\n                                     Total Estimated Annualized Burden Hours\n----------------------------------------------------------------------------------------------------------------\n                                                                                       Average\n                                            Number of      Number of       Total      burden per   Total burden\n                Form name                  respondents   responses per   responses     response        hours\n                                                          respondent                  (in hours)\n----------------------------------------------------------------------------------------------------------------\nRRPD Program Annual Performance Report..            53               1           53          4.1           217.3\n----------------------------------------------------------------------------------------------------------------\n    Total...............................            53               1           53          4.1           217.3\n----------------------------------------------------------------------------------------------------------------\n\n    HRSA specifically requests comments on (1) the necessity and \nutility of the proposed information collection for the proper \nperformance of the agency's functions; (2) the accuracy of the \nestimated burden; (3) ways to enhance the quality, utility, and clarity \nof the information to be collected; and (4) the use of automated \ncollection techniques or other forms of information technology to \nminimize the information collection burden.\n\nMaria G. Button,\nDirector, Executive Secretariat.\n[FR Doc. 2026-23221 Filed 11-13-26; 8:45 am]\nBILLING CODE 4165-15-P"
+  }
  }
 ]

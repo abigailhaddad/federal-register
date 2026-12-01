@@ -7,7 +7,9 @@ requirement an agency asks OMB to approve for the first time), and documents abo
 Every information collection notice passes the screen (title, abstract or action line). Then routine_reason() reads
 the notice's own words: a notice with a sign that the collection is new ("Type of Request: New", an OMB number like
 1545-NEW or "to be assigned", "New Information Collection" in the title, CDC's "--New--" project tag, "a new
-information collection") goes to Claude, including bundles where only one of several collections is new. A notice
+information collection") goes to Claude, including bundles where only one of several collections is new. A phrase
+in the prose counts only when no type field ("Type of Review", "Current Action") says extension, revision,
+reinstatement or renewal: renewals say "new" in passing ("this new collection", "the new collection method"). A notice
 that only extends, revises or reinstates an existing collection (an approved OMB control number, "Type of Review:
 Extension") goes to the full list only, without a model call, as do rules, final or proposed, unless they are about
 the Act itself. A notice with neither kind of sign goes to Claude, which decides.
@@ -54,6 +56,10 @@ NEW_IN_TITLE = re.compile(r"\bnew (?:information |data )?collection\b|new OMB co
 NEW_PHRASE = re.compile(r"(?:This|The) (?:is a )?(?:proposed )?new (?:information )?collection|request (?:for|of) (?:a )?new (?:OMB control number|information collection|collection)|"
                         r"new information collection request|approval of a new (?:information )?collection|\ba new information collection\b|new generic (?:information )?collection", re.I)
 CDC_NEW = re.compile(r"[-—]{1,2}\s*New\s*[-—]{1,2}")
+# NSF and the IRS state the type as "Current Action(s): ..." instead of "Type of Review: ...".
+CURRENT_ACTION = re.compile(r"Current Actions?\s*:\s*([^\n.;]{0,80})", re.I)
+# A type field with one of these words is an existing collection.
+RENEWAL_TYPE = re.compile(r"revis|extens|reinstat|renew", re.I)
 # Signs that a collection already exists.
 EXISTING = re.compile(r"Type of (?:Request|Review|Information Collection(?: Request)?|Submission|Collection)\s*[:.]?\s*(?:Regular(?: submission)?[,;-]*\s*)?(?:Revision|Extension|Reinstatement|Renewal|Extending|Revising|Reinstating)[^\n.;]{0,60}|"
                       r"[-—]{2}\s*(?:Revision|Extension|Reinstatement)\s*[-—]{2}|request(?:ing|s)? (?:a )?(?:\d|three)-year extension|proposed extension[^.\n]{0,40}|"
@@ -69,15 +75,28 @@ def _text(doc: dict) -> str:
     return " ".join(_flat(doc.get(k)) for k in ("title", "abstract", "action", "full_text"))
 
 
+def types(ft: str) -> list[str]:
+    """Every value the notice gives for the collection's type ("Type of Review: Extension of ...", NSF's "Current
+    Action: Renewal of ..."). A notice that bundles several collections has one for each."""
+    return [m.group(1) for rx in (TYPE_FIELD, CURRENT_ACTION) for m in rx.finditer(ft)]
+
+
 def is_new(doc: dict) -> bool:
+    """A strong sign makes a collection new: the title, a type field that says new, a new OMB number, CDC's --New--
+    tag. A phrase in the prose ("a new information collection") counts only when no type field calls the collection
+    an extension, revision, reinstatement or renewal. IHS's summary called its reinstatement of 0917-0028 "a new
+    information collection" (2026-23468); NSF's renewal of 3145-0254 spoke of "this new collection" (2026-21707)."""
     t, ft = doc.get("title") or "", _flat(doc.get("full_text"))
     if NEW_IN_TITLE.search(t) and not re.search(r"revis|extension|reinstat|renew", t, re.I):
         return True
-    m = TYPE_FIELD.search(ft)
-    if m and re.search(r"\bnew\b", m.group(1), re.I) and not re.search(r"revis|extens|reinstat|renew", m.group(1), re.I):
+    ts = types(ft)
+    if any(re.search(r"\bnew\b", v, re.I) and not RENEWAL_TYPE.search(v) for v in ts):
         return True
-    return bool(NEW_NUMBER.search(ft) or NEW_PHRASE.search(ft) or NEW_PHRASE.search(doc.get("abstract") or "")
-                or CDC_NEW.search(ft))
+    if NEW_NUMBER.search(ft) or CDC_NEW.search(ft):
+        return True
+    if any(RENEWAL_TYPE.search(v) for v in ts):
+        return False
+    return bool(NEW_PHRASE.search(ft) or NEW_PHRASE.search(doc.get("abstract") or ""))
 
 
 def about_the_act(doc: dict) -> bool:

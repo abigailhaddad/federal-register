@@ -5,12 +5,17 @@ Federal Labor Relations Authority, the Office of Special Counsel and the Federal
 pass, plus any agency's document (the President's included) whose title, abstract or action line names a
 civil-service subject. The screen does not read the full text.
 
-Routine documents pass but go to the full list only, without a model call (FULL_LIST_ONLY): Privacy Act notices and
-matching programs, and Senior Executive Service performance review board membership lists. So do information
-collections that only extend, revise or reinstate an approved collection (OPM's retirement and benefit forms); a new
-collection, such as OPM's Annual Employee Survey (2026-19042), goes to Claude (routine_reason, from
-info_collections.py). Patterns are case-insensitive.
+Routine documents pass but go to the full list only, without a model call: Senior Executive Service performance
+review board membership lists (FULL_LIST_ONLY), and Privacy Act notices and matching programs from any agency but OPM
+(routine_reason), and information collections that only extend, revise or reinstate an approved collection (OPM's
+retirement and benefit forms). OPM's Privacy Act notices cover the workforce's own records and go to Claude, as does a
+new collection, such as OPM's Annual Employee Survey (2026-19042) (routine_reason, from info_collections.py).
+Patterns are case-insensitive.
 """
+
+import re
+
+from . import info_collections
 
 FIELDS = ["title", "abstract", "action"]
 
@@ -52,10 +57,30 @@ RINS: list[str] = []
 FULL_TEXT: list[tuple[str, str, int, bool]] = []
 
 # Routine documents: they pass, but go to the full list only. Matched on the title.
-FULL_LIST_ONLY = [r"Privacy Act of 1974", r"Matching Program", r"Performance Review Boards?"]
+FULL_LIST_ONLY = [r"Performance Review Boards?"]
 
-# Information collections: renewals of approved ones go to the full list only; new ones go to Claude.
-from .info_collections import routine_reason  # noqa: E402,F401
+# Privacy Act notices and matching programs: full list only, except OPM's, which go to Claude. OPM's systems of
+# records hold the workforce's own records (OPM/Central-21, the employee survey, 2026-22837); another agency's notice
+# that passes the screen (SSA's match of FECA payments, 2026-23591) is about that agency's program. Matched on the title.
+PRIVACY_ACT = [r"Privacy Act of 1974", r"Matching Program"]
+_PRIVACY_ACT = [re.compile(p, re.I) for p in PRIVACY_ACT]
+OPM = "Personnel Management Office"
+
+
+def routine_reason(doc: dict) -> str | None:
+    """The words that make a document routine (full list only), or None. Information collections: renewals of
+    approved ones (info_collections.routine_reason); new ones go to Claude. Privacy Act notices and matching programs
+    from any agency but OPM. Read by screen.routine() before FULL_LIST_ONLY."""
+    r = info_collections.routine_reason(doc)
+    if r:
+        return r
+    if OPM in (doc.get("agency_names") or []):
+        return None
+    for rx in _PRIVACY_ACT:
+        m = rx.search(doc.get("title") or "")
+        if m:
+            return m.group(0)
+    return None
 
 
 EXPLORE: dict[str, str] = {

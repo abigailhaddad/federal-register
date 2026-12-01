@@ -182,14 +182,14 @@ COLLECTIONS = {
     # new collections: to Claude (routine() is None)
     "fr-workforce": {"2026-19042": None, "2026-13443": None, "2026-21375": None, "2026-21378": None,
                      "2026-21380": None, "2026-13804": None,
-                     # IHS reinstatement (0917-0028) whose summary calls it "a new information collection": fr-pra's
-                     # is_new() reads that as new, so it goes to Claude too
-                     "2026-23468": None,
-                     # renewals of approved collections: full list only, with the title's words
+                     # renewals of approved collections: full list only, with the title's words. IHS's reinstatement
+                     # of 0917-0028 calls itself "a new information collection" in its summary; its type field says
+                     # "Reinstatement, without revision" (fr-pra's is_new, 2026-12-01)
                      "2026-22224": "Information Collection", "2026-21374": "Information Collection",
                      "2026-24111": "Information Collection", "2026-23760": "Information Collection",
-                     "2026-23044": "Information Collection",
-                     "2026-22837": "Privacy Act of 1974", "2026-22813": "Performance Review Boards"},
+                     "2026-23044": "Information Collection", "2026-23468": "Information Collection",
+                     # OPM's own Privacy Act notice goes to Claude (test_workforce_privacy_act_notices)
+                     "2026-22837": None, "2026-22813": "Performance Review Boards"},
     "fr-nuclear": {"2026-20354": None, "2026-04527": None,
                    "2026-02684": None,   # FEMA: "existing information collection in use without an OMB control number"
                    "2026-21631": "Information Collection", "2026-24158": "Information Collection",
@@ -229,6 +229,61 @@ def test_a_new_collection_still_obeys_the_other_title_patterns(tmp_path):
     r = subprocess.run([sys.executable, "-c", ROUTINE_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
                        check=True)
     assert json.loads(r.stdout)["X-2"] == "Privacy Act"
+
+
+def routine_in_topic(slug: str, docs: list[dict], tmp_path: Path) -> dict:
+    fixture = tmp_path / f"{slug}.json"
+    fixture.write_text(json.dumps([{"doc": d} for d in docs]))
+    env = {**os.environ, "FR_TOPIC": slug, "PYTHONPATH": str(ROOT / "src")}
+    r = subprocess.run([sys.executable, "-c", ROUTINE_SCRIPT, str(fixture)], env=env, capture_output=True, text=True,
+                       check=True)
+    return json.loads(r.stdout)
+
+
+def test_workforce_privacy_act_notices():
+    """OPM's Privacy Act notices went to the full list on their title alone, so Claude never read OPM's systems of
+    records on the workforce's own records (2026-12-01). Now OPM's go to Claude: the Annual Employee Survey system
+    (2026-22837) and a matching program with Treasury (2026-17369). Another agency's that passes the screen stays on
+    the full list: MSPB's appeals system (2025-16313), SSA's FECA match (2026-23591), DOL's FECA system (2026-09081)."""
+    got = screen_in_topic("fr-workforce", ROOT / "tests" / "fixtures" / "topics" / "fr-workforce.json")
+    assert {n: got[n] for n in ("2026-22837", "2026-17369")} == {"2026-22837": "email", "2026-17369": "email"}
+    assert {n: got[n] for n in ("2025-16313", "2026-23591", "2026-09081")} == dict.fromkeys(
+        ("2025-16313", "2026-23591", "2026-09081"), "routine")
+
+
+# Real notices from the week of Nov 16, 2026 that are not about nuclear energy (abstracts as the API gives them,
+# shortened). They fail the fr-nuclear screen; routine() is what would decide if they passed.
+OFF_TOPIC = [
+    {"document_number": "2026-23375", "type": "Notice", "title": "National Library of Medicine; Notice of Meeting",
+     "abstract": None, "action": None, "agency_names": ["Health and Human Services Department", "National Institutes of Health"]},
+    {"document_number": "2026-23359", "type": "Notice", "title": "Sunshine Act Meeting Notice", "abstract": None,
+     "action": None, "agency_names": ["Energy Department", "Federal Energy Regulatory Commission"]},
+    {"document_number": "2026-23616", "type": "Notice", "title": "Privacy Act of 1974; Matching Program",
+     "action": "Notice of a new matching program.", "agency_names": ["Education Department"],
+     "abstract": "This matching program will support the U.S. Department of Education (ED) and the Department of War "
+                 "(DoW) in meeting the requirements set forth in Section 559(b) of the Servicemember Quality of Life "
+                 "Improvement and National Defense Authorization Act for Fiscal Year 2025"},
+]
+
+
+def test_nuclear_meeting_and_privacy_act_notices_must_be_nuclear(tmp_path):
+    """fr-nuclear sent any meeting, Sunshine Act or Privacy Act notice that passed the screen to the full list as
+    routine, without Claude, whatever it was about (2026-12-01). Now only nuclear ones: from NRC or the Nuclear Waste
+    Technical Review Board, with a nuclear subject in the title (the FERC-NRC joint meeting, 2026-21434; Commerce's
+    Civil Nuclear Trade Advisory Committee, 2025-01847), or from DOE with one in the abstract (the Defense Production
+    Act meetings on nuclear fuel, 2026-03687; the Office of Nuclear Incident Response system, 2026-05690). Another
+    agency's goes to Claude. No such notice passed the screen from Jan 2025 to Nov 2026, so the passing case below is
+    made up: a real NIH meeting notice with "nuclear" added to its abstract."""
+    got = screen_in_topic("fr-nuclear", ROOT / "tests" / "fixtures" / "topics" / "fr-nuclear.json")
+    for n in ("2026-20438", "2026-21434", "2026-05690", "2026-03687", "2025-01847", "2026-23013", "2026-21776"):
+        assert got[n] == "routine", n
+    assert routine_in_topic("fr-nuclear", OFF_TOPIC, tmp_path) == dict.fromkeys(
+        (d["document_number"] for d in OFF_TOPIC), None)
+    made_up = {**OFF_TOPIC[0], "document_number": "X-3",
+               "abstract": "The meeting will discuss nuclear medicine imaging research."}
+    fixture = tmp_path / "made_up.json"
+    fixture.write_text(json.dumps([{"expect": "email", "doc": made_up}]))
+    assert screen_in_topic("fr-nuclear", fixture) == {"X-3": "email"}
 
 
 def test_the_new_topics():

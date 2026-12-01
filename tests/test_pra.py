@@ -42,6 +42,45 @@ def test_extensions_revisions_and_rules_are_routine():
     assert fr_pra.about_the_act({"title": "Paperwork Reduction Act Regulations", "abstract": "amends 5 CFR part 1320"})
 
 
+def test_renewals_that_say_new_are_routine():
+    """A renewal whose prose said "new" went to Claude as a new collection (2026-12-01). The notice's type field now
+    outranks a phrase in the prose. Weeks of Sep 28 to Nov 23, 2026: every notice this changed."""
+    assert fr_pra.routine_reason(notice("Current Action: Renewal of a Collection of Information. OMB Clearance Number: "
+                                        "3145-0254. The burden for this new collection is estimated."))
+    assert fr_pra.routine_reason(notice("Type of Review: Revision of a currently approved collection. OMB Control No.: "
+                                        "3060-0678. The new information collection requirements remove a filing."))
+    want = {
+        # FMCSA: title "Renewal of a New Information Collection Request"; Type of Request: Renewal of a currently approved
+        "2026-21647": "OMB Control No. 2126-0018",
+        # NSF: Current Action: Renewal of a Collection of Information; "this new collection" in the burden estimate
+        "2026-21707": "OMB Clearance Number: 3145-0254",
+        # FCC: Type of Review: Revision; "The new information collection requirements" of a rule
+        "2026-23042": "OMB 3060-0678",
+        # NOAA: Type of Review: Regular submission--extension; "the new collection method" for memory cards
+        "2026-23192": "OMB Control Number 0648-0543",
+        # IHS: Type of Information Collection Request: Reinstatement, without revision; summary says "a new information
+        # collection"
+        "2026-23468": "OMB), Control Number 0917-0028",
+    }
+    assert {n: fr_pra.routine_reason(DOCS[n]) for n in want} == want
+
+
+def test_new_collections_that_mention_renewals_still_go_to_claude():
+    """The other direction: a new collection whose notice also names an approved one, or bundles new and renewed
+    collections, still goes to Claude."""
+    # IRS: "Current Actions: This is a new information collection"
+    assert fr_pra.routine_reason(notice("Current Actions: This is a new information collection. Type of Review: New "
+                                        "collection of information. Related OMB 1545-0123.")) is None
+    # a bundle: the first collection is extended, the second is new
+    assert fr_pra.routine_reason(notice("1. Type of Information Collection Request: Extension of a currently approved "
+                                        "collection; OMB 0938-1234. 2. Type of Information Collection Request: New "
+                                        "collection (Request for a new OMB control number)")) is None
+    # CMS bundles with a new collection (0938-New) among extensions and revisions; BLS's 1220-0NEW questions added to
+    # the American Time Use Survey (1220-0175); OCC's 1557-NEW stablecoin forms; HRSA's 0906-xxxx--New report
+    for n in ("2026-24026", "2026-23506", "2026-21704", "2026-23221"):
+        assert fr_pra.routine_reason(DOCS[n]) is None, n
+
+
 def test_a_collections_two_notices_in_one_week_show_once():
     text60 = "Title: Driver Survey of Rest Breaks. OMB Control Number: 2126-NEW. Type of Request: New."
     first = {"doc": notice(text60, n="A", publication_date="2026-11-16", comments_close_on="2027-01-15")}
