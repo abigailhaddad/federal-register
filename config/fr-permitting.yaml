@@ -35,6 +35,35 @@ text:
     Notice: published a notice
     Presidential Document: published a presidential document
   lead_verb_default: published a document
+  # A presidential document by the API's subtype (render.presidential), in place of the type's words on the facts line
+  # (word) and in the lead (verb). {number} is filled with numbered, carrying the number from the API field that
+  # `number` names, or with nothing when the document has none. A subtype not listed (Other) keeps the words above.
+  # 2026-12-01: EO 14439 (2026-24114) was called "a presidential document".
+  presidential:
+    Executive Order:
+      number: executive_order_number
+      numbered: " (EO {number})"
+      word: "executive order{number}"
+      verb: "published an executive order{number}"
+    Proclamation:
+      number: proclamation_number
+      numbered: " (Proc. {number})"
+      word: "proclamation{number}"
+      verb: "published a proclamation{number}"
+    Memorandum:
+      word: presidential memorandum
+      verb: published a presidential memorandum
+    Determination:
+      number: presidential_document_number
+      numbered: " (No. {number})"
+      word: "presidential determination{number}"
+      verb: "published a presidential determination{number}"
+    Notice:
+      word: presidential notice
+      verb: published a presidential notice
+    Presidential Order:
+      word: presidential order
+      verb: published a presidential order
   lead: "{agency} {verb}: {title} ({link}). {why}"
   lead_comments_due: " Comments are due {date}."
   lead_takes_effect: " It takes effect {date}."

@@ -330,8 +330,11 @@ def test_lead_does_not_repeat_a_date_the_sentence_gives():
                          "October 13, 2026, after four comments, none significant and adverse."))
     assert "took effect October 13, 2026" in s and "It took effect" not in s and "Oct 13" not in s
     assert lead(item(d, why="Removes obsolete Civil Service Rules provisions.")).endswith(" It took effect Oct 13, 2026.")
+    # a closing clause that only gives the deadline comes off, and the lead's own dates give it (2026-12-01: said once)
     s = lead(item(dfr(), why="Cuts the committee's functions; comments are due December 17, 2026."))
-    assert s.endswith(" It takes effect Feb 1, 2027.") and "Comments are due" not in s
+    assert s.endswith("Cuts the committee's functions. It takes effect Feb 1, 2027 unless adverse comments received by "
+                      "Dec 17 lead the agency to withdraw it.")
+    assert "December 17" not in s and s.count("Dec 17") == 1
 
 
 # No comments_close_on in the API: the deadline comes from a DATES sentence that asks for comments, sets a deadline

@@ -120,20 +120,43 @@ def lead_key(item: dict, sent: dt.date):
             not open_comments(d, sent), d.get("publication_date") or "", d["document_number"])
 
 
+def presidential(doc: dict) -> dict | None:
+    """A Presidential Document's words by the API's subtype (the yaml's text.presidential): {"word", "verb"} for the
+    facts line and the lead, with the number from the API field the entry names when the document has one (2026-24114,
+    EO 14439, was named only by its type until 2026-12-01). None for any other type, or a subtype not listed."""
+    if doc.get("type") != "Presidential Document":
+        return None
+    k = (TEXT.get("presidential") or {}).get(" ".join(str(doc.get("subtype") or "").split()))
+    if not k:
+        return None
+    n = " ".join(str(doc.get(k["number"]) or "").split()) if k.get("number") else ""
+    num = k["numbered"].format(number=n) if n else ""
+    return {"word": k["word"].format(number=num), "verb": k["verb"].format(number=num)}
+
+
 def type_word(doc: dict) -> str:
+    p = presidential(doc)
+    if p:
+        return p["word"]
     k = action_kind(doc)
     return k["word"] if k else TYPE_WORD.get(doc.get("type"), (doc.get("type") or TEXT["type_word_default"]).lower())
 
 
-def facts_line(doc: dict, sent: dt.date, companion: dict | None = None) -> str:
+def shown_dates(doc: dict) -> list[str]:
+    """The dates the facts line gives: a rule's effective date, and the comment deadline (open or closed)."""
+    return [x for x in ((doc.get("effective_on") if doc.get("type") == "Rule" else None), deadline(doc)) if x]
+
+
+def facts_line(doc: dict, sent: dt.date, companion: dict | None = None, said: str = "") -> str:
+    """said: the item's sentence; a date it gives is not given again here (said_once)."""
     bits = [facts.agency_short(doc), type_word(doc), TEXT["published"].format(date=day(doc.get("publication_date")))]
     e = doc.get("effective_on")
-    if doc.get("type") == "Rule" and e:
+    if doc.get("type") == "Rule" and e and not says_date(said, e):
         key = "took_effect" if e < (doc.get("publication_date") or "") else \
             "effective_part" if effective_in_part(doc) else "effective"
         bits.append(TEXT[key].format(date=when(e, doc)))
     c = deadline(doc)
-    if c:
+    if c and not says_date(said, c):
         bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=when(c, doc)))
     st = STAGE(doc) if STAGE else None
     if st:
@@ -177,9 +200,15 @@ def sentence(s: str) -> str:
 
 def item_md(item: dict, sent: dt.date) -> str:
     """Link, facts, what the document does. The supporting quote is checked but shown only in the full list
-    (Abigail, 2026-11-28: the quotes felt redundant next to the sentence)."""
+    (Abigail, 2026-11-28: the quotes felt redundant next to the sentence). Each date is given once (said_once)."""
     d, p = item["doc"], item["pick"]
-    return "  \n".join([head(d, p), facts_line(d, sent, item.get("companion")), sentence(p["why"])])
+    why = said_once(sentence(p["why"]), shown_dates(d))
+    return "  \n".join([head(d, p), facts_line(d, sent, item.get("companion"), said=why), why])
+
+
+def _date_rx(iso: str) -> str:
+    x = dt.date.fromisoformat(iso)
+    return rf"(?:{x:%B}|{x:%b})\.?\s+{x.day}(?:st|nd|rd|th)?(?:,?\s+{x.year})?\b"
 
 
 def says_date(s: str, iso: str | None) -> bool:
@@ -190,13 +219,38 @@ def says_date(s: str, iso: str | None) -> bool:
     return bool(re.search(rf"\b(?:{x:%B}|{x:%b})\.?\s+{x.day}\b", s or ""))
 
 
+# A closing clause or sentence of Claude's that only gives a date the code also gives (the comment deadline, the
+# effective date). 2026-23931 (NARA records schedules, fr-transparency, Nov 23 week): "...covering budget and
+# rulemaking records, among others; comments due January 8, 2027." under a facts line ending "comments due Jan 8,
+# 2027". A verb with no subject of its own is the sentence's own predicate, not a clause to drop: "Confirms that the
+# rule requiring FLSA claims ..., with signature and agency details, took effect September 29, 2026." (fr-workforce,
+# Nov 16 week) keeps its date, and the facts line leaves it out. {d} is the date.
+_DATE_ONLY_TAIL = (r"(?:[;,]\s*(?:and\s+)?|\s+and\s+|\.\s+|\s+(?=with\s))"
+                   r"(?:with\s+)?(?:(?:the\s+)?(?:public\s+|written\s+)?(?:comments?|comment\s+period)\s+"
+                   r"(?:(?:are|is|were|was|will\s+be)\s+)?(?:due|accepted|open|closes?|closed|ends?|"
+                   r"must\s+be\s+(?:received|submitted))"
+                   r"|(?:it|the\s+rule)\s+(?:takes|took|will\s+take)\s+effect|it\s+is\s+effective|(?<=[;,]\s)effective)"
+                   r"\s+(?:(?:by|on|through|until)\s+)?{d}\s*\.?\s*$")
+
+
+def said_once(why: str, dates: list[str]) -> str:
+    """Claude's sentence without a closing clause or sentence that only gives one of these dates, which the email
+    gives in its own words next to it (the facts line, or the lead's closing dates). A date given inside the sentence
+    stays there, and the facts line and the lead then leave it out (says_date). Deadlines are said once (2026-12-01)."""
+    s = why or ""
+    for iso in dates:
+        m = re.search(_DATE_ONLY_TAIL.format(d=_date_rx(iso)), s, re.I)
+        if m and len(s[:m.start()].split()) >= 4:
+            s = s[:m.start()].rstrip(" ,;") + "."
+    return s
+
+
 def lead_dates(d: dict, sent: dt.date, why: str = "") -> str:
     """When a rule takes (or took) effect and when comments are due, as the lead says them. A kind with its own
     wording (text.action_kinds.<kind>.lead_dates) says both at once. A date Claude's sentence already gives is not said
     again (2026-23732, Nov 20: "...took effect October 13, 2026, after four comments... It took effect Oct 13, 2026."):
     the pick rules let the sentence give a date when the document is about that date."""
-    e = d.get("effective_on") if d.get("type") == "Rule" else None
-    c = deadline(d) if open_comments(d, sent) else None
+    e, c = lead_date_keys(d, sent)
     e = None if says_date(why, e) else e
     c = None if says_date(why, c) else c
     k = action_kind(d) or {}
@@ -215,24 +269,40 @@ def lead_dates(d: dict, sent: dt.date, why: str = "") -> str:
     return s
 
 
+def lead_date_keys(d: dict, sent: dt.date) -> tuple[str | None, str | None]:
+    """(effective date, comment deadline) the lead closes with when its sentence doesn't give them: a rule's
+    effective date, and the deadline while comments are open."""
+    return (d.get("effective_on") if d.get("type") == "Rule" else None,
+            deadline(d) if open_comments(d, sent) else None)
+
+
+def lead_why(item: dict, sent: dt.date) -> str:
+    """Claude's sentence as the lead shows it: without a closing clause that only gives a date the lead's own closing
+    dates give (said_once)."""
+    return said_once(sentence(item["pick"].get("why") or ""), [x for x in lead_date_keys(item["doc"], sent) if x])
+
+
 def lead_md(item: dict, sent: dt.date) -> str:
     """The lead: who did what, Claude's sentence, then the effective date and comment deadline when there are, then
     the companion folded into it (run.mark_companions). Every date is shown (until 2026-11-30 a lead with more than one
-    number dropped its dates, so the fr-nuclear and fr-ai leads of Nov 16 lost theirs)."""
-    s = lead_plain(item) + lead_dates(item["doc"], sent, item["pick"].get("why") or "")
+    number dropped its dates, so the fr-nuclear and fr-ai leads of Nov 16 lost theirs), once."""
+    why = lead_why(item, sent)
+    s = lead_plain(item, why) + lead_dates(item["doc"], sent, why)
     if item.get("companion"):
         s += TEXT["lead_companion"].format(link=link(item["companion"]))
     return s
 
 
-def lead_plain(item: dict) -> str:
-    """The lead without the comment deadline or effective date."""
+def lead_plain(item: dict, why: str | None = None) -> str:
+    """The lead without the comment deadline or effective date. why: the sentence to use (default Claude's)."""
     d = item["doc"]
     who = facts.agency_long(d)
+    p = presidential(d)
     k = action_kind(d)
-    verb = k["verb"] if k else LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"])
+    verb = p["verb"] if p else k["verb"] if k else LEAD_VERB.get(d.get("type"), TEXT["lead_verb_default"])
     return TEXT["lead"].format(agency=f"{who[0].upper()}{who[1:]}", verb=verb,
-                               title=esc(label(d, item["pick"])), link=link(d), why=sentence(item["pick"]["why"]))
+                               title=esc(label(d, item["pick"])), link=link(d),
+                               why=sentence(item["pick"]["why"]) if why is None else why)
 
 
 def emailed(items: list[dict], sent: dt.date) -> list[dict]:
