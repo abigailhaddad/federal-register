@@ -224,7 +224,7 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
         problems.append(f"names not in the document: {missing}")
     if restates_title(p.why, doc.get("title") or ""):
         problems.append("sentence restates the title instead of saying what the document does")
-    extra = llm.numbers(p.why) - llm.numbers(source)
+    extra = llm.numbers_not_in(p.why, source)
     if extra:
         problems.append(f"numbers not in the document: {sorted(extra)}")
     b = llm.BANNED.search(p.why)
@@ -237,7 +237,7 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
         missing = [n for n in names_in("X " + name) if not name_in_source(n, source)]
         if missing:
             problems.append(f"name has names not in the document: {missing}")
-        extra = llm.numbers(name) - llm.numbers(source)
+        extra = llm.numbers_not_in(name, source)
         if extra:
             problems.append(f"name has numbers not in the document: {sorted(extra)}")
     return problems

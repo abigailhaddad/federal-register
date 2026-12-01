@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import re
+from decimal import ROUND_HALF_UP, Decimal
 
 from .config import load as _cfg
 
@@ -110,6 +111,60 @@ def quote_in(quote: str, text: str, min_words: int = 6) -> bool:
 
 def numbers(s: str) -> set[str]:
     return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", s or "")}
+
+
+# 2026-11-30: dollar rounding for every Federal Data Stories email. Under $10 million: millions with one decimal, ".0"
+# dropped ($4.7 million, $5 million); $10 million to under $1 billion: whole millions ($136 million from $135.6
+# million); $1 billion and up: billions with at most two decimals ($1.53 billion). Half-up on the decimal value, so
+# $9.95 million is $10 million, $999.5 million is $1 billion and $1.005 billion is $1.01 billion.
+def _q(d: Decimal, places: int) -> Decimal:
+    return d.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+
+
+def _plain(d: Decimal) -> str:
+    s = f"{d:f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
+
+
+def round_money_parts(x: float) -> tuple[str, str, str]:
+    """(sign, number, unit) for |x| of $1 million or more, unit 'M' or 'B': 135.6e6 -> ('', '136', 'M')."""
+    a = abs(Decimal(repr(float(x))))
+    m1 = _q(a / Decimal(10**6), 1)
+    if m1 < 10:
+        return ("-" if x < 0 else ""), _plain(m1), "M"
+    m0 = _q(a / Decimal(10**6), 0)
+    if m0 < 1000:
+        return ("-" if x < 0 else ""), _plain(m0), "M"
+    return ("-" if x < 0 else ""), _plain(_q(a / Decimal(10**9), 2)), "B"
+
+
+def round_money(x: float) -> str:
+    """$315,700,000 -> '$316 million'; 1,534,000,000 -> '$1.53 billion'."""
+    sign, n, u = round_money_parts(x)
+    return f"{sign}${n} {'million' if u == 'M' else 'billion'}"
+
+
+# $315,700,000 / $315.7 million / $1.2 billion / $316M / $250 Billion
+MONEY = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)(?:\s*(million|billion|[MB])\b)?", re.I)
+
+
+def dollar_amounts(s: str) -> list[float]:
+    out = []
+    for num, unit in MONEY.findall(s or ""):
+        v = float(num.replace(",", "").rstrip("."))
+        out.append(v * {"m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}.get(unit.lower(), 1))
+    return out
+
+
+def numbers_not_in(text: str, source: str) -> set[str]:
+    """Numbers in text the source lacks. A dollar figure written in the rounded form of a dollar amount in the source
+    ('$316 million' for '$315,700,000') counts as in the source; any other figure must appear there digit for digit."""
+    rounded = {round_money_parts(v)[1:] for v in dollar_amounts(source) if abs(v) >= 1e6}
+
+    def keep(m: re.Match) -> str:
+        unit = (m.group(2) or "")[:1].upper()
+        return " " if unit and (m.group(1).replace(",", ""), unit) in rounded else m.group(0)
+    return numbers(MONEY.sub(keep, text or "")) - numbers(source)
 
 
 # Phrases about the model's own inputs, advice to the reader, and hype: a "why" with any of these is rejected.
