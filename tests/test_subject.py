@@ -62,7 +62,8 @@ def test_the_whole_build_writes_the_subject_from_its_lead(monkeypatch):
     from test_pipeline_fake import DOCS, fake_parse
     monkeypatch.setattr(llm, "parse", fake_parse)
     seen = []
-    monkeypatch.setattr(cs, "ask", lambda name, top, max_chars=60: seen.append(top) or (
+    monkeypatch.setattr(llm, "client", lambda: "the run's client")
+    monkeypatch.setattr(cs, "ask", lambda name, top, client=None, max_chars=60: seen.append(top) or (
         ["BIS rule revises advanced computing export controls"], 0.001))
     e = run.build(START, True, 2.0, [dict(x) for x in DOCS])
     assert e["subject"] == "AI news in the Federal Register: BIS rule revises advanced computing export controls"

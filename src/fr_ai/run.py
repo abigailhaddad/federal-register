@@ -219,6 +219,12 @@ def refused(rec: dict) -> list[str]:
     return out
 
 
+def _ask_subject(name: str, top: str, max_chars: int):
+    """congress_common.subject.ask on this run's retrying client (it would otherwise build a plain anthropic.Anthropic)."""
+    from congress_common import subject as subject_mod
+    return subject_mod.ask(name, top, client=llm.client(), max_chars=max_chars)
+
+
 def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None,
           check: LLMCheck | None = None) -> dict:
     """check: the run's topic_mail.LLMCheck; a document of the week that couldn't be fetched or that the model
@@ -294,7 +300,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         # the subject (2026-12-01, no date): one cheap call (congress_common.subject), checked against the top item
         if use_llm and ledger.spent + SUBJECT_RESERVE_USD > ledger.cap:
             raise llm.CapReached(f"spent ${ledger.spent:.3f} of ${ledger.cap:.2f}; no room for the subject call")
-        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm)
+        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm, ask_fn=_ask_subject)
         if use_llm and meta["subject"].get("error"):   # congress_common.subject fell back after a failed call
             check.failed("subject", meta["subject"]["error"])
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
@@ -305,6 +311,9 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
     check.items(len(docs))
     check.ok(len(ledger.calls))
     meta["llm_check"] = check.summary()
+    if use_llm:
+        from topic_mail import retry_waited
+        meta["retry_waited_s"] = round(retry_waited(), 1)   # seconds spent waiting to retry model calls
     return out
 
 
@@ -330,6 +339,12 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
         (root / LISTS).mkdir(parents=True, exist_ok=True)
         (root / LISTS / f"{start}.md").write_text(full.read_text(encoding="utf-8"), encoding="utf-8")
     return posts.write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
+
+
+def already_sent(edition: str) -> bool:
+    """True when Buttondown already has this edition sent or scheduled (topic-mail's own once-only test)."""
+    from topic_mail.core import DONE, find_edition
+    return any(e.get("status") in DONE for e in find_edition(TOPIC, edition))
 
 
 def main(argv=None) -> int:
@@ -362,6 +377,14 @@ def main(argv=None) -> int:
     if a.publish_example:
         p = publish_example(a.publish_example, start)
         print(json.dumps({"post": str(p)}))
+        return 0
+    if a.mode == "send" and not a.example and os.environ.get("BUTTONDOWN_API_KEY", "").strip() \
+            and already_sent(edition_key(start)):
+        # A second run of the same week (the automatic retry after a send): nothing to build. Without this it would
+        # repeat every model call, then overwrite lists/<week>.md and the exploration log with a different run's
+        # answers than the email people got. send() would skip the email either way.
+        print(json.dumps({"topic": TOPIC, "week_start": str(start), "action": "skipped: already sent or scheduled",
+                          "model_calls": 0}))
         return 0
     use_llm = not a.no_llm and bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
     if not use_llm and not a.no_llm:

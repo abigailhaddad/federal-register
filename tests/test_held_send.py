@@ -150,3 +150,32 @@ def test_failures_do_not_stop_drafts(monkeypatch, tmp_path):
     _with_model(monkeypatch)
     assert run.main(["--week", "2026-11-16", "--mode", "draft", "--out", str(tmp_path / "out")]) == 0
     assert sent == ["draft"]
+
+
+def test_the_model_client_is_topic_mails_retrying_one(monkeypatch):
+    from fr_ai import llm
+    made = []
+    monkeypatch.setattr(topic_mail, "anthropic_client", lambda **kw: made.append(kw) or "retrying client")
+    monkeypatch.setattr(llm, "_client", None)
+    assert llm.client() == "retrying client" and llm.client() == "retrying client" and made == [{}]
+
+
+def test_a_rerun_of_a_sent_week_builds_and_calls_nothing(monkeypatch, tmp_path, capsys):
+    """The automatic retry after a send: the edition is already out, so no model call, no lists/ or log rewrite."""
+    sent = setup(monkeypatch, tmp_path)
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "k")
+    asked = []
+    monkeypatch.setattr(run, "already_sent", lambda edition: asked.append(edition) or True)
+    monkeypatch.setattr(run, "build", lambda *a, **k: (_ for _ in ()).throw(AssertionError("built")))
+    rc = run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")])
+    assert rc == 0 and sent == [] and asked == [run.edition_key(dt.date(2026, 11, 16))]
+    assert not (tmp_path / "lists").exists() and not (tmp_path / "out").exists()
+    assert "already sent" in capsys.readouterr().out
+
+
+def test_a_rerun_of_a_held_week_still_builds_and_sends(monkeypatch, tmp_path):
+    sent = setup(monkeypatch, tmp_path)
+    monkeypatch.setenv("BUTTONDOWN_API_KEY", "k")
+    monkeypatch.setattr(run, "already_sent", lambda edition: False)   # a held week left a draft: not sent
+    assert run.main(["--week", "2026-11-16", "--mode", "send", "--no-llm", "--out", str(tmp_path / "out")]) == 3
+    assert sent == ["draft"]
