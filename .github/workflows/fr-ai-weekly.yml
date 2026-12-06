@@ -19,6 +19,9 @@
 # every topic, sent. The newsletter-cron Worker in abigailhaddad/topic-mail starts it Mondays at 9:00 AM Eastern with that
 # dispatch, for the previous Monday-Sunday. There is no GitHub schedule.
 name: AI news in the Federal Register (weekly)
+# '[scheduled]' marks the run that counts as the scheduled one (the newsletter-cron Worker's dispatch, scheduled: true): the Worker's watchdog and topic-mail's missed-runs check count only marked runs, so a
+# manual test run doesn't hide a missed scheduled run.
+run-name: ${{ inputs.scheduled && format('{0} [scheduled]', github.workflow) || github.workflow }}
 
 on:
   workflow_dispatch:
