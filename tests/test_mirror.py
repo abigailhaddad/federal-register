@@ -102,3 +102,75 @@ def test_daily_fails_when_a_day_is_short(monkeypatch):
     assert mirror.cmd_daily(dry=True) == 1
     monkeypatch.setattr(api, "documents_on", lambda d: (docs, 3) if d == day else ([], 0))
     assert mirror.cmd_daily(dry=True) == 0
+
+
+def _one_day(monkeypatch, n_docs, text):
+    day = dt.date(2026, 11, 20)
+    docs = [dict(DOC, document_number=f"2026-2373{i}") for i in range(n_docs)]
+    monkeypatch.setattr(mirror, "today_et", lambda: day)
+    monkeypatch.setattr(mirror, "download", lambda path: None)
+    monkeypatch.setattr(api, "daily_counts", lambda a, b: {d.isoformat(): (n_docs if d == day else 0)
+                                                            for d in (a + dt.timedelta(i) for i in range((b - a).days + 1))})
+    monkeypatch.setattr(api, "issue_toc", lambda d: None)
+    monkeypatch.setattr(api, "raw_text", text)
+    monkeypatch.setattr(api, "documents_on", lambda d: (docs, n_docs) if d == day else ([], 0))
+
+
+def test_daily_fails_when_a_text_fetch_errors(monkeypatch, capsys):
+    """A text fetch that failed after its retries used to leave the daily run green."""
+    _one_day(monkeypatch, 3, lambda url: (None, "error: HTTP 503"))
+    assert mirror.cmd_daily(dry=True) == 1
+    assert "without text" in capsys.readouterr().err
+    _one_day(monkeypatch, 3, lambda url: (None, "missing (HTTP 404)"))   # a permanent 404 is not a run failure
+    assert mirror.cmd_daily(dry=True) == 0
+
+
+def test_daily_budget_stops_fetching_text_uploads_and_fails(monkeypatch, capsys):
+    """After the time budget no more text is fetched; the month is still uploaded, the missing documents are marked
+    for retry (an error status keeps the month incomplete) and the run fails."""
+    calls = []
+    _one_day(monkeypatch, 3, lambda url: calls.append(url) or ("t", "ok"))
+    monkeypatch.setattr(mirror, "DAILY_MINUTES", -1)   # the deadline has already passed
+    uploaded = []
+    monkeypatch.setattr(mirror, "upload_month", lambda y, m, table, check, api_=None: uploaded.append(check))
+    assert mirror.cmd_daily(dry=False) == 1
+    assert calls == [] and len(uploaded) == 1
+    assert uploaded[0]["text_ok"] == 0 and not uploaded[0]["complete"]
+    assert all(f["text_status"] == mirror.TEXT_BUDGET_STATUS for f in uploaded[0]["text_failures"])
+
+
+def test_get_gives_up_on_a_body_that_trickles(monkeypatch):
+    """requests' timeout is per read: a server sending a byte at a time must still stop at the per-request limit."""
+    import pytest
+
+    class Trickle:
+        status_code = 200
+        headers = {}
+
+        def iter_content(self, n):
+            while True:
+                yield b"x"
+
+        def close(self):
+            pass
+    monkeypatch.setattr(api._session, "get", lambda *a, **k: Trickle())
+    monkeypatch.setattr(api.time, "sleep", lambda s: None)
+    with pytest.raises(api.FetchError):
+        api.get("https://x", tries=2, timeout=0, max_seconds=0)
+
+
+def test_get_stops_retrying_after_max_seconds(monkeypatch):
+    import pytest
+
+    class Down:
+        status_code = 503
+        headers = {}
+
+        def iter_content(self, n):
+            yield b""
+    n = []
+    monkeypatch.setattr(api._session, "get", lambda *a, **k: n.append(1) or Down())
+    monkeypatch.setattr(api.time, "sleep", lambda s: None)
+    with pytest.raises(api.FetchError, match="gave up"):
+        api.get("https://x", tries=8, max_seconds=-1)
+    assert len(n) == 1

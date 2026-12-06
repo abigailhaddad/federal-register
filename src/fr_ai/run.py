@@ -32,7 +32,7 @@ import re
 import sys
 from pathlib import Path
 
-from topic_mail import HELD_EXIT, HeldSend, LLMCheck, posts
+from topic_mail import HELD_EXIT, HeldSend, LLMCheck, posts, quiet_exit
 
 from . import classify, data, explore, facts, llm, render
 from .config import SLUG, load as _cfg, topic_patterns
@@ -418,11 +418,11 @@ def main(argv=None) -> int:
         if a.open_issues:
             print(json.dumps({"issues_opened": explore.open_issues(props)}))
     if e["meta"]["quiet"]:
-        if sending and check.problems:   # a quiet week built on failed calls or fetches isn't quiet
-            print("HELD: nothing to email this week, but " + " | ".join(check.problems) + "; failing the run",
-                  file=sys.stderr)
-            return HELD_EXIT
-        return 0
+        # a quiet week built on failed calls or fetches, or on an empty listing, isn't quiet
+        problems = list(check.problems) if sending else []
+        if sending and not e["meta"]["documents"]:
+            problems.append("the API listed no documents for the whole week")
+        return quiet_exit(problems, f"{SLUG} {start}")
     stem.with_suffix(".md").write_text(e["subject"] + "\n\n" + e["body"])
     if e["meta"]["full_list_only"]:
         print(f"kept off the email (Claude's answer failed the checks; see the full list): "
@@ -443,7 +443,8 @@ def main(argv=None) -> int:
     print(json.dumps({"topic": TOPIC, **{x: r.get(x) for x in ("action", "id", "status", "tag_id")}}))
     if mode == "send" and not a.example:
         if posts.was_sent(r):
-            p = posts.write_post(Path("."), TOPIC, SLUG, str(start), e["subject"], e["body"])
+            subj, text, when = posts.sent_copy(r, e["subject"], e["body"])
+            p = posts.write_post(Path("."), TOPIC, SLUG, str(start), subj, text, sent_at=when)
             print(json.dumps({"post": str(p)}))
     return 0
 

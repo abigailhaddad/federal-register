@@ -34,12 +34,32 @@ class FetchError(RuntimeError):
     pass
 
 
-def get(url: str, params=None, tries: int = 8, timeout: int = 60) -> requests.Response:
-    """GET with retries. Returns the response for 200 and 404 (404 is an answer, not a transient error)."""
+def _read_body(r: requests.Response, deadline: float) -> None:
+    """Read the whole body, giving up at `deadline` (time.monotonic). requests' timeout is per socket read, so a
+    server that trickles bytes would otherwise hold a worker for as long as it likes."""
+    chunks = []
+    for chunk in r.iter_content(65536):
+        if time.monotonic() > deadline:
+            r.close()
+            raise requests.Timeout("body not finished before the per-request time limit")
+        chunks.append(chunk)
+    r._content = b"".join(chunks)
+    r._content_consumed = True
+
+
+def get(url: str, params=None, tries: int = 8, timeout: int = 60, max_seconds: float = 300) -> requests.Response:
+    """GET with retries. Returns the response for 200 and 404 (404 is an answer, not a transient error).
+    Each try's connect, headers and body must finish within `timeout` seconds in all (a trickling body counts),
+    and the call as a whole stops retrying after `max_seconds`: it raises FetchError instead of hanging."""
     last = None
+    started = time.monotonic()
     for i in range(tries):
+        if i and time.monotonic() - started > max_seconds:
+            last = f"{last} (gave up after {max_seconds:.0f}s)"
+            break
         try:
-            r = _session.get(url, params=params, timeout=timeout, allow_redirects=False)
+            r = _session.get(url, params=params, timeout=(15, timeout), allow_redirects=False, stream=True)
+            _read_body(r, time.monotonic() + timeout)
             if r.status_code in (200, 404):
                 return r
             if r.status_code in (301, 302, 303, 307, 308):
@@ -53,8 +73,8 @@ def get(url: str, params=None, tries: int = 8, timeout: int = 60) -> requests.Re
                     continue
         except requests.RequestException as exc:
             last = f"{type(exc).__name__}: {exc}"
-        time.sleep(min(120, 2 ** (i + 1) + 1))
-    raise FetchError(f"{url} failed after {tries} tries: {last}")
+        time.sleep(min(120, 2 ** (i + 1) + 1, max(0, max_seconds - (time.monotonic() - started))))
+    raise FetchError(f"{url} failed after {i + 1} tries: {last}")
 
 
 def documents_on(day: dt.date) -> tuple[list[dict], int]:

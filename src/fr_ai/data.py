@@ -1,7 +1,7 @@
 """The week's documents: metadata from the FederalRegister.gov API, full text from the Hugging Face mirror
 (abigailhaddad/federal-register) when it has it, otherwise from the document's raw text URL.
 
-A document whose text fetch fails after its retries (status "error: ...", not a 404 or an empty file), or whose
+A document whose text can't be had (a fetch that fails after its retries, a 404, an empty file, no text URL), or whose
 corrected document can't be fetched, gets doc["fetch_errors"]; run.build records each in the run's LLMCheck, which
 holds a send (2026-12-06 rule: an upstream failure inside the email's week holds it)."""
 from __future__ import annotations
@@ -88,8 +88,7 @@ def week(start: dt.date) -> list[dict]:
                 texts[num] = t
             else:
                 print(f"{num}: no full text ({st}); screened on metadata only", file=sys.stderr)
-                if st.startswith("error"):   # a fetch that failed after its retries, not a 404 or an empty file
-                    errors[num] = st
+                errors[num] = st   # any status but ok: an error, a 404 and an empty file all leave the document unread
     for x in docs:
         x["full_text"] = texts.get(x["document_number"])
         if x["document_number"] in errors:
