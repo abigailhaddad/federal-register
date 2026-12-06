@@ -163,3 +163,27 @@ def test_a_failed_corrected_document_fetch_is_recorded(monkeypatch):
     monkeypatch.setattr(data.api, "get", lambda *a, **k: SimpleNamespace(status_code=404))
     errors = []
     assert data.corrected({"document_number": "C1", "correction_of": "https://x/2026-1"}, errors) is None and errors == []
+
+
+# Owner's call 2026-12-05: a refusal (or no usable answer: llm.parse returns None) is a failed call and holds.
+def test_a_refused_screen_or_pick_is_recorded_as_a_failed_call(monkeypatch):
+    from congress_common import subject
+    from topic_mail import LLMCheck
+    monkeypatch.setattr(subject, "ask", lambda name, top, client=None, max_chars=70: (["Export controls on computing"], 0.0))
+
+    def declines(model, cls, system, user, ledger, purpose, **kw):
+        if purpose in ("screen 2026-90", "pick 2026-1"):   # an explored document's screen, the main document's pick
+            ledger.add(model, SimpleNamespace(input_tokens=1000, output_tokens=0), purpose)
+            return None
+        return fake_parse(model, cls, system, user, ledger, purpose, **kw)
+    monkeypatch.setattr(llm, "parse", declines)
+    check = LLMCheck(required=False)
+    e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS], check=check)
+    assert sorted(f.split(":")[0] for f in check.failures) == ["pick 2026-1", "screen 2026-90"]
+    assert all(run.DECLINED in f for f in check.failures) and check.problems
+    assert e["meta"]["llm_check"]["failed"] == 2
+
+
+def test_refused_reads_a_listed_documents_own_status():
+    assert run.refused({"document_number": "x", "pick": {"status": "listed", "claude": {"status": "refused"}}}) == ["pick x"]
+    assert run.refused({"document_number": "x", "screen": {"status": "ok"}, "pick": {"status": "failed checks"}}) == []

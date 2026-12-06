@@ -11,7 +11,9 @@ and never sends: a send without the model saves a draft instead and exits 3, so 
 
 The 2026-12-06 rule (topic_mail.LLMCheck, one per run): a send is also held (draft saved, exit 3) when the subject
 call failed (the subject falls back to the top item's words, so the draft still reads right), or a document of the
-week couldn't be fetched (data.py fetch_errors). A failed screen or pick call raises and stops the run. A week with
+week couldn't be fetched (data.py fetch_errors), or the screen or pick model declined a document (a refusal or no
+usable answer; owner's call 2026-12-05: a refusal is a failed call, whatever tier the document is in; refused()).
+A failed screen or pick call raises and stops the run. A week with
 nothing to email exits 3 instead of 0 when any of these happened, and lists/ is not written. A pick the code checks
 refuse (full list only) is not a failure.
 
@@ -202,6 +204,19 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
     return "\n".join(lines) + "\n"
 
 
+DECLINED = "the model declined (a refusal or no usable answer)"
+
+
+def refused(rec: dict) -> list[str]:
+    """The calls behind one decision record that the model declined (classify: status 'refused'; a listed
+    document keeps Claude's own status under 'claude'). Each holds the send."""
+    n, sc, p = rec.get("document_number"), rec.get("screen") or {}, rec.get("pick") or {}
+    out = [f"screen {n}"] if sc.get("status") == "refused" else []
+    if p.get("status") == "refused" or (p.get("claude") or {}).get("status") == "refused":
+        out.append(f"pick {n}")
+    return out
+
+
 def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None,
           check: LLMCheck | None = None) -> dict:
     """check: the run's topic_mail.LLMCheck; failed fetches of the week's documents and a failed subject call are
@@ -233,6 +248,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         if note:
             rec["comment_date_note"] = note
         decisions.append(rec)
+        for what in refused(rec):
+            check.failed(what, DECLINED)
         p = rec.get("pick")
         if p and p["include"] and use_llm and p["source"] == "code":
             rec["full_list_only"] = True   # Claude's answer failed the checks (or no answer): not in the email
