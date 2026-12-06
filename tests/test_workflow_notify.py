@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 WF = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github" / "workflows" / "fr-ai-weekly.yml").read_text())
-PIN = "@368f74fb37ae2ca07fbb350b0a20e444f02659fb"   # GitHub needs the full commit in uses:
+PIN = "@2ad6892030868f5195101b9b3d39ff373fc0c4ab"   # GitHub needs the full commit in uses:
 
 
 def test_notify_job_on_failure():
