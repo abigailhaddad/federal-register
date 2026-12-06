@@ -92,8 +92,9 @@ def test_no_limit_note_when_nothing_was_left_out(monkeypatch):
     assert "more document" not in e["body"] and "not in the email" not in e["body"]
 
 
-# 2026-12-06 rule (topic_mail.LLMCheck): a failed subject call or a failed fetch inside the week is recorded in the
-# run's LLMCheck (run.main hands it to send(), which holds the send); a failed screen or pick call stops the build.
+# Rule revised 2026-12-05 (topic_mail.LLMCheck): a failed subject call is a failed call and holds (run.main hands the
+# check to send()); a failed screen or pick call stops the build; one unfetchable document or one refusal is an item
+# failure that holds only past half the items.
 def test_a_failed_subject_call_is_recorded_and_the_subject_falls_back(monkeypatch):
     from topic_mail import LLMCheck
     monkeypatch.setattr(llm, "parse", fake_parse)   # conftest makes the subject call raise
@@ -114,14 +115,36 @@ def test_a_working_subject_call_records_nothing(monkeypatch):
     assert check.problems == []
 
 
-def test_a_failed_fetch_in_the_week_is_recorded(monkeypatch):
+def test_one_failed_fetch_in_the_week_is_logged_and_does_not_hold(monkeypatch):
     from topic_mail import LLMCheck
     monkeypatch.setattr(llm, "parse", fake_parse)
     docs = [dict(x) for x in DOCS]
     docs[3]["fetch_errors"] = ["full text: error: https://x failed after 8 tries: HTTP 503"]
     check = LLMCheck(required=False)
     run.build(dt.date(2026, 11, 16), True, 2.0, docs, check=check)
-    assert any(f.startswith(f"document {docs[3]['document_number']}: full text: error") for f in check.failures)
+    check.failures = [f for f in check.failures if not f.startswith("subject")]   # conftest's subject call raises
+    assert check.failures == [] and len(check.item_failures) == 1
+    assert check.item_failures[0].startswith(f"document {docs[3]['document_number']}: full text: error")
+    assert check.notes == check.item_failures and not check.items_over_share
+    assert not check.items_over_share
+
+
+def test_more_than_half_of_the_weeks_documents_failing_to_fetch_holds(monkeypatch):
+    from topic_mail import LLMCheck
+    monkeypatch.setattr(llm, "parse", fake_parse)
+    docs = [dict(x) for x in DOCS]
+    for d in docs:
+        d["fetch_errors"] = ["full text: error: HTTP 503"]
+    check = LLMCheck(required=False)
+    run.build(dt.date(2026, 11, 16), True, 2.0, docs, check=check)
+    assert check.items_over_share and any("more than 50%" in p for p in check.problems)
+
+
+def test_a_source_down_still_holds(monkeypatch):
+    from topic_mail import LLMCheck
+    check = LLMCheck(required=False)
+    check.source_down("federal register listing", "HTTP 503")
+    assert check.problems
 
 
 def test_a_failed_pick_call_stops_the_build(monkeypatch):
@@ -165,8 +188,8 @@ def test_a_failed_corrected_document_fetch_is_recorded(monkeypatch):
     assert data.corrected({"document_number": "C1", "correction_of": "https://x/2026-1"}, errors) is None and errors == []
 
 
-# Owner's call 2026-12-05: a refusal (or no usable answer: llm.parse returns None) is a failed call and holds.
-def test_a_refused_screen_or_pick_is_recorded_as_a_failed_call(monkeypatch):
+# Owner's call 2026-12-05 (revised): a refusal (or no usable answer: llm.parse returns None) is one item failure.
+def test_a_refused_screen_or_pick_is_an_item_failure_and_does_not_hold(monkeypatch):
     from congress_common import subject
     from topic_mail import LLMCheck
     monkeypatch.setattr(subject, "ask", lambda name, top, client=None, max_chars=70: (["Export controls on computing"], 0.0))
@@ -179,9 +202,12 @@ def test_a_refused_screen_or_pick_is_recorded_as_a_failed_call(monkeypatch):
     monkeypatch.setattr(llm, "parse", declines)
     check = LLMCheck(required=False)
     e = run.build(dt.date(2026, 11, 16), True, 2.0, [dict(x) for x in DOCS], check=check)
-    assert sorted(f.split(":")[0] for f in check.failures) == ["pick 2026-1", "screen 2026-90"]
-    assert all(run.DECLINED in f for f in check.failures) and check.problems
-    assert e["meta"]["llm_check"]["failed"] == 2
+    assert check.failures == []
+    assert sorted(f.split(":")[0] for f in check.item_failures) == ["pick 2026-1", "screen 2026-90"]
+    assert all(run.DECLINED in f for f in check.item_failures)
+    assert check.problems == [] and check.notes == check.item_failures
+    assert e["meta"]["llm_check"]["item_failures"] == check.item_failures
+    assert e["meta"]["llm_check"]["items"] == len(DOCS)
 
 
 def test_refused_reads_a_listed_documents_own_status():

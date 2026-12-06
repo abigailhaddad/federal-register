@@ -9,13 +9,14 @@ Stages: regex screen in code (patterns.py) -> claude-haiku-5-5 screen -> claude-
 checked in code. --no-llm (or no ANTHROPIC_API_KEY) lists every regex candidate with a code-written reason
 and never sends: a send without the model saves a draft instead and exits 3, so the scheduled run goes red.
 
-The 2026-12-06 rule (topic_mail.LLMCheck, one per run): a send is also held (draft saved, exit 3) when the subject
-call failed (the subject falls back to the top item's words, so the draft still reads right), or a document of the
-week couldn't be fetched (data.py fetch_errors), or the screen or pick model declined a document (a refusal or no
-usable answer; owner's call 2026-12-05: a refusal is a failed call, whatever tier the document is in; refused()).
-A failed screen or pick call raises and stops the run. A week with
-nothing to email exits 3 instead of 0 when any of these happened, and lists/ is not written. A pick the code checks
-refuse (full list only) is not a failure.
+The LLMCheck rule (topic_mail.LLMCheck, one per run; revised 2026-12-05): a send is held (draft saved, exit 3)
+when the API key is missing, or the subject call failed (the subject falls back to the top item's words, so the draft
+still reads right), or a screen or pick call fails after its retries (that raises and stops the run), or more than
+half the run's items fail. Items are the week's listed documents. One document of the
+week that couldn't be fetched (data.py fetch_errors), or that the screen or pick model declined (a refusal or no
+usable answer; refused()), is an item failure: it goes out as a plain line, is logged in meta.llm_check, and does not
+hold. A week with nothing to email exits 3 instead of 0 when the check holds, and lists/ is not written. A pick the
+code checks refuse (full list only) is not a failure.
 
 --mode dry-run writes files only; draft saves a Buttondown draft (with --preview-to, also emails a test copy to
 those addresses only); send sends to the topic's subscribers. --example labels the draft so it never counts as
@@ -209,7 +210,8 @@ DECLINED = "the model declined (a refusal or no usable answer)"
 
 def refused(rec: dict) -> list[str]:
     """The calls behind one decision record that the model declined (classify: status 'refused'; a listed
-    document keeps Claude's own status under 'claude'). Each holds the send."""
+    document keeps Claude's own status under 'claude'). Each is an item failure (check.refused): logged, and it
+    holds the send only when more than half the run's items fail."""
     n, sc, p = rec.get("document_number"), rec.get("screen") or {}, rec.get("pick") or {}
     out = [f"screen {n}"] if sc.get("status") == "refused" else []
     if p.get("status") == "refused" or (p.get("claude") or {}).get("status") == "refused":
@@ -219,13 +221,14 @@ def refused(rec: dict) -> list[str]:
 
 def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None,
           check: LLMCheck | None = None) -> dict:
-    """check: the run's topic_mail.LLMCheck; failed fetches of the week's documents and a failed subject call are
-    recorded there (main passes it to send(), which holds the send)."""
+    """check: the run's topic_mail.LLMCheck; a document of the week that couldn't be fetched or that the model
+    refused is an item failure there, a failed subject call is a failed call (main passes it to send(), which holds
+    the send for the second and, past half the items, for the first)."""
     check = check if check is not None else LLMCheck(required=False)
     docs = docs if docs is not None else data.week(start)
     for d in docs:   # an upstream failure inside the week holds the send
         for why in d.get("fetch_errors") or []:
-            check.failed(f"document {d.get('document_number')}", why)
+            check.item_failed(f"document {d.get('document_number')}", why)
     cands = candidates(docs)
     for c in cands:
         c["tier"] = "main"
@@ -249,7 +252,7 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             rec["comment_date_note"] = note
         decisions.append(rec)
         for what in refused(rec):
-            check.failed(what, DECLINED)
+            check.refused(what, DECLINED)
         p = rec.get("pick")
         if p and p["include"] and use_llm and p["source"] == "code":
             rec["full_list_only"] = True   # Claude's answer failed the checks (or no answer): not in the email
@@ -296,6 +299,10 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
             check.failed("subject", meta["subject"]["error"])
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
                                   llm.PICK_MODEL, explored=shown_explored, explored_total=len(eligible_explored))
+    # Denominator: the week's listed documents. Every one is fetched, regex-screened and, if it passes, judged, so a
+    # fetch failure or a refusal is one of them failing. Tradeoff: a model refusing a few candidates in a big week
+    # stays under the share (an API failure still holds, whatever the count).
+    check.items(len(docs))
     check.ok(len(ledger.calls))
     meta["llm_check"] = check.summary()
     return out
@@ -359,7 +366,7 @@ def main(argv=None) -> int:
     use_llm = not a.no_llm and bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
     if not use_llm and not a.no_llm:
         print("ANTHROPIC_API_KEY is not set: listing regex candidates with code-written reasons", file=sys.stderr)
-    check = LLMCheck()   # no ANTHROPIC_API_KEY, a failed call or a failed fetch: send() holds the send
+    check = LLMCheck()   # no ANTHROPIC_API_KEY or a failed call: send() holds the send (item failures only past half the items)
     if a.no_llm and a.mode == "send":
         check.failed("model", "--no-llm: the model judged none of the documents")
     try:

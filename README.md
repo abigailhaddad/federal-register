@@ -18,7 +18,7 @@ A daily mirror of the whole Federal Register on Hugging Face, and the weekly ema
 - Model check against known positives and negatives: [`src/fr_ai/evaluate.py`](src/fr_ai/evaluate.py), run by [`fr-ai-eval.yml`](.github/workflows/fr-ai-eval.yml)
 - Outputs kept in the repo: [`posts/`](posts/) (editions for the site), [`lists/`](lists/) (each edition's full list), [`exploration/`](exploration/) (sampling log)
 
-Real sends happen only when the repository variable `SEND_ENABLED` is `true`. A send is held (saved as a draft, and the run fails) when `ANTHROPIC_API_KEY` is missing, when a model call fails after its retries (the subject line's included), or when a document of the week can't be fetched; a week with nothing to email fails the same way instead of passing quietly.
+Real sends happen only when the repository variable `SEND_ENABLED` is `true`. A send is held (saved as a draft, and the run fails) when `ANTHROPIC_API_KEY` is missing, or when a model call fails after its retries (the subject line's included). One document that can't be fetched, or that the model declines, doesn't hold the send: it goes out as a plain line and is logged, and the send holds only if more than half of the items fail. A week with nothing to email fails the same way instead of passing quietly.
 
 ## Other topics
 
