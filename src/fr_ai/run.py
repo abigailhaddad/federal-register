@@ -9,6 +9,15 @@ Stages: regex screen in code (patterns.py) -> claude-haiku-5-5 screen -> claude-
 checked in code. --no-llm (or no ANTHROPIC_API_KEY) lists every regex candidate with a code-written reason
 and never sends: a send without the model saves a draft instead and exits 3, so the scheduled run goes red.
 
+The LLMCheck rule (topic_mail.LLMCheck, one per run; revised 2026-12-05): a send is held (draft saved, exit 3)
+when the API key is missing, or the subject call failed (the subject falls back to the top item's words, so the draft
+still reads right), or a screen or pick call fails after its retries (that raises and stops the run), or more than
+half the run's items fail. Items are the week's listed documents. One document of the
+week that couldn't be fetched (data.py fetch_errors), or that the screen or pick model declined (a refusal or no
+usable answer; refused()), is an item failure: it goes out as a plain line, is logged in meta.llm_check, and does not
+hold. A week with nothing to email exits 3 instead of 0 when the check holds, and lists/ is not written. A pick the
+code checks refuse (full list only) is not a failure.
+
 --mode dry-run writes files only; draft saves a Buttondown draft (with --preview-to, also emails a test copy to
 those addresses only); send sends to the topic's subscribers. --example labels the draft so it never counts as
 the week's edition.
@@ -23,7 +32,7 @@ import re
 import sys
 from pathlib import Path
 
-from topic_mail import posts
+from topic_mail import HELD_EXIT, HeldSend, LLMCheck, posts
 
 from . import classify, data, explore, facts, llm, render
 from .config import SLUG, load as _cfg, topic_patterns
@@ -196,8 +205,36 @@ def full_list(decisions: list[dict], start: dt.date) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None) -> dict:
+DECLINED = "the model declined (a refusal or no usable answer)"
+
+
+def refused(rec: dict) -> list[str]:
+    """The calls behind one decision record that the model declined (classify: status 'refused'; a listed
+    document keeps Claude's own status under 'claude'). Each is an item failure (check.refused): logged, and it
+    holds the send only when more than half the run's items fail."""
+    n, sc, p = rec.get("document_number"), rec.get("screen") or {}, rec.get("pick") or {}
+    out = [f"screen {n}"] if sc.get("status") == "refused" else []
+    if p.get("status") == "refused" or (p.get("claude") or {}).get("status") == "refused":
+        out.append(f"pick {n}")
+    return out
+
+
+def _ask_subject(name: str, top: str, max_chars: int):
+    """congress_common.subject.ask on this run's retrying client (it would otherwise build a plain anthropic.Anthropic)."""
+    from congress_common import subject as subject_mod
+    return subject_mod.ask(name, top, client=llm.client(), max_chars=max_chars)
+
+
+def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = None,
+          check: LLMCheck | None = None) -> dict:
+    """check: the run's topic_mail.LLMCheck; a document of the week that couldn't be fetched or that the model
+    refused is an item failure there, a failed subject call is a failed call (main passes it to send(), which holds
+    the send for the second and, past half the items, for the first)."""
+    check = check if check is not None else LLMCheck(required=False)
     docs = docs if docs is not None else data.week(start)
+    for d in docs:   # an upstream failure inside the week holds the send
+        for why in d.get("fetch_errors") or []:
+            check.item_failed(f"document {d.get('document_number')}", why)
     cands = candidates(docs)
     for c in cands:
         c["tier"] = "main"
@@ -220,6 +257,8 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         if note:
             rec["comment_date_note"] = note
         decisions.append(rec)
+        for what in refused(rec):
+            check.refused(what, DECLINED)
         p = rec.get("pick")
         if p and p["include"] and use_llm and p["source"] == "code":
             rec["full_list_only"] = True   # Claude's answer failed the checks (or no answer): not in the email
@@ -261,9 +300,20 @@ def build(start: dt.date, use_llm: bool, cap: float, docs: list[dict] | None = N
         # the subject (2026-12-01, no date): one cheap call (congress_common.subject), checked against the top item
         if use_llm and ledger.spent + SUBJECT_RESERVE_USD > ledger.cap:
             raise llm.CapReached(f"spent ${ledger.spent:.3f} of ${ledger.cap:.2f}; no room for the subject call")
-        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm)
+        out["subject"], meta["subject"] = render.subject(items, sent, use_model=use_llm, ask_fn=_ask_subject)
+        if use_llm and meta["subject"].get("error"):   # congress_common.subject fell back after a failed call
+            check.failed("subject", meta["subject"]["error"])
         out["body"] = render.body(items, start, sent, any(i["pick"]["source"] == "claude" for i in items + shown_explored),
                                   llm.PICK_MODEL, explored=shown_explored, explored_total=len(eligible_explored))
+    # Denominator: the week's listed documents. Every one is fetched, regex-screened and, if it passes, judged, so a
+    # fetch failure or a refusal is one of them failing. Tradeoff: a model refusing a few candidates in a big week
+    # stays under the share (an API failure still holds, whatever the count).
+    check.items(len(docs))
+    check.ok(len(ledger.calls))
+    meta["llm_check"] = check.summary()
+    if use_llm:
+        from topic_mail import retry_waited
+        meta["retry_waited_s"] = round(retry_waited(), 1)   # seconds spent waiting to retry model calls
     return out
 
 
@@ -289,6 +339,12 @@ def publish_example(email_md: Path, start: dt.date, root: Path = Path(".")) -> P
         (root / LISTS).mkdir(parents=True, exist_ok=True)
         (root / LISTS / f"{start}.md").write_text(full.read_text(encoding="utf-8"), encoding="utf-8")
     return posts.write_post(root, TOPIC, SLUG, str(start), subject, body, example=True)
+
+
+def already_sent(edition: str) -> bool:
+    """True when Buttondown already has this edition sent or scheduled (topic-mail's own once-only test)."""
+    from topic_mail.core import DONE, find_edition
+    return any(e.get("status") in DONE for e in find_edition(TOPIC, edition))
 
 
 def main(argv=None) -> int:
@@ -322,11 +378,22 @@ def main(argv=None) -> int:
         p = publish_example(a.publish_example, start)
         print(json.dumps({"post": str(p)}))
         return 0
+    if a.mode == "send" and not a.example and os.environ.get("BUTTONDOWN_API_KEY", "").strip() \
+            and already_sent(edition_key(start)):
+        # A second run of the same week (the automatic retry after a send): nothing to build. Without this it would
+        # repeat every model call, then overwrite lists/<week>.md and the exploration log with a different run's
+        # answers than the email people got. send() would skip the email either way.
+        print(json.dumps({"topic": TOPIC, "week_start": str(start), "action": "skipped: already sent or scheduled",
+                          "model_calls": 0}))
+        return 0
     use_llm = not a.no_llm and bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
     if not use_llm and not a.no_llm:
         print("ANTHROPIC_API_KEY is not set: listing regex candidates with code-written reasons", file=sys.stderr)
+    check = LLMCheck()   # no ANTHROPIC_API_KEY or a failed call: send() holds the send (item failures only past half the items)
+    if a.no_llm and a.mode == "send":
+        check.failed("model", "--no-llm: the model judged none of the documents")
     try:
-        e = build(start, use_llm, a.cap)
+        e = build(start, use_llm, a.cap, check=check)
     except llm.CapReached as exc:   # before any file, draft, send, post or log: the run fails and notify fires
         print(f"FAILED: the dollar cap for this run was reached ({exc}). Nothing was drafted or sent. "
               f"Raise weekly_cap_usd in config/{SLUG}.yaml (or FR_AI_WEEKLY_CAP_USD) if this week is genuinely "
@@ -340,8 +407,9 @@ def main(argv=None) -> int:
     print(json.dumps({k: e["meta"][k] for k in ("week_start", "documents", "regex_passed", "screen_kept", "included",
                                                 "included_by_code", "explore_sampled", "control_sampled",
                                                 "explored_in_scope", "passing", "full_list_only", "quiet")} | {"cost": e["meta"]["cost"]}))
+    sending = a.mode == "send" and not a.example
     if use_llm:
-        if a.mode == "send" and not a.example:   # lists/ holds the full list behind each edition people got
+        if sending and not check.problems:   # lists/ holds the full list behind each edition people got
             LISTS.mkdir(parents=True, exist_ok=True)
             (LISTS / f"{start}.md").write_text(e["full_list"])
         explore.write_log(e["log"], a.log)
@@ -350,32 +418,33 @@ def main(argv=None) -> int:
         if a.open_issues:
             print(json.dumps({"issues_opened": explore.open_issues(props)}))
     if e["meta"]["quiet"]:
+        if sending and check.problems:   # a quiet week built on failed calls or fetches isn't quiet
+            print("HELD: nothing to email this week, but " + " | ".join(check.problems) + "; failing the run",
+                  file=sys.stderr)
+            return HELD_EXIT
         return 0
     stem.with_suffix(".md").write_text(e["subject"] + "\n\n" + e["body"])
     if e["meta"]["full_list_only"]:
         print(f"kept off the email (Claude's answer failed the checks; see the full list): "
               f"{', '.join(e['meta']['full_list_only'])}", file=sys.stderr)
     mode = a.mode
-    # a held send saves a draft and then fails the run, so someone notices
-    held = mode == "send" and not use_llm
-    if held:
-        print("NOT SENDING without the model's judgment on every document: saving a draft instead", file=sys.stderr)
-        mode = "draft"
     if mode == "dry-run":
         return 0
     from topic_mail import send
     subject = (render.TEXT["example_prefix"] if a.example else "") + e["subject"]
     edition = edition_key(start, a.example)
-    r = send(TOPIC, subject[:250], e["body"], edition=edition, mode=mode, preview_to=a.preview_to or None)
+    try:
+        # a held send (check.problems: no model, a failed call or fetch) saves a draft and raises HeldSend
+        r = send(TOPIC, subject[:250], e["body"], edition=edition, mode=mode, preview_to=a.preview_to or None,
+                 llm=check)
+    except HeldSend as exc:
+        print(f"HELD: {exc}; failing the run", file=sys.stderr)
+        return HELD_EXIT   # 3: topic-mail's send-mode action and every pipeline use 3 (argparse exits 2)
     print(json.dumps({"topic": TOPIC, **{x: r.get(x) for x in ("action", "id", "status", "tag_id")}}))
     if mode == "send" and not a.example:
         if posts.was_sent(r):
             p = posts.write_post(Path("."), TOPIC, SLUG, str(start), e["subject"], e["body"])
             print(json.dumps({"post": str(p)}))
-    if held:
-        print("HELD: the scheduled send was saved as a draft because the model did not judge every document; failing the run",
-              file=sys.stderr)
-        return 3   # a held send: topic-mail's send-mode action and every pipeline use 3 (argparse exits 2)
     return 0
 
 

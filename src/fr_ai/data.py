@@ -1,5 +1,9 @@
 """The week's documents: metadata from the FederalRegister.gov API, full text from the Hugging Face mirror
-(abigailhaddad/federal-register) when it has it, otherwise from the document's raw text URL."""
+(abigailhaddad/federal-register) when it has it, otherwise from the document's raw text URL.
+
+A document whose text fetch fails after its retries (status "error: ...", not a 404 or an empty file), or whose
+corrected document can't be fetched, gets doc["fetch_errors"]; run.build records each in the run's LLMCheck, which
+holds a send (2026-12-06 rule: an upstream failure inside the email's week holds it)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -37,17 +41,25 @@ CORRECTED_FIELDS = ["document_number", "publication_date", "title", "action", "a
                     "effective_on"]
 
 
-def corrected(doc: dict) -> dict | None:
+def corrected(doc: dict, errors: list | None = None) -> dict | None:
     """The document a correction corrects (its correction_of link), as the API gives it, or None when there is none or
-    the API doesn't answer. The model needs it to say what a correction changes (classify.corrected_lines)."""
+    the API doesn't answer. The model needs it to say what a correction changes (classify.corrected_lines).
+    A fetch that fails (an exception, or an answer other than 200 or 404) is appended to errors: run.build records
+    it in the run's LLMCheck, which holds the send (2026-12-06 rule)."""
     url = doc.get("correction_of")
     if not url or not isinstance(url, str):
         return None
     try:
         r = api.get(url if url.endswith(".json") else url + ".json", params={"fields[]": CORRECTED_FIELDS}, tries=3)
-        return r.json() if r.status_code == 200 else None
+        if r.status_code == 200:
+            return r.json()
+        if r.status_code != 404 and errors is not None:
+            errors.append(f"corrected document {url}: HTTP {r.status_code}")
+        return None
     except Exception as exc:
         print(f"{doc.get('document_number')}: corrected document {url} unavailable ({exc})", file=sys.stderr)
+        if errors is not None:
+            errors.append(f"corrected document {url}: {type(exc).__name__}: {exc}")
         return None
 
 
@@ -69,14 +81,21 @@ def week(start: dt.date) -> list[dict]:
 
     def one(x):
         return x["document_number"], api.raw_text(x.get("raw_text_url"))
+    errors = {}
     with ThreadPoolExecutor(3) as ex:
         for num, (t, st) in ex.map(one, need):
             if t:
                 texts[num] = t
             else:
                 print(f"{num}: no full text ({st}); screened on metadata only", file=sys.stderr)
+                if st.startswith("error"):   # a fetch that failed after its retries, not a 404 or an empty file
+                    errors[num] = st
     for x in docs:
         x["full_text"] = texts.get(x["document_number"])
+        if x["document_number"] in errors:
+            x["fetch_errors"] = [f"full text: {errors[x['document_number']]}"]
         if x.get("correction_of"):
-            x["corrects"] = corrected(x)
+            x["corrects"] = corrected(x, x.setdefault("fetch_errors", []))
+            if not x["fetch_errors"]:
+                del x["fetch_errors"]
     return docs
