@@ -118,8 +118,16 @@ def test_a_failed_fetch_holds_a_quiet_week_instead_of_exiting_0(monkeypatch, tmp
     assert "HELD" in capsys.readouterr().err and not (tmp_path / "lists").exists()
 
 
+def test_a_quiet_week_with_an_empty_listing_is_held(monkeypatch, tmp_path, capsys):
+    """Nothing listed at all looks the same as a quiet week; quiet_exit holds it."""
+    sent = setup(monkeypatch, tmp_path, quiet=True, documents=0)
+    _with_model(monkeypatch)
+    assert run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")]) == 3 and sent == []
+    assert "listed no documents" in capsys.readouterr().err
+
+
 def test_a_quiet_week_without_failures_still_exits_0(monkeypatch, tmp_path):
-    sent = setup(monkeypatch, tmp_path, quiet=True)
+    sent = setup(monkeypatch, tmp_path, quiet=True, documents=40)
     _with_model(monkeypatch)
     assert run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")]) == 0 and sent == []
     assert (tmp_path / "lists" / "2026-11-16.md").exists()
@@ -179,3 +187,15 @@ def test_a_rerun_of_a_held_week_still_builds_and_sends(monkeypatch, tmp_path):
     monkeypatch.setattr(run, "already_sent", lambda edition: False)   # a held week left a draft: not sent
     assert run.main(["--week", "2026-11-16", "--mode", "send", "--no-llm", "--out", str(tmp_path / "out")]) == 3
     assert sent == ["draft"]
+
+
+def test_the_post_is_written_from_sent_copy(monkeypatch, tmp_path):
+    """A rerun that gets "skipped: already sent" archives what Buttondown sent, not the rebuilt text."""
+    sent = setup(monkeypatch, tmp_path)
+    _with_model(monkeypatch)
+    monkeypatch.setattr(sys.modules["topic_mail"], "send", lambda *a, **k: {
+        "action": "skipped: already sent", "status": "sent", "subject": "What went out", "body": "Sent body",
+        "publish_date": "2026-11-17T14:00:00Z"})
+    assert run.main(["--week", "2026-11-16", "--mode", "send", "--out", str(tmp_path / "out")]) == 0
+    post = (tmp_path / "posts" / run.SLUG / "2026-11-16.md").read_text()
+    assert "What went out" in post and "Sent body" in post and "\nB" not in post

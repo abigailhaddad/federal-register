@@ -95,7 +95,7 @@ jobs:
         # Exit 3 is a held send (no model, a failed model call or a failed fetch: saved as a draft); exit 4 is a reached dollar cap (nothing drafted or sent). Either way
         # the step fails, so nothing is committed and notify fires.
         if: ${{ !inputs.publish_example_from_run }}
-        uses: abigailhaddad/topic-mail/.github/actions/send-mode@8d24c394a3452ce4b65a9f5e5da492d1d0c4ae3e
+        uses: abigailhaddad/topic-mail/.github/actions/send-mode@15335284bae4b61bf3212f8d4fb349de39259eed
         env:
           WEEK: ${{ inputs.week }}
         with:
@@ -137,7 +137,7 @@ jobs:
   notify:
     needs: week
     if: always()
-    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@8d24c394a3452ce4b65a9f5e5da492d1d0c4ae3e
+    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@15335284bae4b61bf3212f8d4fb349de39259eed
     permissions:
       issues: write
     with:

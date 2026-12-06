@@ -214,13 +214,17 @@ def existing_checks() -> dict[str, dict]:
 
 # ---------- one month ----------
 
+TEXT_BUDGET_STATUS = "error: not fetched, run's time budget spent"
+
 def days_of(y: int, m: int, through: dt.date) -> list[dt.date]:
     last = min(dt.date(y, m, calendar.monthrange(y, m)[1]), through)
     return [dt.date(y, m, d) for d in range(1, last.day + 1)] if last >= dt.date(y, m, 1) else []
 
 
-def build_month(y: int, m: int, through: dt.date, log=print) -> tuple[pa.Table, dict]:
-    """Fetch one month (through `through`), reuse text already on the Hub, check every day."""
+def build_month(y: int, m: int, through: dt.date, log=print, text_deadline: float | None = None) -> tuple[pa.Table, dict]:
+    """Fetch one month (through `through`), reuse text already on the Hub, check every day.
+    Past `text_deadline` (time.time()) no more text is fetched: those documents get an "error: ..." text_status,
+    so the month is still uploaded with everything fetched so far and a later run retries them."""
     now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     days = days_of(y, m, through)
     prev: dict[str, dict] = {}
@@ -273,6 +277,8 @@ def build_month(y: int, m: int, through: dt.date, log=print) -> tuple[pa.Table, 
     log(f"{y}-{m:02d}: {len(rows)} documents, fetching text for {len(need)}")
 
     def one(r):
+        if text_deadline is not None and time.time() > text_deadline:
+            return r, None, TEXT_BUDGET_STATUS
         t, s = api.raw_text(r["raw_text_url"])
         return r, t, s
     with ThreadPoolExecutor(WORKERS) as ex:
@@ -349,9 +355,9 @@ def upload_month(y: int, m: int, table: pa.Table, check: dict, api_=None) -> Non
     create_commit(api_, ops, msg)
 
 
-def run_month(y: int, m: int, through: dt.date, dry: bool = False) -> dict:
+def run_month(y: int, m: int, through: dt.date, dry: bool = False, text_deadline: float | None = None) -> dict:
     t0 = time.time()
-    table, check = build_month(y, m, through)
+    table, check = build_month(y, m, through, text_deadline=text_deadline)
     if not dry:
         upload_month(y, m, table, check)
     print(json.dumps({"month": check["month"], "rows": check["rows"], "text_ok": check["text_ok"],
@@ -381,21 +387,38 @@ def count_mismatches(check: dict) -> list[str]:
             for d in check["days"] if not d["ok"]]
 
 
+DAILY_MINUTES = float(os.environ.get("FR_DAILY_MINUTES", "60"))  # text-fetch budget for the whole daily run
+
+
+def text_errors(check: dict) -> list[str]:
+    """Documents whose text failed with an error (HTTP failures, timeouts, the budget running out). A 404 or an
+    empty file is permanent and not listed; errors are retried by the next run."""
+    return [f"{f['document_number']} ({f['publication_date']}): {f['text_status']}"
+            for f in check["text_failures"] if (f["text_status"] or "").startswith("error")]
+
+
 def cmd_daily(dry: bool) -> int:
-    """Uploads each month, then fails (exit 1, so the workflow opens an issue) when any day's rows don't match the
-    API's count. Upload first: a short day is still better than a stale month, and the next run retries it."""
+    """Uploads each month, then fails (exit 1, so notify.yml opens an issue) when any day's rows don't match the
+    API's count or any text fetch failed. Upload first: a short day is still better than a stale month, and the
+    next run retries what is missing. After DAILY_MINUTES no more text is fetched, so a slow stretch ends in an
+    upload and a failure instead of a two-hour hang that uploads nothing."""
     today = today_et()
+    text_deadline = time.time() + DAILY_MINUTES * 60
     todo = [(today.year, today.month)]
     if today.day <= 10:
         p = today.replace(day=1) - dt.timedelta(days=1)
         todo.insert(0, (p.year, p.month))
-    bad = []
+    bad, no_text = [], []
     for y, m in todo:
-        bad += count_mismatches(run_month(y, m, today, dry))
+        check = run_month(y, m, today, dry, text_deadline)
+        bad += count_mismatches(check)
+        no_text += text_errors(check)
     if bad:
         print("days whose rows don't match the API's count:\n  " + "\n  ".join(bad), file=sys.stderr)
-        return 1
-    return 0
+    if no_text:
+        print(f"{len(no_text)} documents without text (retried on the next run):\n  " + "\n  ".join(no_text[:50]),
+              file=sys.stderr)
+    return 1 if bad or no_text else 0
 
 
 def cmd_backfill(from_year: int, to_year: int | None, minutes: float, dry: bool, recheck: bool,

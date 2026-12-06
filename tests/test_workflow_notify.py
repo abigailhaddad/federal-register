@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 WF = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github" / "workflows" / "fr-ai-weekly.yml").read_text())
-PIN = "@8d24c394a3452ce4b65a9f5e5da492d1d0c4ae3e"   # GitHub needs the full commit in uses:
+PIN = "@15335284bae4b61bf3212f8d4fb349de39259eed"   # GitHub needs the full commit in uses:
 
 
 def test_notify_job_on_failure():
@@ -51,3 +51,16 @@ def test_a_scheduled_dispatch_acts_as_the_scheduled_run():
     build = next(s for s in WF["jobs"]["week"]["steps"] if s.get("name") == "Build the week")
     assert build["with"]["scheduled"] == "${{ inputs.scheduled }}"
     assert WF["jobs"]["notify"]["with"]["scheduled"] == "${{ inputs.scheduled == true }}"
+
+
+def test_mirror_workflows_notify_through_topic_mail():
+    """The 2026-12-03 daily run hit its timeout (cancelled); an `if: failure()` step never ran. notify.yml sees it."""
+    root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    for name, job in (("mirror-daily.yml", "daily"), ("mirror-backfill.yml", "backfill")):
+        text = (root / name).read_text()
+        wf = yaml.safe_load(text)
+        assert "if: failure()" not in text
+        n = wf["jobs"]["notify"]
+        assert n["needs"] == job and n["if"] == "always()" and n["permissions"] == {"issues": "write"}
+        assert n["uses"] == "abigailhaddad/topic-mail/.github/workflows/notify.yml" + PIN
+        assert n["with"]["result"] == "${{ needs." + job + ".result }}"

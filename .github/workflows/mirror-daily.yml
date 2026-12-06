@@ -15,7 +15,7 @@ on:
 
 permissions:
   contents: read
-  issues: write   # the failure step opens or comments on an issue
+  issues: write   # for the notify job
 
 concurrency:
   group: mirror-daily
@@ -40,12 +40,15 @@ jobs:
       - run: fr-mirror daily
       - if: always()
         run: fr-mirror summary
-      - name: Open or comment on issue on failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          title="Mirror (daily) failed"
-          body="Run failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
-          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+
+  # Opens an issue, or comments on the open one, when the job fails or is cancelled (a timeout cancels; an
+  # failure-only step never sees that, which is why the 2026-12-03 hang opened nothing).
+  notify:
+    needs: daily
+    if: always()
+    uses: abigailhaddad/topic-mail/.github/workflows/notify.yml@15335284bae4b61bf3212f8d4fb349de39259eed
+    permissions:
+      issues: write
+    with:
+      result: ${{ needs.daily.result }}
+      title: Mirror (daily) failed

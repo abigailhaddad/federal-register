@@ -160,7 +160,7 @@ def test_a_failed_pick_call_stops_the_build(monkeypatch):
     raise AssertionError("a failed pick call did not stop the build")
 
 
-def test_data_week_marks_failed_text_fetches_but_not_404s(monkeypatch):
+def test_data_week_marks_every_unread_document_a_failed_item(monkeypatch):
     from fr_ai import data
     day = dt.date(2026, 11, 16)
     listed = [{"document_number": n, "raw_text_url": f"https://x/{n}.txt"} for n in ("A", "B", "C")]
@@ -170,7 +170,8 @@ def test_data_week_marks_failed_text_fetches_but_not_404s(monkeypatch):
     status = {"A": ("text", "ok"), "B": (None, "missing (HTTP 404)"), "C": (None, "error: failed after 8 tries")}
     monkeypatch.setattr(data.api, "raw_text", lambda url: status[url.rsplit("/", 1)[1][:-4]])
     by = {x["document_number"]: x for x in data.week(day)}
-    assert "fetch_errors" not in by["A"] and "fetch_errors" not in by["B"]
+    assert "fetch_errors" not in by["A"]
+    assert by["B"]["fetch_errors"] == ["full text: missing (HTTP 404)"]   # a 404 or empty text is an item failure too
     assert by["C"]["fetch_errors"] == ["full text: error: failed after 8 tries"]
 
 
