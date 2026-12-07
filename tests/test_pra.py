@@ -189,3 +189,35 @@ def test_boilerplate_title_parts_are_dropped():
     assert facts.label({"title": t}) == "Cybersecurity and Infrastructure Security Agency Vulnerability Assessments"
     assert facts.generic_title({"title": "Agency Information Collection Extension"})
     assert not facts.generic_title({"title": t})
+
+
+def test_a_pending_system_of_records_is_not_called_created():
+    from fr_ai.topics import fr_privacy as p
+    # real DATES text: 2026-24516, 2026-23620, 2026-22540 wait; the rest are in effect or only routine uses wait
+    waits = ["Comments will be accepted on or before January 4, 2027. This proposed action will be effective on the date "
+             "following the end of the comment period unless comments are received which result in a contrary determination.",
+             "This system of records will be effective without further notice on December 21, 2026 unless otherwise revised "
+             "pursuant to comments received.",
+             "These new systems of records will become final and effective without further notice on December 7, 2026 unless "
+             "modified by subsequent notice.",
+             "If no public comment is received during the period allowed for comment or unless otherwise published, the "
+             "modified system of records will become effective a minimum of 30 days after publication."]
+    in_effect = ["This proposed action will be effective upon publication, except for any new or modified routine uses, "
+                 "which will be effective on the date following the end of the comment period unless comments are received.",
+                 "This system of records will become effective on November 27, 2026. The routine uses will become effective "
+                 "on December 28, 2026, unless written comments are received.",
+                 "The routine uses in this action will become effective on December 23, 2026 unless written comments are received.",
+                 "This new system will be effective immediately. The routine uses will be effective December 3, 2026."]
+    for dates in waits:
+        doc = {"type": "Notice", "dates": dates}
+        assert p.why_problems(doc, "Creates a system of records for grants."), dates
+        assert not p.why_problems(doc, "Proposes a system of records for grants."), dates
+        assert p.subject_overstates(doc, ": HUD creates grants records system"), dates
+        assert not p.subject_overstates(doc, ": HUD proposes grants records system"), dates
+    for dates in in_effect:
+        assert not p.why_problems({"type": "Notice", "dates": dates}, "Creates a system of records for grants."), dates
+    # effective "as of" the publication day itself (2026-21697's wording): in effect
+    same_day = {"type": "Notice", "publication_date": "2026-10-23",
+                "dates": "This modified system of records is effective as of October 23, 2026 unless modified by a later notice."}
+    assert not p.pending(same_day)
+    assert p.pending({**same_day, "publication_date": "2026-10-01"})

@@ -13,6 +13,9 @@ notice the same docket number and title, so docket and title don't identify a re
 Patterns are case-insensitive.
 """
 
+import re
+from datetime import date
+
 FIELDS = ["title", "abstract", "action"]
 
 GROUPS: dict[str, list[str]] = {
@@ -33,6 +36,49 @@ FULL_LIST_ONLY = [r"Sunshine Act", r"\bMeetings?\b", r"\bHIPAA\b"]
 
 # Information collections: renewals of approved ones go to the full list only; new ones go to Claude.
 from .info_collections import routine_reason  # noqa: E402,F401
+
+
+# Some notices don't take effect until the comment period is over ("This proposed action will be effective on the date
+# following the end of the comment period unless comments are received"), so nothing is created or changed yet
+# (2026-12-07: 2026-24516 went out as HUD "creates" a system). The sentence and the subject have to say so. Most
+# notices are in effect on publication and only their routine uses wait: those are not pending.
+IN_EFFECT = re.compile(r"\b(?:upon|on)\s+(?:its\s+)?publication\b|\bimmediately\b", re.I)
+WAITS = re.compile(r"\b(?:effective|go(?:es)? into effect)\b[^.]*?(?:\bunless\b|\b(?:following|after)\s+(?:the\s+)?"
+                   r"(?:end\s+of\s+the\s+)?comment)|\bif no (?:public )?comments?\b[^.]*\beffective\b", re.I)
+DONE_VERBS = re.compile(r"\b(?:creates?|created|establishes|established|launches|launched|adopts|adopted|modifies|modified|"
+                        r"updates|updated|changes|changed|adds|added|expands|expanded|revises|revised|rescinds|rescinded|"
+                        r"renews|renewed|re-establishes|sets up)\b", re.I)
+
+
+def pending(doc: dict) -> bool:
+    """A system of records notice whose DATES say the system or the change itself (not only routine uses) waits."""
+    if doc.get("type") != "Notice":
+        return False
+    dates = " ".join((doc.get("dates") or "").split())
+    if IN_EFFECT.search(dates):
+        return False
+    # "is effective as of October 23, 2026 unless modified", on a notice published October 23: in effect
+    published = doc.get("publication_date")
+    if published:
+        d = date.fromisoformat(published)
+        if re.search(rf"\beffective (?:as of|on) {d:%B} {d.day}, {d.year}\b", dates):
+            return False
+    for s in re.split(r"(?<=\.)\s+", dates):
+        m = WAITS.search(s)
+        if m and not re.search(r"\broutine uses?\b", s[:m.end()].split(",")[-1] if s.lower().startswith("if no") else
+                               re.split(r"effective|go(?:es)? into effect", s)[0], re.I):
+            return True
+    return False
+
+
+def why_problems(doc: dict, why: str) -> list[str]:
+    if pending(doc) and not re.match(r"\s*Proposes\b", why or ""):
+        return ["the notice has not taken effect yet: start the sentence with 'Proposes'"]
+    return []
+
+
+def subject_overstates(doc: dict, subject: str) -> bool:
+    return pending(doc) and bool(DONE_VERBS.search(subject or ""))
 
 
 EXPLORE: dict[str, str] = {
