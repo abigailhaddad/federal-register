@@ -190,6 +190,27 @@ def stage(doc: dict) -> str | None:
     return votes.pop() if len(votes) == 1 else None
 
 
+# A new collection's notice only asks for approval: nothing is created or collected yet (2026-12-07: the email said
+# HUD "creates" a clearance it had asked OMB to approve). The sentence and the subject have to say so.
+PENDING_START = re.compile(r"^\s*(?:Proposes|Seeks)\b")
+DONE_VERBS = re.compile(r"\b(?:creates?|created|establishes|established|launches|launched|adopts|adopted|approves|"
+                        r"approved|starts|started|sets up|collects)\b", re.I)
+
+
+def pending(doc: dict) -> bool:
+    return doc.get("type") == "Notice" and not about_the_act(doc)
+
+
+def why_problems(doc: dict, why: str) -> list[str]:
+    if pending(doc) and not PENDING_START.match(why or ""):
+        return ["the collection is not approved yet: start the sentence with 'Proposes' or 'Seeks'"]
+    return []
+
+
+def subject_overstates(doc: dict, subject: str) -> bool:
+    return pending(doc) and bool(DONE_VERBS.search(subject or ""))
+
+
 EXPLORE: dict[str, str] = {
     "survey": r"\bsurvey",
     "form": r"\bforms?\b",

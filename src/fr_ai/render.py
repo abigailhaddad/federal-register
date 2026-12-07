@@ -158,6 +158,9 @@ def facts_line(doc: dict, sent: dt.date, companion: dict | None = None, said: st
     c = deadline(doc)
     if c and not says_date(said, c):
         bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=when(c, doc)))
+    n = facts.comment_days(doc)
+    if n:
+        bits.append(TEXT["comments_within"].format(n=n, date=day(doc.get("publication_date"))))
     st = STAGE(doc) if STAGE else None
     if st:
         bits.append(TEXT["stage"][st])
@@ -171,6 +174,9 @@ def label(doc: dict, pick: dict | None = None) -> str:
     else, in a topic whose yaml has text.named_label (fr-privacy), from the name Claude gave the program or system
     when the title doesn't name it ("Privacy Act of 1974; Matching Program" -> "Matching Program: ...")."""
     own = LINK_TITLE(doc) if LINK_TITLE else None
+    if not own and facts.generic_title(doc):   # any topic: the collection's own title from the notice text
+        from .topics.fr_pra import link_title
+        own = link_title(doc)
     name = " ".join(((pick or {}).get("name") or "").split()).strip(" .;")
     if not own and name and TEXT.get("named_label"):
         kind = [x.strip() for x in (doc.get("title") or "").split(";") if x.strip()][-1:] or [""]
@@ -266,6 +272,8 @@ def lead_dates(d: dict, sent: dt.date, why: str = "") -> str:
             s += TEXT["lead_takes_effect"].format(date=when(e, d))
     if c:
         s += TEXT["lead_comments_due"].format(date=when(c, d))
+    elif facts.comment_days(d):
+        s += TEXT["lead_comments_within"].format(n=facts.comment_days(d), date=day(d.get("publication_date")))
     return s
 
 
@@ -351,4 +359,11 @@ def body(items: list[dict], start: dt.date, sent: dt.date, any_claude: bool, mod
 def subject(items: list[dict], sent: dt.date, use_model: bool = True, ask_fn=None) -> tuple[str, dict]:
     """(the subject, how it was written): the readable name and a short, checked version of the top item, or the name
     alone when no item leads (an email of explored items only). No date (2026-12-01)."""
-    return subject_line.write(NAME, top_text(items, sent), use_model=use_model, ask_fn=ask_fn)
+    top = top_text(items, sent)
+    written, how = subject_line.write(NAME, top, use_model=use_model, ask_fn=ask_fn)
+    over = getattr(_P, "subject_overstates", None)
+    lead = emailed(items, sent)
+    if over and top and lead and over(lead[0]["doc"], written.removeprefix(NAME)):
+        written, again = subject_line.write(NAME, top, use_model=False)   # the top item's own words
+        how = {**how, "overstated": how.get("written"), "written": again.get("written"), "how": again.get("how")}
+    return written, how

@@ -227,6 +227,9 @@ def check_pick(p: Pick, doc: dict) -> list[str]:
     extra = llm.numbers_not_in(p.why, source)
     if extra:
         problems.append(f"numbers not in the document: {sorted(extra)}")
+    extra_check = getattr(_patterns(), "why_problems", None)   # optional in a topic's patterns module (fr-pra)
+    if extra_check:
+        problems += extra_check(doc, p.why)
     b = llm.BANNED.search(p.why)
     if b:
         problems.append(f"banned phrasing: '{b.group(0)}'")
