@@ -155,3 +155,37 @@ def test_new_collections_in_those_formats_still_go_to_claude():
     assert fr_pra.routine_reason(DOCS["2026-22551"]) is None
     assert fr_pra.routine_reason(DOCS["2026-21752"]) is None
     assert fr_pra.routine_reason(notice("[Office of Management and Budget #: 0970-New] Proposed Information Collection")) is None
+
+
+def test_a_pending_collection_is_not_called_created():
+    from fr_ai.topics import fr_pra
+    doc = {"type": "Notice", "title": "30-Day Notice of Proposed Information Collection: X", "abstract": "", "action": "Notice."}
+    assert fr_pra.why_problems(doc, "Creates a new generic clearance for grant reports.")
+    assert fr_pra.why_problems(doc, "Collects one-time proposals from entities.")
+    assert not fr_pra.why_problems(doc, "Proposes a new generic clearance for grant reports.")
+    assert not fr_pra.why_problems(doc, "Seeks approval for a new survey.")
+    assert fr_pra.subject_overstates(doc, ": HUD creates grant reporting clearance")
+    assert not fr_pra.subject_overstates(doc, ": HUD seeks approval for grant reporting clearance")
+    assert not fr_pra.why_problems({**doc, "type": "Rule"}, "Creates a clearance process.")
+
+
+def test_deadline_said_only_as_days_is_shown_as_days():
+    from fr_ai import facts
+    base = {"type": "Notice", "publication_date": "2026-12-02", "comments_close_on": None}
+    nea = ("DATES: Written comments must be submitted to the office listed in the address section below within 60 days "
+           "from the date of this publication in the Federal Register. ADDRESSES: x")
+    faa = "Please submit any written comments to FAA within 30 days of the date this notice is published."
+    assert facts.comment_days({**base, "full_text": nea}) == 60
+    assert facts.comment_days({**base, "full_text": faa}) == 30
+    assert facts.comment_days({**base, "full_text": "Comments close soon. FAA replies within 30 days of publication."}) is None
+    assert facts.comment_days({**base, "full_text": nea, "comments_close_on": "2027-02-01"}) is None
+    assert facts.comment_days({**base, "type": "Rule", "full_text": nea}) is None
+
+
+def test_boilerplate_title_parts_are_dropped():
+    from fr_ai import facts
+    t = ("Information Collection Activities; Submission to the Office of Management and Budget for Review and "
+         "Approval; Comment Request; Cybersecurity and Infrastructure Security Agency Vulnerability Assessments")
+    assert facts.label({"title": t}) == "Cybersecurity and Infrastructure Security Agency Vulnerability Assessments"
+    assert facts.generic_title({"title": "Agency Information Collection Extension"})
+    assert not facts.generic_title({"title": t})

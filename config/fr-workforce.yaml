@@ -69,6 +69,7 @@ text:
       verb: published a presidential order
   lead: "{agency} {verb}: {title} ({link}). {why}"
   lead_comments_due: " Comments are due {date}."
+  lead_comments_within: " Comments are due within {n} days of {date}."
   lead_takes_effect: " It takes effect {date}."
   action_kinds:                   # the API's action line, less "request for comments", equal to a key -> type word, lead verb
     direct final rule:
@@ -95,6 +96,7 @@ text:
   companion_line: companion proposed rule {link}
   comments_due: comments due {date}
   comments_closed: comments closed {date}
+  comments_within: comments due within {n} days of {date}
   full_title: "# Full list, week of {week}"
   full_companion: "not in the email: companion proposed rule of {number}, shown with it"
   full_failed: "not in the email: Claude's answer failed the checks ({problems})"

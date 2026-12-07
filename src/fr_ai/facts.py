@@ -185,7 +185,17 @@ MAX_LABEL = 150
 GENERIC_PART = re.compile(r"^(?:Request for (?:Comments?|Information|Public Comment)|Correction|Corrections?|"
                           r"Extension of (?:the )?Comment Period|Reopening of (?:the )?Comment Period|"
                           r"Notice of (?:Public )?Meetings?|Public Meetings?|Withdrawal|Final Rule|Interim Final Rule|"
-                          r"Proposed Rule|Technical Amendments?|Correcting Amendments?|Delay of Effective Date)$", re.I)
+                          r"Proposed Rule|Technical Amendments?|Correcting Amendments?|Delay of Effective Date|"
+                          r"(?:Agency )?Information Collection (?:Activities|Extension|Revision)|Comment Request|"
+                          r"Submission (?:for|to) (?:OMB|(?:the )?Office of Management and Budget)(?: \(OMB\))?"
+                          r"(?: for)? Review(?: and Approval)?|Agency Information Collection Extension)$", re.I)
+
+
+def generic_title(doc: dict) -> bool:
+    """Nothing in the title says what the document is about: every part of it is boilerplate."""
+    t = " ".join((doc.get("title") or "").split())
+    rest = BOILER_RX.sub("", t).strip(" ;:,")
+    return all(GENERIC_PART.match(p.strip(" .,:")) for p in re.split(r";\s+", rest or t) if p.strip())
 
 
 # Where a title too long to show whole is cut, in order of preference (the part before reads as a whole title)
@@ -373,6 +383,27 @@ def deadline_from_dates(doc: dict) -> tuple[str | None, str | None]:
     if found:
         return None, f"no comments_close_on in the API; DATES gives several deadlines ({', '.join(sorted(found))}); left out"
     return None, None
+
+
+# "comments ... within 60 days from the date of this publication": no date to show, so the days are shown as said
+# (2026-12-07: 2026-24439 and 2026-24414 went out with no deadline). No date is computed: the day it lands on can be a
+# weekend or holiday.
+WITHIN_RX = re.compile(r"\bwithin\s+(\d{2}|thirty|sixty)\s+(?:calendar\s+)?days\s+(?:of|from|after)\s+"
+                       r"(?:the\s+)?(?:date\s+(?:of\s+)?(?:this|its|the)\b[^.]{0,60}?publi|publication)", re.I)
+
+
+def comment_days(doc: dict) -> int | None:
+    """Days after publication that comments are due, when the document says it only that way: exactly one such number,
+    in a sentence about comments. None when there is a date (comment_deadline) or the document is a final rule."""
+    if doc.get("type") not in ("Notice", "Proposed Rule") or comment_deadline(doc)[0] or doc.get("comments_close_on"):
+        return None
+    text = " ".join((doc.get("full_text") or "").split())
+    found = set()
+    for m in WITHIN_RX.finditer(text):
+        if re.search(r"\bcomments?\b", _clause(text, m.start(), m.end()), re.I):
+            n = m.group(1).lower()
+            found.add({"thirty": 30, "sixty": 60}.get(n) or int(n))
+    return found.pop() if len(found) == 1 else None
 
 
 def _api_deadline(doc: dict) -> tuple[str | None, str | None]:
