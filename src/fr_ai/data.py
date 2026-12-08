@@ -32,7 +32,7 @@ def mirror_texts(days: list[dt.date]) -> dict[str, str]:
         import pyarrow.parquet as pq
         t = pq.read_table(io.BytesIO(b), columns=["document_number", "full_text", "text_status"])
         for num, txt, st in zip(*(t.column(c).to_pylist() for c in ("document_number", "full_text", "text_status"))):
-            if st == "ok" and txt:
+            if st == "ok" and api.is_document(txt):
                 out[num] = txt
     return out
 

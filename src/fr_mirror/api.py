@@ -133,11 +133,20 @@ _PRE = re.compile(r"<pre>(.*)</pre>", re.S | re.I)
 _TAG = re.compile(r"<[^>]+>")
 
 
-def raw_text(url: str) -> tuple[str | None, str]:
-    """(text, status). The .txt is GPO's plain text wrapped in <html><pre>; the wrapper and the few links
-    inside it are removed and HTML entities decoded. status is 'ok', 'empty', 'missing (HTTP 404)' or an error."""
-    if not url:
-        return None, "no raw_text_url"
+def is_document(text: str | None) -> bool:
+    """Every GPO plain-text document opens with "[Federal Register Volume ...]". FederalRegister.gov has served
+    "error code: 525" and Cloudflare 500/502 pages in its place with status 200 (15 rows of the mirror held them,
+    found 2026-12-07; all 509,585 others had the header)."""
+    return bool(text) and "[Federal Register" in text[:600]
+
+
+def govinfo_url(url: str) -> str | None:
+    """GPO's own copy, from a .../full_text/text/YYYY/MM/DD/<number>.txt address."""
+    m = re.search(r"/(\d{4})/(\d{2})/(\d{2})/([^/]+)\.txt$", url)
+    return m and f"https://www.govinfo.gov/content/pkg/FR-{m[1]}-{m[2]}-{m[3]}/html/{m[4]}.htm"
+
+
+def _text_from(url: str) -> tuple[str | None, str]:
     try:
         r = get(url, tries=8)
     except FetchError as exc:
@@ -150,4 +159,20 @@ def raw_text(url: str) -> tuple[str | None, str]:
     text = html.unescape(_TAG.sub("", text)).strip("\n")
     if not text.strip():
         return None, "empty"
+    if not is_document(text):
+        return None, f"error: not the document: {' '.join(text.split())[:60]!r}"
     return text, "ok"
+
+
+def raw_text(url: str) -> tuple[str | None, str]:
+    """(text, status). The .txt is GPO's plain text wrapped in <html><pre>; the wrapper and the few links
+    inside it are removed and HTML entities decoded. When FederalRegister.gov answers with something else, GPO's
+    govinfo.gov copy is used. status is 'ok', 'empty', 'missing (HTTP 404)' or an error."""
+    if not url:
+        return None, "no raw_text_url"
+    text, status = _text_from(url)
+    if text is None and status.startswith("error") and govinfo_url(url):
+        other, other_status = _text_from(govinfo_url(url))
+        if other_status == "ok":
+            return other, "ok"
+    return text, status

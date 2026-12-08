@@ -2,6 +2,7 @@ import datetime as dt
 
 import pyarrow as pa
 
+import pytest
 from fr_mirror import api, mirror
 
 DOC = {"document_number": "2026-23732", "publication_date": "2026-11-20", "type": "Rule", "title": "T",
@@ -24,10 +25,10 @@ def test_row_fits_schema():
 def test_raw_text_strips_wrapper(monkeypatch):
     class R:
         status_code = 200
-        content = b"<html><head><title>x</title></head><body><pre>\n[FR Doc No: 1]\nA &amp; B <a href='y'>link</a>\n</pre></body></html>"
+        content = b"<html><head><title>x</title></head><body><pre>\n[Federal Register Volume 91]\nA &amp; B <a href='y'>link</a>\n</pre></body></html>"
     monkeypatch.setattr(api, "get", lambda url, tries=5: R())
     t, s = api.raw_text("https://x")
-    assert s == "ok" and t == "[FR Doc No: 1]\nA & B link"
+    assert s == "ok" and t == "[Federal Register Volume 91]\nA & B link"
 
 
 def test_months_back_order():
@@ -174,3 +175,36 @@ def test_get_stops_retrying_after_max_seconds(monkeypatch):
     with pytest.raises(api.FetchError, match="gave up"):
         api.get("https://x", tries=8, max_seconds=-1)
     assert len(n) == 1
+
+
+class _Resp:
+    status_code = 200
+
+    def __init__(self, body):
+        self.content = body.encode()
+
+
+GOOD = "<html><body><pre>\n[Federal Register Volume 90]\n[FR Doc No: 2025-23144]\nText.\n</pre></body></html>"
+TXT = "https://www.federalregister.gov/documents/full_text/text/2025/12/17/2025-23144.txt"
+
+
+@pytest.mark.parametrize("junk", ["error code: 525",
+                                  "<html><head><title>502 Bad Gateway</title></head><body>502 Bad Gateway</body></html>",
+                                  "<html><body><h2>Request Access</h2>Please complete the CAPTCHA.</body></html>"])
+def test_error_page_is_never_the_document(monkeypatch, junk):
+    monkeypatch.setattr(api, "get", lambda url, **k: _Resp(junk))
+    text, status = api.raw_text(TXT)
+    assert text is None and status.startswith("error")
+
+
+def test_error_page_falls_back_to_govinfo(monkeypatch):
+    seen = []
+
+    def get(url, **k):
+        seen.append(url)
+        return _Resp(GOOD if "govinfo" in url else "error code: 525")
+
+    monkeypatch.setattr(api, "get", get)
+    text, status = api.raw_text(TXT)
+    assert status == "ok" and "[FR Doc No" in text
+    assert seen[1] == "https://www.govinfo.gov/content/pkg/FR-2025-12-17/html/2025-23144.htm"
