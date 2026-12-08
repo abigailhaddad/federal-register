@@ -270,7 +270,7 @@ def build_month(y: int, m: int, through: dt.date, log=print, text_deadline: floa
     need = []
     for num, r in rows.items():
         p = prev.get(num)
-        if p and p.get("text_status") == "ok" and p.get("full_text"):
+        if p and p.get("text_status") == "ok" and api.is_document(p.get("full_text")):
             r["full_text"], r["text_status"], r["text_fetched_at"] = p["full_text"], "ok", p["text_fetched_at"]
         else:
             need.append(r)
