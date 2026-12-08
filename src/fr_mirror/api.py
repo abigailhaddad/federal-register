@@ -69,7 +69,7 @@ def get(url: str, params=None, tries: int = 8, timeout: int = 60, max_seconds: f
                 last = f"HTTP {r.status_code}"
                 ra = r.headers.get("retry-after", "")
                 if r.status_code == 429 and ra.isdigit():
-                    time.sleep(min(300, int(ra)))
+                    time.sleep(min(300, int(ra), max(0, max_seconds - (time.monotonic() - started))))
                     continue
         except requests.RequestException as exc:
             last = f"{type(exc).__name__}: {exc}"
@@ -146,9 +146,14 @@ def govinfo_url(url: str) -> str | None:
     return m and f"https://www.govinfo.gov/content/pkg/FR-{m[1]}-{m[2]}-{m[3]}/html/{m[4]}.htm"
 
 
-def _text_from(url: str) -> tuple[str | None, str]:
+# The first go at FederalRegister.gov when GPO has a copy: give up early. With the full retries each slow document
+# held a worker about five minutes, and on 2026-12-08 the daily run got 36 of 100 texts in its hour.
+QUICK = {"tries": 2, "timeout": 20, "max_seconds": 30}
+
+
+def _text_from(url: str, **limits) -> tuple[str | None, str]:
     try:
-        r = get(url, tries=8)
+        r = get(url, **{"tries": 8, **limits})
     except FetchError as exc:
         return None, f"error: {exc}"
     if r.status_code == 404:
@@ -166,13 +171,21 @@ def _text_from(url: str) -> tuple[str | None, str]:
 
 def raw_text(url: str) -> tuple[str | None, str]:
     """(text, status). The .txt is GPO's plain text wrapped in <html><pre>; the wrapper and the few links
-    inside it are removed and HTML entities decoded. When FederalRegister.gov answers with something else, GPO's
-    govinfo.gov copy is used. status is 'ok', 'empty', 'missing (HTTP 404)' or an error."""
+    inside it are removed and HTML entities decoded. When FederalRegister.gov is slow or answers with something else,
+    GPO's govinfo.gov copy is used; if that fails too, FederalRegister.gov gets its full retries. Every fallback is
+    logged with the reason. status is 'ok', 'empty', 'missing (HTTP 404)' or an error."""
     if not url:
         return None, "no raw_text_url"
-    text, status = _text_from(url)
-    if text is None and status.startswith("error") and govinfo_url(url):
-        other, other_status = _text_from(govinfo_url(url))
-        if other_status == "ok":
-            return other, "ok"
-    return text, status
+    other_url = govinfo_url(url)
+    if not other_url:
+        return _text_from(url)
+    started = time.monotonic()
+    text, status = _text_from(url, **QUICK)
+    if text is not None or not status.startswith("error"):
+        return text, status
+    waited = time.monotonic() - started
+    other, other_status = _text_from(other_url)
+    print(f"text fallback after {waited:.0f}s: {url}: {status[:200]} | govinfo: {other_status[:200]}", flush=True)
+    if other_status == "ok":
+        return other, "ok"
+    return _text_from(url)
