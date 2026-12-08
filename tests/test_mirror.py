@@ -26,7 +26,7 @@ def test_raw_text_strips_wrapper(monkeypatch):
     class R:
         status_code = 200
         content = b"<html><head><title>x</title></head><body><pre>\n[Federal Register Volume 91]\nA &amp; B <a href='y'>link</a>\n</pre></body></html>"
-    monkeypatch.setattr(api, "get", lambda url, tries=5: R())
+    monkeypatch.setattr(api, "get", lambda url, **limits: R())
     t, s = api.raw_text("https://x")
     assert s == "ok" and t == "[Federal Register Volume 91]\nA & B link"
 
@@ -208,3 +208,52 @@ def test_error_page_falls_back_to_govinfo(monkeypatch):
     text, status = api.raw_text(TXT)
     assert status == "ok" and "[FR Doc No" in text
     assert seen[1] == "https://www.govinfo.gov/content/pkg/FR-2025-12-17/html/2025-23144.htm"
+
+
+HEADER = "[Federal Register Volume 91]"
+SLOW_TXT = "https://www.federalregister.gov/documents/full_text/text/2026/12/08/2026-24793.txt"
+
+
+def _sources(monkeypatch, fr, govinfo):
+    """Fake the two sites; returns the (site, limits) of every call."""
+    calls = []
+
+    def text_from(url, **limits):
+        site = "govinfo" if "govinfo.gov" in url else "fr"
+        calls.append((site, limits))
+        return (govinfo if site == "govinfo" else fr)(limits)
+    monkeypatch.setattr(api, "_text_from", text_from)
+    return calls
+
+
+def test_a_slow_federalregister_gets_a_short_try_then_govinfo(monkeypatch, capsys):
+    calls = _sources(monkeypatch, lambda lim: (None, "error: gave up after 30s"), lambda lim: (HEADER, "ok"))
+    assert api.raw_text(SLOW_TXT) == (HEADER, "ok")
+    assert calls == [("fr", api.QUICK), ("govinfo", {})]
+    assert "gave up after 30s" in capsys.readouterr().out
+
+
+def test_without_a_govinfo_copy_federalregister_still_gets_its_full_retries(monkeypatch):
+    slow_then_ok = lambda lim: (None, "error: slow") if lim else (HEADER, "ok")
+    calls = _sources(monkeypatch, slow_then_ok, lambda lim: (None, "missing (HTTP 404)"))
+    assert api.raw_text(SLOW_TXT) == (HEADER, "ok")
+    assert [c[0] for c in calls] == ["fr", "govinfo", "fr"]
+
+
+def test_a_429_wait_does_not_outlast_the_call_limit(monkeypatch):
+    import pytest
+
+    class R:
+        status_code = 429
+        headers = {"retry-after": "300"}
+
+    class S:
+        def get(self, *a, **k):
+            return R()
+    waits = []
+    monkeypatch.setattr(api, "_session", S())
+    monkeypatch.setattr(api, "_read_body", lambda r, d: None)
+    monkeypatch.setattr(api.time, "sleep", waits.append)
+    with pytest.raises(api.FetchError):
+        api.get("https://x", tries=2, max_seconds=30)
+    assert waits and max(waits) <= 30
