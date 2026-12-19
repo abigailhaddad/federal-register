@@ -63,6 +63,7 @@ def test_the_whole_build_writes_the_subject_from_its_lead(monkeypatch):
     monkeypatch.setattr(llm, "parse", fake_parse)
     seen = []
     monkeypatch.setattr(llm, "client", lambda: "the run's client")
+    monkeypatch.setattr(run, "eastern_today", lambda: SENT)          # build() reads today's date; pin it so "takes effect Dec 18" stays future tense
     monkeypatch.setattr(cs, "ask", lambda name, top, client=None, max_chars=60: seen.append(top) or (
         ["BIS rule revises advanced computing export controls"], 0.001))
     e = run.build(START, True, 2.0, [dict(x) for x in DOCS])
