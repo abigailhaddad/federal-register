@@ -29,3 +29,12 @@ def test_each_topic_has_its_own_tag_and_name():
     assert len(set(tags)) == len(tags) and len(set(names)) == len(names)
     for s in slugs():   # the tag is the issue (shared with the Congress email); the name is what subjects show
         assert load(s)["name"].endswith(" in the Federal Register") and load(s)["name"] != load(s)["tag"], s
+
+
+def test_label_keeps_meeting_titles_whole():
+    """'Notice of Public Meetings of the Maryland Advisory Committee…' was shown as 's of the Maryland…'."""
+    from fr_ai import facts
+    for title in ("Notice of Public Meetings of the Maryland Advisory Committee to the US Commission on Civil Rights",
+                  "Notice of Public Meeting of the South Carolina Advisory Committee to the US Commission on Civil Rights"):
+        assert facts.label({"title": title}) == title
+    assert facts.label({"title": "Notice of Public Meeting: Foo Committee"}) == "Foo Committee"

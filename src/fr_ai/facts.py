@@ -176,7 +176,7 @@ BOILERPLATE = [
     r"Sunshine Act(?: Meetings?)?[;:,]?\s*",
     r"Federal Motor Vehicle Safety Standards[;:,]?\s*",
     r"Self-Regulatory Organizations[;:,]?\s*",
-    r"Notice of (?:Public )?Meeting[;:,]?\s*",
+    r"Notice of (?:Public )?Meeting(?:[;:,]\s*|$)",   # not "Meetings of the Maryland…" (left "s of the Maryland…")
 ]
 BOILER_RX = re.compile(r"^(?:" + "|".join(BOILERPLATE) + r")+", re.I)
 # A title is shown whole up to this many characters. It was 72 until 2026-11-30, which cut "Notice of Intent To Prepare
