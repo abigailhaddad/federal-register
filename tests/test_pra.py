@@ -221,3 +221,17 @@ def test_a_pending_system_of_records_is_not_called_created():
                 "dates": "This modified system of records is effective as of October 23, 2026 unless modified by a later notice."}
     assert not p.pending(same_day)
     assert p.pending({**same_day, "publication_date": "2026-10-01"})
+
+
+def test_a_deadline_said_only_as_days_also_gives_the_date(tmp_path):
+    """fr-pra, Dec 14 week: "comments due within 30 days of Dec 15" left the reader to count. The source's own wording
+    stays and the day it comes to is added: 30 days after Dec 15, 2026 is Jan 14, 2027."""
+    doc = notice("Written comments and recommendations for the proposed information collection should be submitted "
+                 "within 30 days of the publication of this notice.", title="Submission for OMB Review; Comment Request",
+                 publication_date="2026-12-15", comments_close_on=None, html_url="https://www.federalregister.gov/d/X")
+    f = tmp_path / "d.json"
+    f.write_text(json.dumps(doc))
+    env = {**os.environ, "FR_TOPIC": "fr-pra", "PYTHONPATH": str(ROOT / "src")}
+    _, facts_ = json.loads(subprocess.run([sys.executable, "-c", SCRIPT, str(f)], env=env, capture_output=True,
+                                          text=True, check=True).stdout)
+    assert "comments due within 30 days of Dec 15 (Jan 14, 2027)" in facts_, facts_

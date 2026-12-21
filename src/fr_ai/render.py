@@ -52,6 +52,14 @@ def day(s: str | None, year: bool = False) -> str:
     return f"{d:%b} {d.day}" + (f", {d.year}" if year else "")
 
 
+def days_after(doc: dict, n: int) -> str:
+    """The day n days after publication, with when()'s year rule: a notice saying comments are due "within 30 days
+    of" publication, published Dec 15, 2026, gets "Jan 14, 2027" next to the source's own wording (fr-pra, Dec 14
+    week: "comments due within 30 days of Dec 15" made the reader count)."""
+    pub = doc.get("publication_date")
+    return when((dt.date.fromisoformat(pub) + dt.timedelta(days=int(n))).isoformat(), doc) if pub else ""
+
+
 def when(s: str | None, doc: dict) -> str:
     """A date next to its document's publication: "Dec 17", with the year when it is in another year or before
     publication ("Aug 24" for a date before publication read as next year). The lead and the facts line both use it."""
@@ -160,7 +168,7 @@ def facts_line(doc: dict, sent: dt.date, companion: dict | None = None, said: st
         bits.append(TEXT["comments_due" if open_comments(doc, sent) else "comments_closed"].format(date=when(c, doc)))
     n = facts.comment_days(doc)
     if n:
-        bits.append(TEXT["comments_within"].format(n=n, date=day(doc.get("publication_date"))))
+        bits.append(TEXT["comments_within"].format(n=n, date=day(doc.get("publication_date")), due=days_after(doc, n)))
     st = STAGE(doc) if STAGE else None
     if st:
         bits.append(TEXT["stage"][st])
@@ -273,7 +281,8 @@ def lead_dates(d: dict, sent: dt.date, why: str = "") -> str:
     if c:
         s += TEXT["lead_comments_due"].format(date=when(c, d))
     elif facts.comment_days(d):
-        s += TEXT["lead_comments_within"].format(n=facts.comment_days(d), date=day(d.get("publication_date")))
+        s += TEXT["lead_comments_within"].format(n=facts.comment_days(d), date=day(d.get("publication_date")),
+                                                 due=days_after(d, facts.comment_days(d)))
     return s
 
 
