@@ -257,3 +257,17 @@ def test_a_429_wait_does_not_outlast_the_call_limit(monkeypatch):
     with pytest.raises(api.FetchError):
         api.get("https://x", tries=2, max_seconds=30)
     assert waits and max(waits) <= 30
+
+
+@pytest.mark.parametrize("n_docs, problems", [(0, []), (1, ["2026-12-23"])])
+def test_a_day_the_facet_leaves_out_is_a_problem_only_when_it_has_documents(monkeypatch, n_docs, problems):
+    # 2026-12-23 at 8 a.m.: nothing published yet, the facet stopped at the 22nd, and the run failed
+    day = dt.date(2026, 12, 23)
+    doc = {**DOC, "publication_date": day.isoformat()}
+    monkeypatch.setattr(api, "daily_counts", lambda a, b: {d.isoformat(): 0 for d in mirror.days_of(2026, 12, dt.date(2026, 12, 22))})
+    monkeypatch.setattr(api, "documents_on", lambda d: ([doc] * n_docs, n_docs) if d == day else ([], 0))
+    monkeypatch.setattr(api, "issue_toc", lambda d: {doc["document_number"]})
+    monkeypatch.setattr(api, "raw_text", lambda url: ("text", "ok"))
+    monkeypatch.setattr(mirror, "download", lambda path: None)
+    _, check = mirror.build_month(2026, 12, day)
+    assert check["days_with_problems"] == problems
