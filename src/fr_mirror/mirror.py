@@ -232,7 +232,8 @@ def build_month(y: int, m: int, through: dt.date, log=print, text_deadline: floa
     if b:
         for r in pq.read_table(io.BytesIO(b)).to_pylist():
             prev[r["document_number"]] = r
-    facet = api.daily_counts(days[0], days[-1])
+    # the facet leaves out a last day with nothing published yet, so a day it does not list counts as 0
+    facet = {d.isoformat(): 0 for d in days} | api.daily_counts(days[0], days[-1])
 
     rows: dict[str, dict] = {}
     day_checks = []
@@ -245,7 +246,7 @@ def build_month(y: int, m: int, through: dt.date, log=print, text_deadline: floa
         for d in docs:
             if d.get("publication_date") == day.isoformat():
                 rows[d["document_number"]] = to_row(d, now)
-        toc = api.issue_toc(day) if facet.get(day.isoformat(), 0) or listed else None
+        toc = api.issue_toc(day) if facet[day.isoformat()] or listed else None
         have = set(nums)
         missing_from_listing, toc_stale = [], []
         for n in sorted((toc or set()) - have):
@@ -259,7 +260,7 @@ def build_month(y: int, m: int, through: dt.date, log=print, text_deadline: floa
             else:
                 missing_from_listing.append(n)
         day_checks.append({
-            "date": day.isoformat(), "facet_count": facet.get(day.isoformat()), "query_count": api_count,
+            "date": day.isoformat(), "facet_count": facet[day.isoformat()], "query_count": api_count,
             "listed": listed, "duplicates_in_listing": dupes, "listed_with_other_date": wrong_date,
             "toc_count": None if toc is None else len(toc), "toc_missing_from_listing": missing_from_listing,
             "toc_stale_entries": toc_stale,
@@ -274,6 +275,8 @@ def build_month(y: int, m: int, through: dt.date, log=print, text_deadline: floa
             r["full_text"], r["text_status"], r["text_fetched_at"] = p["full_text"], "ok", p["text_fetched_at"]
         else:
             need.append(r)
+    if not day_checks[-1]["listed"]:
+        log(f"{days[-1]}: no documents published (yet); the next daily run looks again")
     log(f"{y}-{m:02d}: {len(rows)} documents, fetching text for {len(need)}")
 
     def one(r):
